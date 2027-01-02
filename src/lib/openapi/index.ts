@@ -38,11 +38,18 @@ router.use(
   },
 );
 
+/** The colours of the app, on the variables that Scalar reads. */
+const HOUSE_COLORS = `
+.light-mode { --scalar-color-accent: #0b7d4c; --scalar-background-1: #ffffff; --scalar-background-2: #f3f6f8; --scalar-background-3: #e6ecf0; --scalar-border-color: #d6dee4; --scalar-color-1: #0b1116; --scalar-color-2: #3b4752; --scalar-color-3: #5d6b78; }
+.dark-mode { --scalar-color-accent: #3bff9e; --scalar-background-1: #08090b; --scalar-background-2: #10151b; --scalar-background-3: #1d2731; --scalar-border-color: #293640; --scalar-color-1: #edf3f6; --scalar-color-2: #b4bec7; --scalar-color-3: #8b96a6; }
+`;
+
 const scalar = apiReference({
   url: '/api/openapi.json',
   cdn: SCALAR_SCRIPT,
   // The default fonts come from a third-party host; the system fonts do
   withDefaultFonts: false,
+  customCss: HOUSE_COLORS,
   // Nothing may go to a third party from this origin
   telemetry: false,
   mcp: { disabled: true },

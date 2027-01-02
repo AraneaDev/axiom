@@ -26,4 +26,27 @@ describe('the house style', () => {
     );
     expect([...new Set(missing)]).toEqual([]);
   });
+
+  it('leaves nothing of the old look behind', () => {
+    const root = join(src, '../..');
+    const others = ['frontend/index.html', 'frontend/public/favicon.svg', 'src/email/templates.ts'];
+    const all = [
+      ...sources,
+      ...others.map((file) => ({ file, text: readFileSync(join(root, file), 'utf8') })),
+    ];
+    const old =
+      /#(?:7c3aed|6d28d9|a78bfa|c4b5fd|6366f1|4f46e5|8b5cf6)|124, 58, 237|167, 139, 250|geist/gi;
+    const left = all.flatMap(({ file, text }) =>
+      [...text.matchAll(old)].map(([hit]) => `${file}: ${hit}`),
+    );
+    expect(left).toEqual([]);
+  });
+
+  it('shows added code in green and removed code in red', () => {
+    const css = sources.find(({ file }) => file === 'index.css')!.text;
+    const colorOf = (name: string) =>
+      new RegExp(`\\.hljs-${name}[^{}]*\\{[^}]*color: var\\(--color-([\\w-]+)\\)`).exec(css)?.[1];
+    expect(colorOf('addition')).toBe('success');
+    expect(colorOf('deletion')).toBe('danger');
+  });
 });

@@ -7,7 +7,7 @@ export const COLLAB_COLORS = [
   '#ef4444', // red
   '#10b981', // green
   '#f59e0b', // amber
-  '#8b5cf6', // violet
+  '#7a5cff', // violet
   '#ec4899', // pink
   '#06b6d4', // cyan
   '#f97316', // orange

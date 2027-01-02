@@ -5,27 +5,27 @@ import { useState } from 'react';
 import { labelsApi, type LabelWithDescription } from '@/api/labels.api';
 import { MarkdownEditor } from '@/components/editor/MarkdownEditor';
 import { MarkdownRenderer } from '@/components/editor/MarkdownRenderer';
-import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Input } from '@/components/ui/Input';
+import { LabelBadge } from '@/components/ui/LabelBadge';
 import { SettingsPage } from '@/components/ui/SettingsPage';
 import { ListSkeleton } from '@/components/ui/Skeleton';
 import { useCRUDSettings } from '@/hooks/useCRUDSettings';
 import { useProjectContext } from '@/hooks/useProjectContext';
 
 const PRESET_COLORS = [
+  '#5b3fe0', // violet, for a new label
   '#ef4444', // red
   '#f97316', // orange
   '#eab308', // yellow
   '#22c55e', // green
   '#06b6d4', // cyan
   '#3b82f6', // blue
-  '#8b5cf6', // violet
   '#ec4899', // pink
-  '#6366f1', // indigo
+  '#64748b', // grey
   '#14b8a6', // teal
 ];
 
@@ -212,9 +212,7 @@ export default function LabelsSettings() {
           </div>
           <div className="flex items-center gap-2 pt-1">
             <span className="text-xs text-text-tertiary">Preview:</span>
-            <Badge style={{ backgroundColor: formColor, color: '#fff' }}>
-              {formName || 'label'}
-            </Badge>
+            <LabelBadge color={formColor}>{formName || 'label'}</LabelBadge>
           </div>
         </Card>
       )}
@@ -315,9 +313,7 @@ export default function LabelsSettings() {
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2">
                       <span className="font-medium text-sm">{label.name}</span>
-                      <Badge size="sm" style={{ backgroundColor: label.color, color: '#fff' }}>
-                        {label.name}
-                      </Badge>
+                      <LabelBadge color={label.color}>{label.name}</LabelBadge>
                     </div>
                     {label.description && (
                       <div className="text-xs text-text-tertiary mt-0.5">

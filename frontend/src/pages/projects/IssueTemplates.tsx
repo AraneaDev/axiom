@@ -12,11 +12,13 @@ import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { Select } from '@/components/ui/Dropdown';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Input } from '@/components/ui/Input';
+import { LabelBadge } from '@/components/ui/LabelBadge';
 import { SettingsPage } from '@/components/ui/SettingsPage';
 import { ListSkeleton } from '@/components/ui/Skeleton';
 import { useCRUDSettings } from '@/hooks/useCRUDSettings';
 import { useProjectContext } from '@/hooks/useProjectContext';
 import { ISSUE_TYPE_TONE } from '@/lib/issue-colors';
+import { labelStyle } from '@/lib/label-color';
 import { cn } from '@/lib/utils';
 
 const ISSUE_TYPES = [
@@ -187,10 +189,7 @@ export default function IssueTemplates() {
                     ? 'opacity-100 ring-2 ring-border-focus'
                     : 'opacity-50 hover:opacity-75',
                 )}
-                style={{
-                  backgroundColor: label.color + '20',
-                  color: label.color,
-                }}
+                style={labelStyle(label.color)}
                 title={
                   formLabels.includes(label.name)
                     ? `Remove ${label.name} label`
@@ -309,16 +308,9 @@ export default function IssueTemplates() {
                         {template.labels.map((l) => {
                           const labelDef = projectLabels.find((pl) => pl.name === l);
                           return (
-                            <Badge
-                              key={l}
-                              size="sm"
-                              style={{
-                                backgroundColor: (labelDef?.color ?? '#6366f1') + '20',
-                                color: labelDef?.color ?? '#6366f1',
-                              }}
-                            >
+                            <LabelBadge key={l} color={labelDef?.color}>
                               {l}
-                            </Badge>
+                            </LabelBadge>
                           );
                         })}
                       </div>
