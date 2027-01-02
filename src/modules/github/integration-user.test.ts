@@ -192,43 +192,6 @@ describe('GitHub integration user', () => {
     expect(comment?.author).toMatchObject({ displayName: 'GitHub' });
   });
 
-  it('does not count as a person: the first registration still needs no invite', async () => {
-    await prisma.siteSettings.upsert({
-      where: { id: 1 },
-      update: { registrationMode: 'INVITE_ONLY' },
-      create: { id: 1, registrationMode: 'INVITE_ONLY' },
-    });
-    // A database whose only user is the integration user: every user count sees that row alone
-    const realCount = prisma.user.count.bind(prisma.user) as (args?: object) => Promise<number>;
-    const spy = vi.spyOn(prisma.user, 'count').mockImplementation(((args?: { where?: object }) =>
-      realCount({
-        ...args,
-        where: { AND: [args?.where ?? {}, { id: GITHUB_INTEGRATION_USER_ID }] },
-      })) as never);
-    const name = `firstuser-${Date.now()}`;
-    try {
-      const res = await request(app)
-        .post('/api/auth/register')
-        .set(XHR)
-        .send({
-          email: `${name}@test.dev`,
-          username: name,
-          displayName: name,
-          password: 'testpassword123',
-        });
-      expect(res.status).toBe(201);
-      const stats = await adminService.getSystemStats();
-      expect(stats.totalUsers).toBe(0);
-    } finally {
-      spy.mockRestore();
-      const user = await prisma.user.findUnique({ where: { username: name } });
-      if (user) {
-        await prisma.refreshToken.deleteMany({ where: { userId: user.id } });
-        await prisma.user.delete({ where: { id: user.id } });
-      }
-    }
-  });
-
   it('refuses a reset token planted for it', async () => {
     const raw = 'planted-reset-token-for-the-integration-user';
     await prisma.passwordResetToken.create({

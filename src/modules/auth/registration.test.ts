@@ -4,6 +4,8 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { prisma } from '../../config/database';
 import app from '../../index';
 import { cleanupTestContext, createTestContext, type TestContext } from '../../test/factory';
+import { getSystemStats } from '../admin/admin.service';
+import { GITHUB_INTEGRATION_USER_ID } from '../github/integration-user';
 import { createInvitation } from '../invitations/invitations.service';
 
 import * as authService from './auth.service';
@@ -37,6 +39,9 @@ describe('the first account of a new server', () => {
   });
 
   it('becomes platform admin, and the next one needs an invitation', async () => {
+    // The built-in GitHub user is there from the start, and is no person
+    expect(await prisma.user.count({ where: { id: GITHUB_INTEGRATION_USER_ID } })).toBe(1);
+    expect((await getSystemStats()).totalUsers).toBe(0);
     expect((await register(`first-${stamp}`)).status).toBe(201);
     const second = await register(`first-${stamp}-b`);
     expect([second.status, second.body.error.code]).toEqual([403, 'INVITE_REQUIRED']);
