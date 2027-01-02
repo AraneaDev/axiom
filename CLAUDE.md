@@ -42,7 +42,7 @@ Detailed docs live in `/docs/`, which is also the site [axiom.aranea.dev](https:
 
 | Layer | Technology | Version |
 |-------|-----------|---------|
-| Runtime | Node.js | 25 (Docker: `node:25-alpine`) |
+| Runtime | Node.js | 26 (Docker: `node:26-alpine`) |
 | Backend | Express | 5 |
 | ORM | Prisma | 7 (client engine via `@prisma/adapter-pg`) |
 | Database | PostgreSQL | 16 |

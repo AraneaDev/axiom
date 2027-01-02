@@ -8,7 +8,7 @@ This guide covers everything you need to get Axiom running locally, from prerequ
 
 | Requirement | Minimum version | Notes |
 |-------------|----------------|-------|
-| Node.js | 24.0.0 | The `engines` field in `package.json` enforces this. Node 25 is used in active development. |
+| Node.js | 24.0.0 | The `engines` field in `package.json` enforces this. Node 26 is used in Docker and CI. |
 | Docker Desktop | any recent | Required for the recommended Docker path. Compose v2 (`docker compose`) must be available. |
 | Git | 2.x | Needed to clone the repo. |
 

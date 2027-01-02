@@ -11,10 +11,16 @@ updates:
     schedule: { interval: monthly }
     commit-message: { prefix: build }
     groups:
-      npm: { patterns: ["*"] }
+      # Major updates each get their own pull request, because they can break something
+      npm: { patterns: ["*"], update-types: [minor, patch] }
     ignore:
       # typescript-eslint 8 does not accept TypeScript 7 yet
       - { dependency-name: typescript, update-types: ["version-update:semver-major"] }
+      # Prisma 8 is made of other packages: the client and the adapter Axiom uses stop at 7
+      - { dependency-name: prisma, update-types: ["version-update:semver-major"] }
+      # eslint-plugin-react does not accept ESLint 10 yet
+      - { dependency-name: eslint, update-types: ["version-update:semver-major"] }
+      - { dependency-name: "@eslint/js", update-types: ["version-update:semver-major"] }
   - package-ecosystem: docker
     directories: [/, /frontend]
     schedule: { interval: weekly }
