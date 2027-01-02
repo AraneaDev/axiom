@@ -1,13 +1,7 @@
 import { get, post } from './client';
 
 export type AgentApprovalStatus =
-  | 'PENDING'
-  | 'APPROVED'
-  | 'REJECTED'
-  | 'EXPIRED'
-  | 'EXECUTED'
-  | 'FAILED'
-  | 'CANCELLED';
+  'PENDING' | 'APPROVED' | 'REJECTED' | 'EXPIRED' | 'EXECUTED' | 'FAILED' | 'CANCELLED';
 
 /** A request in the list: what it holds (input, result) comes with the detail. */
 export interface AgentApprovalSummary {

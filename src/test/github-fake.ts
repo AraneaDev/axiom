@@ -32,8 +32,7 @@ export interface FakeReply {
 
 /** A function that answers null passes the request on, as if its route were not there */
 type Handler =
-  | FakeReply
-  | ((req: RecordedRequest, params: Record<string, string>) => FakeReply | null);
+  FakeReply | ((req: RecordedRequest, params: Record<string, string>) => FakeReply | null);
 
 interface Route {
   method: string;
@@ -1294,8 +1293,7 @@ class GithubFakeServer implements GithubFake {
     // A token issued without `admin` or `push` gets the fixture as it is
     if (!credential.admin && !credential.push) return found;
     const body = found.body as
-      | (Record<string, unknown> & { owner?: object; permissions?: object })
-      | undefined;
+      (Record<string, unknown> & { owner?: object; permissions?: object }) | undefined;
     if (found.status !== 200 || !body) return found;
     const key = repoKey(fullName);
     let id = body.id as number;

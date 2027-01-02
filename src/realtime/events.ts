@@ -45,5 +45,4 @@ export type ServerMessage = RealtimeEvent | SubscriptionMessage;
  * Client-to-server message types.
  */
 export type ClientMessage =
-  | { type: 'subscribe'; rooms: string[] }
-  | { type: 'unsubscribe'; rooms: string[] };
+  { type: 'subscribe'; rooms: string[] } | { type: 'unsubscribe'; rooms: string[] };

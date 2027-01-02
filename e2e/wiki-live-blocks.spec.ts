@@ -165,14 +165,14 @@ test.describe('Live blocks in wiki pages', () => {
     });
     await expect(editor.getByText('Text after.')).toBeVisible();
 
-    // Chromium remembers the failed import, so a retry fails even with the code back. While
-    // editing that leaves advice and no button: a reload would lose what is not saved
-    await page.unroute(chunk);
+    // A retry that fails again leaves advice and no button while editing: a reload would lose
+    // what is not saved
     await editor.getByRole('button', { name: 'Try again' }).first().click();
     await expect(editor.getByText('Save the page first, then reload it.')).toBeVisible();
     await expect(editor.getByRole('button', { name: 'Reload page' })).toHaveCount(0);
 
     // A real reload brings the blocks back in the editor
+    await page.unroute(chunk);
     await page.reload();
     await expect(
       page.locator('.ProseMirror').first().getByTestId('widget-count').first(),
@@ -183,9 +183,11 @@ test.describe('Live blocks in wiki pages', () => {
     await page.route(chunk, (route) => route.abort());
     await page.goto(`${WIKI_URL}/docs/${slug}`);
     await expect(message).toHaveCount(2, { timeout: 15_000 });
-    await page.unroute(chunk);
     await page.getByRole('button', { name: 'Try again' }).first().click();
-    await page.getByRole('button', { name: 'Reload page' }).click();
+    const reload = page.getByRole('button', { name: 'Reload page' });
+    await expect(reload).toBeVisible();
+    await page.unroute(chunk);
+    await reload.click();
     await expect(page.getByTestId('query-block').first().getByTestId('widget-count')).toBeVisible({
       timeout: 15_000,
     });

@@ -196,13 +196,7 @@ export function defineAction(def: ActionDef): ActionDef {
 
 /** The parts of an action that run with a context, for a public one. */
 type ContextFree =
-  | 'authorize'
-  | 'handler'
-  | 'rest'
-  | 'orgIds'
-  | 'place'
-  | 'preview'
-  | 'crossContainer';
+  'authorize' | 'handler' | 'rest' | 'orgIds' | 'place' | 'preview' | 'crossContainer';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type PublicDef<I extends z.ZodType, O extends z.ZodType, T extends z.ZodType | undefined> = Omit<

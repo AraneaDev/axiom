@@ -72,9 +72,9 @@ export function Modal({ open, onClose, title, size = 'md', children }: ModalProp
     previousFocusRef.current = document.activeElement as HTMLElement | null;
     window.addEventListener('keydown', handleKeyDown);
 
-    // Set initial focus on first focusable element
+    // Set initial focus on first focusable element, unless someone is already in the dialog
     requestAnimationFrame(() => {
-      if (dialogRef.current) {
+      if (dialogRef.current && !dialogRef.current.contains(document.activeElement)) {
         const first = dialogRef.current.querySelector<HTMLElement>(FOCUSABLE_SELECTOR);
         first?.focus();
       }
