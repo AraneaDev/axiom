@@ -27,7 +27,7 @@ Every column is a status. Choose **Columns** to add, rename and reorder them, an
 
 Without rules, an issue can move to any column. In the project's settings you can change that:
 
-- **Workflows** allow only the moves you list.
+- **Workflows** limit where an issue can go from a column. A column without a rule stays free.
 - **Approvals** ask people to sign off before an issue goes from one column to another.
 
 These approvals are about issues. Calls from agents have [their own approvals](../agents/approvals.md).

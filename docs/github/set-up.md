@@ -6,7 +6,7 @@ Axiom shows branches, pull requests and checks on the issue they belong to. It d
 
 You need to be a platform admin, and GitHub must be able to reach your server over HTTPS. Set `FRONTEND_URL` in `.env` to the public address first, because GitHub gets that address.
 
-Open **Admin**, then **GitHub App**, and follow the steps. GitHub asks you to confirm the name. The App is private: it can be installed only on the account or organization that owns it.
+Open **Admin**, then **GitHub**, and follow the steps. GitHub asks you to confirm the name. The App is private: it can be installed only on the account or organization that owns it.
 
 ## 2. Install it on your repositories
 

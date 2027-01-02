@@ -323,7 +323,7 @@ async function main(): Promise<void> {
 
   mkdirSync(out, { recursive: true });
   const contextFor = async (signedIn: boolean) => {
-    const browser = await chromium.launch({ args: ['--disable-gpu'] });
+    const browser = await chromium.launch();
     const context = await browser.newContext({
       viewport: { width: 1280, height: 800 },
       reducedMotion: 'reduce',
