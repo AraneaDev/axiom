@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { LogOut, ShieldCheck } from 'lucide-react';
+import { ArrowRight, LogOut, ShieldCheck } from 'lucide-react';
 import { QRCodeSVG } from 'qrcode.react';
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
@@ -7,6 +7,7 @@ import { useNavigate } from 'react-router';
 import { authApi } from '@/api/auth.api';
 import { BrandLockup } from '@/components/ui/BrandLockup';
 import { Button } from '@/components/ui/Button';
+import { ButtonLink } from '@/components/ui/ButtonLink';
 import { Card } from '@/components/ui/Card';
 import { Input } from '@/components/ui/Input';
 import { Spinner, PageLoader } from '@/components/ui/Spinner';
@@ -106,7 +107,10 @@ export default function Setup2FA() {
           </Button>
         </div>
 
-        <Button variant="ghost" size="sm" onClick={logout} className="mt-4 w-full">
+        <ButtonLink to="/dashboard" variant="ghost" size="sm" className="mt-4 w-full">
+          <ArrowRight className="h-3.5 w-3.5" /> Set up later
+        </ButtonLink>
+        <Button variant="ghost" size="sm" onClick={logout} className="mt-1 w-full">
           <LogOut className="h-3.5 w-3.5" /> Sign out
         </Button>
       </Card>

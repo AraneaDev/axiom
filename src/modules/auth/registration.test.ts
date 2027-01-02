@@ -4,6 +4,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { prisma } from '../../config/database';
 import app from '../../index';
 import { cleanupTestContext, createTestContext, type TestContext } from '../../test/factory';
+import { createInvitation } from '../invitations/invitations.service';
 
 import * as authService from './auth.service';
 
@@ -105,6 +106,27 @@ describe('registering through an invitation', () => {
     expect(user.teamMemberships.map((m) => [m.teamId, m.role])).toEqual([[ctx.teamId, 'VIEWER']]);
     expect(user.orgMemberships.map((m) => [m.orgId, m.role])).toEqual([[ctx.orgId, 'MEMBER']]);
     expect((await prisma.invitation.findUniqueOrThrow({ where: { id } })).status).toBe('ACCEPTED');
+  });
+
+  it('takes the address in other capitals', async () => {
+    const name = `inv-${stamp}-caps`;
+    const { token } = await invite(name, { email: `${name.toUpperCase()}@Test.dev` });
+    expect((await register(name, { invitationToken: token })).status).toBe(201);
+  });
+
+  it('makes no account when joining fails', async () => {
+    const name = `inv-${stamp}-half`;
+    const { token } = await invite(name, { role: 'NO_SUCH_ROLE' });
+    expect((await register(name, { invitationToken: token })).status).toBeGreaterThanOrEqual(400);
+    expect(await prisma.user.count({ where: { username: name } })).toBe(0);
+  });
+
+  it('gives each invitation a long random token', async () => {
+    const made = await createInvitation(ctx.orgId, ctx.owner.id, {
+      email: `inv-${stamp}-token@test.dev`,
+      teamId: ctx.teamId,
+    });
+    expect(made.token).toMatch(/^[a-f0-9]{64}$/);
   });
 
   it.each([

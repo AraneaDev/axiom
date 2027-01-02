@@ -1,4 +1,6 @@
-import type { OrgRole } from '@prisma/client';
+import { randomBytes } from 'crypto';
+
+import type { OrgRole, Prisma } from '@prisma/client';
 
 import { prisma } from '../../config/database';
 import { AppError } from '../../middleware/errorHandler';
@@ -75,6 +77,8 @@ export async function createInvitation(
 
   return prisma.invitation.create({
     data: {
+      // Whoever holds it can register, so it has to be impossible to guess
+      token: randomBytes(32).toString('hex'),
       email: data.email,
       orgId,
       teamId: data.teamId,
@@ -127,14 +131,25 @@ export async function revokeInvitation(invitationId: string, orgId: string) {
   await prisma.invitation.delete({ where: { id: invitationId } });
 }
 
+/** The part of the client that accepting needs, so a transaction fits as well as the client itself */
+type InvitationClient = Pick<
+  Prisma.TransactionClient,
+  'invitation' | 'orgMembership' | 'teamMembership' | 'user'
+>;
+
 /**
  * Accept an invitation by token. Adds the user to org and optionally team.
  * @param token
  * @param userId
+ * @param db - The transaction to join, if there is one
  */
-export async function acceptInvitation(token: string, userId: string) {
+export async function acceptInvitation(
+  token: string,
+  userId: string,
+  db: InvitationClient = prisma,
+) {
   const invitation = await findOrThrow(
-    prisma.invitation.findUnique({
+    db.invitation.findUnique({
       where: { token },
       include: {
         org: { select: { id: true, name: true, slug: true } },
@@ -146,25 +161,22 @@ export async function acceptInvitation(token: string, userId: string) {
 
   if (invitation.status !== 'PENDING') throw new AppError(400, 'Invitation is no longer valid');
   if (invitation.expiresAt < new Date()) {
-    await prisma.invitation.update({ where: { id: invitation.id }, data: { status: 'EXPIRED' } });
+    await db.invitation.update({ where: { id: invitation.id }, data: { status: 'EXPIRED' } });
     throw new AppError(400, 'Invitation has expired');
   }
 
   // Verify the accepting user's email matches
-  const user = await findOrThrow(
-    prisma.user.findUnique({ where: { id: userId } }),
-    ERR.USER_NOT_FOUND,
-  );
-  if (user.email !== invitation.email) {
+  const user = await findOrThrow(db.user.findUnique({ where: { id: userId } }), ERR.USER_NOT_FOUND);
+  if (user.email.toLowerCase() !== invitation.email.toLowerCase()) {
     throw new AppError(403, 'This invitation was sent to a different email address');
   }
 
   // Add to org if not already a member
-  const existingOrgMembership = await prisma.orgMembership.findUnique({
+  const existingOrgMembership = await db.orgMembership.findUnique({
     where: { userId_orgId: { userId, orgId: invitation.orgId } },
   });
   if (!existingOrgMembership) {
-    await prisma.orgMembership.create({
+    await db.orgMembership.create({
       data: {
         userId,
         orgId: invitation.orgId,
@@ -177,11 +189,11 @@ export async function acceptInvitation(token: string, userId: string) {
 
   // Add to team if specified
   if (invitation.teamId) {
-    const existingTeamMembership = await prisma.teamMembership.findUnique({
+    const existingTeamMembership = await db.teamMembership.findUnique({
       where: { userId_teamId: { userId, teamId: invitation.teamId } },
     });
     if (!existingTeamMembership) {
-      await prisma.teamMembership.create({
+      await db.teamMembership.create({
         data: {
           userId,
           teamId: invitation.teamId,
@@ -192,7 +204,7 @@ export async function acceptInvitation(token: string, userId: string) {
   }
 
   // Mark invitation as accepted
-  await prisma.invitation.update({
+  await db.invitation.update({
     where: { id: invitation.id },
     data: { status: 'ACCEPTED' },
   });

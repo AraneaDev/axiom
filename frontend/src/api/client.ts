@@ -74,6 +74,30 @@ async function refreshAccessToken(): Promise<void> {
 }
 
 /**
+ * Refuse a path that climbs. A part of a path can come from the address bar, and a browser turns
+ * `..` into another endpoint than the one meant.
+ * @param path - The path, with its query
+ */
+function straight(path: string): string {
+  // A browser also reads a backslash as a slash, %2e as a dot, and skips tabs and newlines
+  const parts = path
+    .split(/[?#]/, 1)[0]
+    .replace(/[\t\n\r]/g, '')
+    .replace(/%2e/gi, '.')
+    .split(/[/\\]/);
+  if (parts.includes('..')) throw new Error('Invalid path');
+  return path;
+}
+
+/**
+ * The address of an endpoint.
+ * @param path - The path below /api, with its query
+ */
+function endpoint(path: string): string {
+  return `${API_BASE}${straight(path)}`;
+}
+
+/**
  *
  * @param path
  * @param options
@@ -89,7 +113,7 @@ export async function api<T = unknown>(path: string, options: RequestInit = {}):
     headers['Authorization'] = `Bearer ${accessToken}`;
   }
 
-  let res = await fetch(`${API_BASE}${path}`, { ...options, headers });
+  let res = await fetch(endpoint(path), { ...options, headers });
 
   // Auto-refresh on 401
   if (res.status === 401 && refreshToken) {
@@ -107,7 +131,7 @@ export async function api<T = unknown>(path: string, options: RequestInit = {}):
     }
 
     headers['Authorization'] = `Bearer ${accessToken}`;
-    res = await fetch(`${API_BASE}${path}`, { ...options, headers });
+    res = await fetch(endpoint(path), { ...options, headers });
   }
 
   // No refresh token and still 401 -- redirect to login
@@ -149,7 +173,7 @@ export async function api<T = unknown>(path: string, options: RequestInit = {}):
 }
 
 async function fetchWithAuth(url: string, init?: RequestInit): Promise<Response> {
-  return fetch(url, {
+  return fetch(straight(url), {
     ...init,
     headers: {
       ...init?.headers,
@@ -206,7 +230,7 @@ export async function apiFormData<T = unknown>(
     headers['Authorization'] = `Bearer ${accessToken}`;
   }
 
-  let res = await fetch(`${API_BASE}${path}`, { method, headers, body: formData });
+  let res = await fetch(endpoint(path), { method, headers, body: formData });
 
   if (res.status === 401 && refreshToken) {
     if (!refreshPromise) {
@@ -222,7 +246,7 @@ export async function apiFormData<T = unknown>(
     }
 
     headers['Authorization'] = `Bearer ${accessToken}`;
-    res = await fetch(`${API_BASE}${path}`, { method, headers, body: formData });
+    res = await fetch(endpoint(path), { method, headers, body: formData });
   }
 
   if (res.status === 401 && !refreshToken) {

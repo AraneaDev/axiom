@@ -225,7 +225,7 @@ export async function register(data: {
     if (
       invitation?.status !== 'PENDING' ||
       invitation.expiresAt < new Date() ||
-      invitation.email !== data.email
+      invitation.email.toLowerCase() !== data.email.toLowerCase()
     ) {
       throw new AppError(
         403,
@@ -277,19 +277,19 @@ export async function register(data: {
     },
     select: { id: true, email: true, username: true, displayName: true, createdAt: true },
   };
-  const user =
-    userCount > 0
-      ? await prisma.user.create(account)
-      : await prisma.$transaction(async (tx) => {
-          // Of several who register at once, one is first
-          await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext('first-account'))`;
-          if ((await tx.user.count({ where: { kind: 'PERSON' } })) > 0) {
-            throw new AppError(403, 'Registration requires an invite link', 'INVITE_REQUIRED');
-          }
-          return tx.user.create(account);
-        });
-
-  if (data.invitationToken) await acceptInvitation(data.invitationToken, user.id);
+  const user = await prisma.$transaction(async (tx) => {
+    if (userCount === 0) {
+      // Of several who register at once, one is first
+      await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext('first-account'))`;
+      if ((await tx.user.count({ where: { kind: 'PERSON' } })) > 0) {
+        throw new AppError(403, 'Registration requires an invite link', 'INVITE_REQUIRED');
+      }
+    }
+    const created = await tx.user.create(account);
+    // Together with the account, so nobody ends up with one and no team
+    if (data.invitationToken) await acceptInvitation(data.invitationToken, created.id, tx);
+    return created;
+  });
 
   // If invite was used, add user to the org and increment usage
   if (invite) {

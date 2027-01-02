@@ -45,7 +45,7 @@ The answer starts with `"status":"healthy"`.
 
 Open `http://localhost:7000/register` and register. **The first account becomes platform admin**, so do this before others can reach the server. After that, people need an invitation.
 
-Axiom then offers to set up two-factor sign-in. You can do that later under **Settings**, **Security**.
+Axiom then offers to set up two-factor sign-in. Choose **Set up later** to skip it. You find it again under **Settings**, **Security**.
 
 ## Before others use it
 

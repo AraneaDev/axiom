@@ -18,7 +18,7 @@ export function BrandLockup({ size = 'sm', kana }: { size?: 'sm' | 'lg'; kana?: 
   return (
     <span className="flex items-center gap-2.5">
       <BrandMark className={look.mark} />
-      <span className="flex flex-col">
+      <span className={cn('flex flex-col', size === 'sm' && 'max-[359px]:sr-only')}>
         <span
           className={cn(
             'font-mono font-medium uppercase leading-tight tracking-[0.14em] text-text',
