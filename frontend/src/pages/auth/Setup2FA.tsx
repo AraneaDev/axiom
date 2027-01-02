@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { LogOut, ShieldCheck } from 'lucide-react';
+import { QRCodeSVG } from 'qrcode.react';
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
 
@@ -63,13 +64,15 @@ export default function Setup2FA() {
         </p>
 
         <div className="flex flex-col items-center gap-4 mb-6">
-          <div className="rounded-lg border border-border p-4 bg-surface">
-            <img
-              src={`https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(data.otpauthUrl)}`}
-              alt="2FA QR Code"
-              className="h-48 w-48"
-            />
-          </div>
+          {/* Drawn here: the address in it holds the secret. The quiet zone is part of the code. */}
+          <QRCodeSVG
+            value={data.otpauthUrl}
+            size={208}
+            marginSize={4}
+            role="img"
+            title="2FA QR code"
+            className="rounded-sm"
+          />
           <div className="text-center">
             <p className="text-xs text-text-secondary mb-1">Or enter this secret manually:</p>
             <code className="text-sm bg-surface-secondary px-3 py-1 rounded-md font-mono select-all">
