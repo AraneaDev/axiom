@@ -15,118 +15,63 @@
 </div>
 <!-- aranea-top:end -->
 
-A self-hosted Jira and Confluence replacement built for agents. You get issue tracking, sprints, boards, and a collaborative wiki, plus an MCP server so your agents can work in the same projects you do. A GitHub integration for the code side is planned.
+Axiom is a place to plan work and write it down, on your own server. It has issues, boards, sprints and a wiki, and replaces Jira and Confluence. Coding agents work in it too, with their own tokens and a history of what they changed.
 
-
----
-
-## Features
-
-- Issue tracking with sprints, boards, epics, custom fields, and automation rules
-- Wiki with real-time collaborative editing (Yjs/WebSocket)
-- Full-text search across issues and wiki pages
-- Role-based access control (RBAC) with org/team hierarchy
-- Outbound webhooks as an automation action
-- MCP server with five tools for AI agent integration
-- Dark mode with full design token system
-- GitHub integration (planned)
-
----
-
-## Tech Stack
-
-| Layer | Technologies |
-|-------|-------------|
-| Backend | Node.js, Express, TypeScript, Prisma, PostgreSQL |
-| Frontend | React 19, Vite, TailwindCSS v4, TanStack Query, Zustand |
-| Editor | TipTap (ProseMirror) with markdown, mentions, issue references |
-| Real-time | WebSocket, Yjs CRDT |
-| Testing | Vitest (unit/integration), Playwright (E2E) |
-| AI | MCP server with five tools |
-| Production | One container: Express serves the built SPA and the API |
-
----
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="docs/images/app/board-light.png">
+  <img src="docs/images/app/board-dark.png" alt="A project board in Axiom with issues in columns, coloured by priority">
+</picture>
 
 ## Install
 
-```bash
-npm run docker:dev          # Start PostgreSQL, Redis, API, worker, and frontend (ports 5432, 3000, 7000)
-npm run db:seed             # Seed demo data (idempotent, safe to re-run)
-```
-
----
-
-## Development
+You need Git and [Docker](https://docs.docker.com/engine/install/) with Docker Compose. This gets the code, makes the secrets and starts Axiom:
 
 ```bash
-npm run dev                 # Backend with tsx watch (port 3000)
-cd frontend && npm run dev  # Vite dev server (port 7000)
-npm run check               # Full: typecheck + lint + format + test
-npx tsc --noEmit            # Backend typecheck only
-cd frontend && npx tsc --noEmit  # Frontend typecheck only
+git clone https://github.com/AraneaDev/axiom.git
+cd axiom
+cat > .env <<EOF
+FRONTEND_URL=http://localhost:7000
+CORS_ORIGIN=http://localhost:7000
+POSTGRES_PASSWORD=$(openssl rand -hex 32)
+REDIS_PASSWORD=$(openssl rand -hex 32)
+JWT_SECRET=$(openssl rand -hex 32)
+JWT_REFRESH_SECRET=$(openssl rand -hex 32)
+AXIOM_ENCRYPTION_KEY=$(openssl rand -base64 32)
+EOF
+docker compose up -d --build
 ```
 
----
+Open `http://localhost:7000/register` and make your account. The first one becomes the admin. Keep a copy of `AXIOM_ENCRYPTION_KEY`, because a backup is incomplete without it. [Install Axiom](docs/get-started/install.md) explains each step and what to do before others use it.
 
-## Testing
+## Connect an agent
 
-| Suite | Command |
-|-------|---------|
-| Unit / Integration | `npm run test` |
-| E2E | `npm run e2e` |
-| Frontend Components | `cd frontend && npm run test` |
-| Query Engine | `cd src/lib/query-engine && npx vitest run --config vitest.config.ts` |
-| Full Check | `npm run check` |
+Open **Settings**, **Connect an agent**. Axiom makes a token and shows the command for Claude Code or the settings for Codex:
 
-All backend tests run against a real PostgreSQL instance -- no mocked databases.
-
----
-
-## Architecture
-
-```
-src/
-  modules/          # 31 feature modules (controller -> service -> routes)
-  middleware/       # Auth, RBAC, CSRF, error handling
-  mcp/              # MCP server (five tools)
-  utils/            # Shared utilities (pandoc, validation, mentions)
-frontend/src/
-  pages/            # Route components (lazy loaded)
-  components/       # Shared UI library (shared components, 100% tested)
-  api/              # API client with auto token refresh
-  stores/           # Zustand state management
-  hooks/            # Custom React hooks
+```bash
+claude mcp add --transport http axiom https://axiom.example.com/api/mcp \
+  --header "Authorization: Token tk_..."
 ```
 
-Each backend module follows the **controller -> service -> routes** pattern. Controllers handle HTTP request/response; services contain business logic with Prisma. Services never touch `req`/`res`.
+The agent can then search, read and change issues and pages, within the scopes you chose. Some calls wait until you approve them in the web app, such as deleting an issue or merging a pull request.
 
----
+## What you get
 
-## API
+- **Issues and boards**: your own columns, limits, custom fields, sub-issues and links
+- **Sprints and roadmap**: a backlog, sprint reports, a timeline and milestones
+- **Wiki**: Markdown pages that several people edit at once, with live query results in them
+- **Queries**: a query language for search, dashboards and automation
+- **GitHub**: branches, pull requests and checks on the issue, import of GitHub Issues and release notes
+- **Agents**: an MCP server, approvals, and service accounts for bots that run without you
 
-All API routes are mounted under `/api/*`.
+Axiom hosts no code and runs no agents itself.
 
-Interactive API docs available at `/api/docs` (Scalar UI), raw OpenAPI 3.1 spec at `/api/openapi.json`.
-
-Rate limiting: 300 req/min global, 15 req/min on auth endpoints.
-
-Authentication uses JWT access + refresh tokens with automatic refresh on 401. CSRF protection via `X-Requested-With` header on all mutating requests. Structured request logging with pino and per-request correlation IDs (`X-Request-Id`).
-
-The MCP server has five tools (search, read, describe, act, upload) that cover the developer loop: issues, comments, worklogs, links, attachments, wiki pages, sprints and the org, team and project reads. The rest of the API follows later.
-
----
-
-## Design System
-
-The frontend uses CSS variable design tokens for consistent theming with full dark mode support. Available tokens cover text, surfaces, borders, and semantic colors (primary, danger, warning, success, accent).
-
-All icons use [Lucide](https://lucide.dev). The shared component library in `frontend/src/components/ui/` provides accessible, composable components following the `forwardRef` pattern with variant/size maps. All components have unit tests.
+[First project](docs/get-started/first-project.md) · [Queries](docs/use/search-and-queries.md) · [Approvals](docs/agents/approvals.md) · [Set up GitHub](docs/github/set-up.md) · [Deployment](docs/deployment.md) · [All pages](docs/README.md)
 
 <!-- aranea-end:start -->
 
 ---
 
-[Documentation](https://axiom.aranea.dev) · [License](LICENSE)
+[Documentation](https://axiom.aranea.dev) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [License](LICENSE)
 
 See the other [Aranea tools](https://aranea.dev/tools).
 
