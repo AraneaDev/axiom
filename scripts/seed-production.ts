@@ -187,7 +187,7 @@ async function main() {
   const docsDir = path.resolve(__dirname, '..', 'docs');
   let totalPages = 0;
   if (fs.existsSync(docsDir)) {
-    const docFiles = fs.readdirSync(docsDir).filter((f) => f.endsWith('.md') && f !== 'README.md');
+    const docFiles = fs.readdirSync(docsDir).filter((f) => f.endsWith('.md') && !/^(README|index)\.md$/.test(f));
     for (const file of docFiles) {
       const slug = file.replace(/\.md$/, '');
       const body = fs.readFileSync(path.join(docsDir, file), 'utf-8');

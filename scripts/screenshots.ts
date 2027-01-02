@@ -263,6 +263,15 @@ async function prepare(): Promise<{ session: Session; ids: Ids }> {
   }
 }
 
+/** A crashed tab can leave a call waiting for ever. */
+function within<T>(ms: number, work: Promise<T>): Promise<T> {
+  let timer: NodeJS.Timeout;
+  const limit = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(new Error(`no answer in ${ms} ms`)), ms);
+  });
+  return Promise.race([work, limit]).finally(() => clearTimeout(timer));
+}
+
 const PER_BROWSER = 12;
 
 const calls: number[] = [];
@@ -314,7 +323,7 @@ async function main(): Promise<void> {
 
   mkdirSync(out, { recursive: true });
   const contextFor = async (signedIn: boolean) => {
-    const browser = await chromium.launch();
+    const browser = await chromium.launch({ args: ['--disable-gpu'] });
     const context = await browser.newContext({
       viewport: { width: 1280, height: 800 },
       reducedMotion: 'reduce',
@@ -341,6 +350,11 @@ async function main(): Promise<void> {
     const errors: string[] = [];
     page.on('pageerror', (error) => errors.push(error.message));
     await open(page, url);
+    // Over the request limit the app takes you for signed out, and that is a picture of nothing
+    if (!SIGNED_OUT.has(key) && (await page.getByRole('link', { name: 'Sign in' }).count()) > 0) {
+      await new Promise((done) => setTimeout(done, 30_000));
+      throw new Error('signed out, most likely by the request limit');
+    }
     for (const width of widths) {
       await page.setViewportSize({ width, height: Math.round((width * 10) / 16) });
       for (const theme of ['dark', 'light']) {
@@ -365,16 +379,16 @@ async function main(): Promise<void> {
     let browser = await contextFor(withSession);
     let taken = 0;
     const attempt = async (shot: (typeof shots)[number]) => {
-      // The headless browser dies of its own accord after some forty of these
+      // A fresh browser now and then keeps the memory down
       if (++taken % PER_BROWSER === 0) {
-        await browser.close().catch(() => undefined);
+        await within(5000, browser.close()).catch(() => undefined);
         browser = await contextFor(withSession);
       }
       const page = await browser.newPage();
       try {
-        await shoot(page, shot);
+        await within(60_000, shoot(page, shot));
       } finally {
-        await page.close().catch(() => undefined);
+        await within(5000, page.close()).catch(() => undefined);
       }
     };
     for (let next = queue.shift(); next; next = queue.shift()) {
@@ -387,7 +401,7 @@ async function main(): Promise<void> {
         })
         .catch((error: unknown) => problems.push(`${shot.key}: ${String(error).split('\n')[0]}`));
     }
-    await browser.close();
+    await within(5000, browser.close()).catch(() => undefined);
   };
   await Promise.all([lane(signedIn, true), lane(signedIn, true), lane(signedOut, false)]);
   if (problems.length > 0) {

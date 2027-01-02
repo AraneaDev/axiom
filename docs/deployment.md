@@ -36,7 +36,7 @@ Axiom runs as a set of Docker containers (API, worker, PostgreSQL, Redis) orches
 Clone the repository and configure the environment:
 
 ```bash
-git clone <repo-url> /opt/axiom
+git clone https://github.com/AraneaDev/axiom.git /opt/axiom
 cd /opt/axiom
 cp .env.staging.example .env
 ```
@@ -114,13 +114,9 @@ systemctl reload apache2
 
 ---
 
-## 5. Seeding a First Admin (Optional)
+## 5. Create the First Admin
 
-```bash
-docker compose exec -e ADMIN_PASSWORD=your-secure-password api npm run db:seed:prod
-```
-
-This creates the admin user `tim` with that password, the Aranea.Dev org, the Axiom team and the Axiom MVP project. It is idempotent and safe to re-run.
+Open `/register` and make an account. The first account becomes platform admin, so do this before you tell others the address. After that, registering needs an invitation.
 
 `npm run db:seed` is for development only. Its demo accounts have a published password, so in production it stops with an error and writes nothing.
 

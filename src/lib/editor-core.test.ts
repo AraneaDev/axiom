@@ -87,7 +87,7 @@ describe('editor core markdown round trip', () => {
     }
     const seeded = fs
       .readdirSync(path.join(__dirname, '..', '..', 'docs'))
-      .filter((f) => f.endsWith('.md') && f !== 'README.md');
+      .filter((f) => f.endsWith('.md') && !/^(README|index)\.md$/.test(f));
     for (const name of seeded) expect(fixtures).toContain(`seed-${name}`);
   });
 

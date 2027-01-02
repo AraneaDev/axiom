@@ -10,6 +10,8 @@ export default defineConfig({
   workers: 1,
   reporter: [['list'], ['html', { open: 'never' }]],
   use: {
+    // The GPU process of the headless browser crashes pages under WSL
+    launchOptions: { args: ['--disable-gpu'] },
     baseURL: process.env.E2E_BASE_URL ?? 'http://localhost:7000',
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',

@@ -563,7 +563,7 @@ async function main() {
   // Auto-import markdown files from docs/ as wiki pages
   const docsDir = path.resolve(__dirname, '..', 'docs');
   if (fs.existsSync(docsDir)) {
-    const docFiles = fs.readdirSync(docsDir).filter((f) => f.endsWith('.md') && f !== 'README.md');
+    const docFiles = fs.readdirSync(docsDir).filter((f) => f.endsWith('.md') && !/^(README|index)\.md$/.test(f));
     for (const file of docFiles) {
       const slug = file.replace(/\.md$/, '');
       const existingPage = await prisma.page.findUnique({
