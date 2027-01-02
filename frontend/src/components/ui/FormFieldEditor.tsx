@@ -37,7 +37,7 @@ const HAS_OPTIONS = ['SELECT', 'RADIO', 'MULTISELECT'];
 const IS_CONTENT = ['HEADING', 'DESCRIPTION'];
 
 const inputClass =
-  'w-full h-8 px-2.5 text-[13px] bg-surface border border-border rounded-md focus:outline-none focus:border-primary text-text placeholder:text-text-tertiary';
+  'w-full h-8 px-2.5 text-[13px] bg-surface border border-border rounded-md focus:border-primary text-text placeholder:text-text-tertiary';
 
 /**
  * Expandable editor panel for a single form field. Configures type, label,
@@ -95,9 +95,7 @@ export function FormFieldEditor({ field, onUpdate, onDelete }: FormFieldEditorPr
         <div className="px-3 pb-3 space-y-3 border-t border-border">
           {/* Type */}
           <div className="pt-3 space-y-1">
-            <label className="text-[11px] font-medium text-text-secondary uppercase tracking-wide">
-              Type
-            </label>
+            <label className="label-mono">Type</label>
             <select
               value={field.type}
               onChange={(e) => update({ type: e.target.value })}
@@ -113,9 +111,7 @@ export function FormFieldEditor({ field, onUpdate, onDelete }: FormFieldEditorPr
 
           {/* Label */}
           <div className="space-y-1">
-            <label className="text-[11px] font-medium text-text-secondary uppercase tracking-wide">
-              {isContent ? 'Content' : 'Label'}
-            </label>
+            <label className="label-mono">{isContent ? 'Content' : 'Label'}</label>
             <input
               type="text"
               value={field.label}
@@ -130,9 +126,7 @@ export function FormFieldEditor({ field, onUpdate, onDelete }: FormFieldEditorPr
               {/* Placeholder */}
               {field.type !== 'CHECKBOX' && (
                 <div className="space-y-1">
-                  <label className="text-[11px] font-medium text-text-secondary uppercase tracking-wide">
-                    Placeholder
-                  </label>
+                  <label className="label-mono">Placeholder</label>
                   <input
                     type="text"
                     value={field.placeholder ?? ''}
@@ -145,9 +139,7 @@ export function FormFieldEditor({ field, onUpdate, onDelete }: FormFieldEditorPr
 
               {/* Help text */}
               <div className="space-y-1">
-                <label className="text-[11px] font-medium text-text-secondary uppercase tracking-wide">
-                  Help text
-                </label>
+                <label className="label-mono">Help text</label>
                 <input
                   type="text"
                   value={field.helpText ?? ''}
@@ -163,16 +155,14 @@ export function FormFieldEditor({ field, onUpdate, onDelete }: FormFieldEditorPr
                   type="checkbox"
                   checked={field.required}
                   onChange={(e) => update({ required: e.target.checked })}
-                  className="rounded border-border text-primary focus:ring-primary/30"
+                  className="rounded border-border-control text-primary"
                 />
                 <span className="text-[13px] text-text">Required</span>
               </label>
 
               {/* Issue field mapping */}
               <div className="space-y-1">
-                <label className="text-[11px] font-medium text-text-secondary uppercase tracking-wide">
-                  Map to issue field
-                </label>
+                <label className="label-mono">Map to issue field</label>
                 <select
                   value={field.issueFieldMapping ?? ''}
                   onChange={(e) => update({ issueFieldMapping: e.target.value || null })}
@@ -189,9 +179,7 @@ export function FormFieldEditor({ field, onUpdate, onDelete }: FormFieldEditorPr
               {/* Options editor for select types */}
               {hasOptions && (
                 <div className="space-y-1">
-                  <label className="text-[11px] font-medium text-text-secondary uppercase tracking-wide">
-                    Options
-                  </label>
+                  <label className="label-mono">Options</label>
                   <FieldOptionEditor
                     options={(field.options as FieldOption[] | null | undefined) ?? []}
                     onChange={(opts) => update({ options: opts })}

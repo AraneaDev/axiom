@@ -38,7 +38,7 @@ export function BoardSwimLaneSection({
         variant="ghost"
         size="xs"
         onClick={() => setOpen((o) => !o)}
-        className="flex items-center gap-1.5 text-xs font-semibold text-text-secondary uppercase tracking-wider mb-1 px-1 hover:text-text w-full justify-start"
+        className="label-mono flex items-center gap-1.5 mb-1 px-1 hover:text-text w-full justify-start"
       >
         {open ? <ChevronDown className="h-3 w-3" /> : <ChevronRight className="h-3 w-3" />}
         {lane.label}

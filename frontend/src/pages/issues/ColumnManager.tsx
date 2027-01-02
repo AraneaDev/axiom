@@ -244,7 +244,7 @@ export function ColumnManager({ open, onClose, projectId, columns }: ColumnManag
                   size="xs"
                   onClick={() => handleToggleDone(row)}
                   className={cn(
-                    'text-xs px-1.5 py-0.5 rounded-full border shrink-0',
+                    'text-xs px-1.5 py-0.5 rounded-sm border shrink-0',
                     row.isDone
                       ? 'bg-success/10 text-success border-success/30'
                       : 'bg-surface-tertiary text-text-tertiary border-border-light',
@@ -272,7 +272,7 @@ export function ColumnManager({ open, onClose, projectId, columns }: ColumnManag
                 />
 
                 {row.isDefault && (
-                  <span className="text-xs px-1.5 py-0.5 rounded-full bg-primary-light text-primary shrink-0">
+                  <span className="text-xs px-1.5 py-0.5 rounded-sm bg-primary-light text-primary shrink-0">
                     Default
                   </span>
                 )}

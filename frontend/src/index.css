@@ -141,6 +141,25 @@
   --shadow-glow: 0 0 0 3px rgba(59, 255, 158, 0.2);
 }
 
+/* The head above a group, a table column or a board column. Capitals are only looks here: the
+   text stays as it is written. */
+@utility label-mono {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-tertiary);
+}
+
+/* The entry of a menu that is open now */
+@utility nav-selected {
+  color: var(--color-text);
+  font-weight: 500;
+  background-color: color-mix(in srgb, var(--color-primary) 8%, transparent);
+  box-shadow: inset 2px 0 0 var(--color-primary);
+}
+
 /* Clickable elements should always show pointer cursor */
 a,
 button,
@@ -192,8 +211,13 @@ body {
 
 /* Focus ring */
 *:focus-visible {
-  outline: none;
-  box-shadow: var(--shadow-glow);
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* A field fills its box, so its line goes on the edge */
+:is(input, select, textarea):focus-visible {
+  outline-offset: -1px;
 }
 
 /* Smooth transitions (covers theme toggle + interactive elements) */

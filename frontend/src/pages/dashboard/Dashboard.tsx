@@ -191,10 +191,10 @@ export default function Dashboard() {
                     <Link
                       key={org.id}
                       to={`/${org.slug}`}
-                      className="group rounded-lg border border-border bg-surface-elevated overflow-hidden hover:shadow-md transition-all duration-150"
+                      className="group rounded-lg border border-border bg-surface-elevated overflow-hidden transition-all duration-150"
                     >
                       <div className="h-10 bg-primary-light flex items-end px-4 pb-2">
-                        <div className="h-8 w-8 rounded-md bg-primary flex items-center justify-center shadow-sm -mb-4 ring-2 ring-surface-elevated">
+                        <div className="h-8 w-8 rounded-md bg-primary flex items-center justify-center -mb-4 ring-2 ring-surface-elevated">
                           <span className="text-text-inverse text-xs font-bold">{org.name[0]}</span>
                         </div>
                       </div>

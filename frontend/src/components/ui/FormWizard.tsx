@@ -48,7 +48,7 @@ function renderField(
   onChange: (fieldId: string, val: unknown) => void,
 ) {
   const inputClass =
-    'w-full px-3 py-2 text-[14px] bg-surface border border-border rounded-md focus:outline-none focus:border-primary text-text placeholder:text-text-tertiary';
+    'w-full px-3 py-2 text-[14px] bg-surface border border-border rounded-md focus:border-primary text-text placeholder:text-text-tertiary';
 
   switch (field.type) {
     case 'HEADING':
@@ -119,7 +119,7 @@ function renderField(
                   checked={value === opt.value}
                   onChange={() => onChange(field.id, opt.value)}
                   required={field.required}
-                  className="text-primary focus:ring-primary/30"
+                  className="text-primary"
                 />
                 <span className="text-[14px] text-text">{opt.label}</span>
               </label>
@@ -149,7 +149,7 @@ function renderField(
                       : selected.filter((v) => v !== opt.value);
                     onChange(field.id, next);
                   }}
-                  className="rounded border-border text-primary focus:ring-primary/30"
+                  className="rounded border-border-control text-primary"
                 />
                 <span className="text-[14px] text-text">{opt.label}</span>
               </label>
@@ -169,7 +169,7 @@ function renderField(
               checked={!!value}
               onChange={(e) => onChange(field.id, e.target.checked)}
               required={field.required}
-              className="mt-0.5 rounded border-border text-primary focus:ring-primary/30"
+              className="mt-0.5 rounded border-border-control text-primary"
             />
             <span className="text-[14px] text-text">
               {field.label}

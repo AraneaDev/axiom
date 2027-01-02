@@ -95,7 +95,7 @@ export default function ProjectAnalytics() {
 
   const sidebar = (
     <div className="space-y-3">
-      <h3 className="text-xs font-medium text-text-tertiary uppercase tracking-wide">Summary</h3>
+      <h3 className="label-mono">Summary</h3>
       <SummaryCard
         icon={<ListChecks className="h-4 w-4 text-primary" />}
         label="Total Issues"

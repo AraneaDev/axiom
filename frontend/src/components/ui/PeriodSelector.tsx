@@ -29,7 +29,7 @@ export function PeriodSelector({ value, onChange, className }: PeriodSelectorPro
       <select
         value={value}
         onChange={(e) => onChange(e.target.value as Period)}
-        className="appearance-none rounded-md border border-border bg-surface px-3 py-1.5 pr-8 text-sm text-text focus:outline-none focus:ring-2 focus:ring-primary"
+        className="appearance-none rounded-md border border-border-control bg-surface px-3 py-1.5 pr-8 text-sm text-text"
       >
         {PERIOD_OPTIONS.map((opt) => (
           <option key={opt.value} value={opt.value}>

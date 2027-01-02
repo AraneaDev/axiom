@@ -54,7 +54,7 @@ export default function Register() {
       <PublicHeader />
 
       <div className="flex-1 flex items-center justify-center px-4">
-        <Card className="w-full max-w-sm p-8 shadow-sm">
+        <Card className="w-full max-w-sm p-8">
           {settingsLoading ? (
             <div className="flex justify-center py-8">
               <Spinner size="md" />

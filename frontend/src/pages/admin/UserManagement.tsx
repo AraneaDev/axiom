@@ -69,9 +69,7 @@ function UserDetailModal({ user, onClose }: { user: AdminUser; onClose: () => vo
 
         {user.orgMemberships.length > 0 && (
           <div>
-            <p className="text-xs font-semibold text-text-tertiary uppercase tracking-wide mb-2">
-              Organizations
-            </p>
+            <p className="label-mono mb-2">Organizations</p>
             <div className="space-y-1">
               {user.orgMemberships.map((m) => (
                 <div
@@ -90,9 +88,7 @@ function UserDetailModal({ user, onClose }: { user: AdminUser; onClose: () => vo
 
         {user.teamMemberships && user.teamMemberships.length > 0 && (
           <div>
-            <p className="text-xs font-semibold text-text-tertiary uppercase tracking-wide mb-2">
-              Teams
-            </p>
+            <p className="label-mono mb-2">Teams</p>
             <div className="space-y-1">
               {user.teamMemberships.map((m) => (
                 <div

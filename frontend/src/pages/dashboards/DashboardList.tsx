@@ -110,7 +110,7 @@ export default function DashboardList() {
             <Link
               key={dashboard.id}
               to={`/dashboards/${dashboard.id}`}
-              className="rounded-lg border border-border bg-surface p-4 hover:border-primary/50 hover:shadow-sm transition-all"
+              className="rounded-lg border border-border bg-surface p-4 hover:border-primary/50 transition-all"
             >
               <div className="flex items-center gap-2 mb-1">
                 <LayoutDashboard className="h-4 w-4 shrink-0 text-primary" />

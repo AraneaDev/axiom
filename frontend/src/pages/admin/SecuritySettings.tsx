@@ -179,7 +179,7 @@ function SecuritySettingsForm({ settings }: { settings: SiteSettings }) {
           >
             <span
               className={cn(
-                'pointer-events-none inline-block h-5 w-5 rounded-full bg-white shadow-sm transition-transform mt-0.5',
+                'pointer-events-none inline-block h-5 w-5 rounded-full bg-white transition-transform mt-0.5',
                 enforce2fa ? 'translate-x-5 ml-0.5' : 'translate-x-0.5',
               )}
             />

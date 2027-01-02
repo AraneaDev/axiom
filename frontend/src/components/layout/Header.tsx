@@ -42,7 +42,7 @@ export function Header() {
         variant="secondary"
         size="sm"
         onClick={toggleSearch}
-        className="flex items-center gap-2 rounded-full bg-surface-tertiary px-4 py-1.5 text-text-secondary hover:text-text w-80"
+        className="flex items-center gap-2 rounded-sm bg-surface-tertiary px-4 py-1.5 text-text-secondary hover:text-text w-80"
       >
         <Search className="h-3.5 w-3.5" />
         <span className="text-xs">Search anything...</span>

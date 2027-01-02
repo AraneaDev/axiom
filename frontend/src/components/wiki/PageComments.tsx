@@ -129,7 +129,7 @@ function ReactionBar({
             key={group.type}
             type="button"
             className={cn(
-              'inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs border transition-colors',
+              'inline-flex items-center gap-1 rounded-sm px-2 py-0.5 text-xs border transition-colors',
               hasReacted
                 ? 'border-primary bg-primary/10 text-primary'
                 : 'border-border bg-surface-tertiary text-text-secondary hover:border-primary/50',

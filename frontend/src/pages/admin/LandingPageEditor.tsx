@@ -86,7 +86,7 @@ function LandingPageForm({ settings }: { settings: SiteSettings }) {
               onChange={(e) => setHeroSubtitle(e.target.value)}
               placeholder="A short description of your instance"
               rows={2}
-              className="w-full rounded-md border border-border bg-surface px-3 py-2 text-sm text-text placeholder:text-text-tertiary focus:border-border-focus focus:outline-none focus:ring-1 focus:ring-border-focus"
+              className="w-full rounded-md border border-border-control bg-surface px-3 py-2 text-sm text-text placeholder:text-text-tertiary focus:border-border-focus"
             />
           </div>
           <div className="grid grid-cols-2 gap-4">
@@ -124,7 +124,7 @@ function LandingPageForm({ settings }: { settings: SiteSettings }) {
             onChange={(e) => setBodyMarkdown(e.target.value)}
             placeholder="Add additional content here (HTML supported)"
             rows={12}
-            className="w-full rounded-md border border-border bg-surface px-3 py-2 text-sm text-text font-mono placeholder:text-text-tertiary focus:border-border-focus focus:outline-none focus:ring-1 focus:ring-border-focus"
+            className="w-full rounded-md border border-border-control bg-surface px-3 py-2 text-sm text-text font-mono placeholder:text-text-tertiary focus:border-border-focus"
           />
         </div>
       </Card>

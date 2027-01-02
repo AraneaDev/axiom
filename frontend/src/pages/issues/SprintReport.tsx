@@ -108,7 +108,7 @@ function IssueTable({
               </Badge>
             )}
             {issue.storyPoints != null && (
-              <span className="text-[10px] bg-surface-tertiary text-text-secondary px-1.5 py-0.5 rounded-full tabular-nums">
+              <span className="text-[10px] bg-surface-tertiary text-text-secondary px-1.5 py-0.5 rounded-sm tabular-nums">
                 {issue.storyPoints} SP
               </span>
             )}

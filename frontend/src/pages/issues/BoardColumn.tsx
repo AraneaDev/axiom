@@ -105,7 +105,7 @@ export function BoardColumn({
               <ShieldCheck className="h-3.5 w-3.5 text-warning" />
             </span>
           )}
-          <h3 className="text-sm font-semibold text-text">{column.name}</h3>
+          <h3 className="label-mono text-text-secondary">{column.name}</h3>
           <span
             className={cn(
               'text-xs bg-surface-tertiary rounded-full px-1.5',

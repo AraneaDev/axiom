@@ -136,7 +136,7 @@ export function OnboardingWizard() {
         </div>
 
         {/* Card */}
-        <div className="bg-surface border border-border rounded-xl shadow-sm p-8">
+        <div className="bg-surface border border-border rounded-xl p-8">
           {/* Step 0: Welcome */}
           {step === 0 && (
             <div className="text-center">

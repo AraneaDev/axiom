@@ -55,7 +55,7 @@ export const ApprovalBadge = forwardRef<HTMLSpanElement, ApprovalBadgeProps>(
         ref={ref}
         title={tooltip}
         className={cn(
-          'inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 text-xs font-medium leading-none transition-colors duration-150',
+          'inline-flex items-center gap-1 rounded-sm px-1.5 py-0.5 text-xs font-medium leading-none transition-colors duration-150',
           config.className,
           className,
         )}

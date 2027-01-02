@@ -23,7 +23,5 @@ export function PriorityBadge({ priority, display = 'full', className }: Priorit
   const label =
     display === 'short' ? priority[0] : (PRIORITY_LABELS[priority as Priority] ?? priority);
 
-  return (
-    <span className={cn('text-xs px-1.5 py-0.5 rounded-full', colors, className)}>{label}</span>
-  );
+  return <span className={cn('text-xs px-1.5 py-0.5 rounded-sm', colors, className)}>{label}</span>;
 }

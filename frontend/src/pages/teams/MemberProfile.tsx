@@ -132,7 +132,7 @@ export default function MemberProfile() {
         <div className="space-y-4">
           {/* Stats */}
           <Card className="p-5 space-y-3">
-            <p className="text-xs text-text-secondary uppercase font-semibold">Stats</p>
+            <p className="label-mono">Stats</p>
             <div className="flex items-center justify-between">
               <span className="text-sm text-text-secondary flex items-center gap-2">
                 <ListChecks className="h-4 w-4" /> Assigned Issues
@@ -143,7 +143,7 @@ export default function MemberProfile() {
 
           {/* Details */}
           <Card className="p-5 space-y-3">
-            <p className="text-xs text-text-secondary uppercase font-semibold">Details</p>
+            <p className="label-mono">Details</p>
             {/* Only team ADMINs, org OWNERs/ADMINs and platform admins receive the email */}
             {profile.email && (
               <div className="flex items-center gap-2 text-sm">

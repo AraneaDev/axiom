@@ -34,9 +34,7 @@ export function ProjectSettingsLayout() {
   return (
     <div className="flex gap-8">
       <nav className="w-56 shrink-0">
-        <h2 className="text-[11px] font-medium text-text-tertiary uppercase tracking-wider px-3 mb-2">
-          Project Settings
-        </h2>
+        <h2 className="label-mono px-3 mb-2">Project Settings</h2>
         <div className="space-y-0.5">
           {settingsNav.map((item) => (
             <NavLink
@@ -46,8 +44,8 @@ export function ProjectSettingsLayout() {
                 cn(
                   'flex items-center gap-2 rounded-md px-3 py-1.5 text-[13px] transition-all duration-150',
                   isActive
-                    ? 'bg-primary/10 text-primary font-semibold border-l-2 border-primary'
-                    : 'text-text-secondary hover:text-text hover:bg-surface-tertiary border-l-2 border-transparent',
+                    ? 'nav-selected'
+                    : 'text-text-secondary hover:text-text hover:bg-surface-tertiary',
                 )
               }
             >

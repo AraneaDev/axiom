@@ -241,7 +241,7 @@ export function PageViewSidebar({
     <div className={cn('', className)}>
       {!embedded && (
         <div className="flex items-center justify-between mb-2">
-          <h3 className="text-xs font-semibold text-text-secondary uppercase tracking-wide flex items-center gap-1.5">
+          <h3 className="label-mono flex items-center gap-1.5">
             Pages
             {hasPermissions && (
               <span title="This space has custom access permissions">

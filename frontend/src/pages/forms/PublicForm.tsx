@@ -121,7 +121,7 @@ export default function PublicForm() {
         </div>
 
         {/* Form card */}
-        <div className="bg-surface border border-border rounded-xl p-6 shadow-sm">
+        <div className="bg-surface border border-border rounded-xl p-6">
           {submitError && (
             <div className="mb-4 text-[13px] text-danger bg-danger-light border border-danger/20 rounded-md px-3 py-2">
               {submitError}

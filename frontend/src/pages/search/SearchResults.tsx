@@ -217,7 +217,7 @@ export default function SearchResults() {
       {displayResults.map((group: SearchResult) => (
         <div key={group.type} className="mb-8">
           {activeType === 'all' && (
-            <h2 className="text-sm font-semibold text-text-secondary uppercase tracking-wide mb-3">
+            <h2 className="label-mono mb-3">
               {group.type} ({group.total || group.items.length})
             </h2>
           )}

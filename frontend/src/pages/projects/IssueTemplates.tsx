@@ -182,7 +182,7 @@ export default function IssueTemplates() {
                 size="xs"
                 onClick={() => toggleLabel(label.name)}
                 className={cn(
-                  'inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium transition-opacity',
+                  'inline-flex items-center rounded-sm px-2.5 py-0.5 text-xs font-medium transition-opacity',
                   formLabels.includes(label.name)
                     ? 'opacity-100 ring-2 ring-border-focus'
                     : 'opacity-50 hover:opacity-75',

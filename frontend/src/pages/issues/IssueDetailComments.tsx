@@ -102,7 +102,7 @@ export function IssueDetailComments({
 
   return (
     <>
-      <h2 className="text-sm font-semibold uppercase tracking-wider text-text-tertiary mb-4">
+      <h2 className="label-mono mb-4">
         Comments
         {sortedComments.length > 0 && (
           <Badge size="sm" className="ml-2">

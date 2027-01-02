@@ -77,9 +77,7 @@ export function TemplatePicker({ templates, onSelect, onBlank }: TemplatePickerP
           {/* Built-in templates */}
           {builtIn.length > 0 && (
             <div>
-              <div className="text-xs font-medium uppercase tracking-wider text-text-tertiary mb-2">
-                Built-in
-              </div>
+              <div className="label-mono mb-2">Built-in</div>
               <div className="grid grid-cols-2 gap-2">
                 {builtIn.map((tpl) => {
                   const Icon = BLUEPRINT_ICONS[tpl.name] ?? FileText;
@@ -115,9 +113,7 @@ export function TemplatePicker({ templates, onSelect, onBlank }: TemplatePickerP
           {/* Custom templates */}
           {custom.length > 0 && (
             <div>
-              <div className="text-xs font-medium uppercase tracking-wider text-text-tertiary mb-2">
-                Custom
-              </div>
+              <div className="label-mono mb-2">Custom</div>
               <div className="grid grid-cols-2 gap-2">
                 {custom.map((tpl) => (
                   <Button

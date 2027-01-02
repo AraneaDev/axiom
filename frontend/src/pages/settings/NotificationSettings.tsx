@@ -130,7 +130,7 @@ export default function NotificationSettings() {
       ]}
     >
       <Card>
-        <div className="grid grid-cols-[1fr_80px_80px] items-center gap-4 px-4 py-3 border-b border-border bg-surface-secondary text-xs font-semibold text-text-secondary uppercase tracking-wide">
+        <div className="label-mono grid grid-cols-[1fr_80px_80px] items-center gap-4 px-4 py-3 border-b border-border bg-surface-secondary">
           <span>Event</span>
           <span className="text-center flex items-center justify-center gap-1">
             <Monitor className="h-3.5 w-3.5" /> In-app

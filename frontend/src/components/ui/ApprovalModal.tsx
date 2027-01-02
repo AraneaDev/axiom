@@ -149,7 +149,7 @@ export function ApprovalModal({
               placeholder="Search members..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-8 pr-3 py-1.5 text-sm bg-surface border border-border rounded-md text-text placeholder:text-text-tertiary focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-border-focus"
+              className="w-full pl-8 pr-3 py-1.5 text-sm bg-surface border border-border-control rounded-md text-text placeholder:text-text-tertiary focus:border-border-focus"
             />
           </div>
 

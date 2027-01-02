@@ -50,7 +50,7 @@ export function CustomFieldEditor({ issueId, projectId, teamMembers }: CustomFie
 
   return (
     <div className="border-t border-border-light pt-3 mt-4">
-      <p className="text-xs text-text-tertiary uppercase tracking-wider font-medium mb-2 flex items-center gap-1.5">
+      <p className="label-mono mb-2 flex items-center gap-1.5">
         Custom Fields
         {setFieldValueMutation.isPending && <Spinner size="xs" />}
       </p>

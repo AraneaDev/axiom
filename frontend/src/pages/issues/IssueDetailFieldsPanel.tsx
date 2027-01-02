@@ -59,9 +59,7 @@ export function IssueDetailFieldsPanel({
       <div className="grid grid-cols-2 gap-3">
         {/* Status */}
         <div>
-          <p className="text-xs uppercase tracking-wider text-text-tertiary font-medium mb-1.5">
-            Status
-          </p>
+          <p className="label-mono mb-1.5">Status</p>
           <div className="flex items-center gap-1.5">
             <Badge variant="info">{issue.column?.name ?? 'Backlog'}</Badge>
             {isUpdating && <Spinner size="xs" />}
@@ -70,9 +68,7 @@ export function IssueDetailFieldsPanel({
 
         {/* Type */}
         <div>
-          <p className="text-xs uppercase tracking-wider text-text-tertiary font-medium mb-1.5">
-            Type
-          </p>
+          <p className="label-mono mb-1.5">Type</p>
           {editingField === 'type' ? (
             <div className="flex flex-wrap gap-1">
               {Object.entries(ISSUE_TYPE_LABELS).map(([key, label]) => (
@@ -106,9 +102,7 @@ export function IssueDetailFieldsPanel({
 
         {/* Priority */}
         <div>
-          <p className="text-xs uppercase tracking-wider text-text-tertiary font-medium mb-1.5">
-            Priority
-          </p>
+          <p className="label-mono mb-1.5">Priority</p>
           {editingField === 'priority' ? (
             <div className="flex flex-wrap gap-1">
               {Object.entries(PRIORITY_LABELS).map(([key, label]) => (
@@ -145,9 +139,7 @@ export function IssueDetailFieldsPanel({
 
         {/* Assignee */}
         <div>
-          <p className="text-xs uppercase tracking-wider text-text-tertiary font-medium mb-1.5">
-            Assignee
-          </p>
+          <p className="label-mono mb-1.5">Assignee</p>
           {editingField === 'assignee' ? (
             <div className="space-y-1 max-h-40 overflow-y-auto">
               <Button
@@ -207,9 +199,7 @@ export function IssueDetailFieldsPanel({
 
         {/* Story Points */}
         <div>
-          <p className="text-xs uppercase tracking-wider text-text-tertiary font-medium mb-1.5">
-            Story Points
-          </p>
+          <p className="label-mono mb-1.5">Story Points</p>
           {editingField === 'storyPoints' ? (
             <div className="flex items-center gap-1">
               <Input
@@ -250,9 +240,7 @@ export function IssueDetailFieldsPanel({
 
         {/* Sprint */}
         <div>
-          <p className="text-xs uppercase tracking-wider text-text-tertiary font-medium mb-1.5">
-            Sprint
-          </p>
+          <p className="label-mono mb-1.5">Sprint</p>
           {editingField === 'sprint' ? (
             <div className="space-y-1 max-h-40 overflow-y-auto">
               <Button
@@ -304,9 +292,7 @@ export function IssueDetailFieldsPanel({
 
         {/* Due date */}
         <div>
-          <p className="text-xs uppercase tracking-wider text-text-tertiary font-medium mb-1.5">
-            Due date
-          </p>
+          <p className="label-mono mb-1.5">Due date</p>
           <Input
             id="due-date"
             type="date"
@@ -330,9 +316,7 @@ export function IssueDetailFieldsPanel({
       {/* Labels */}
       {issue.labels?.length > 0 && (
         <div className="border-t border-border-light pt-3 mt-4">
-          <p className="text-xs uppercase tracking-wider text-text-tertiary font-medium mb-1.5">
-            Labels
-          </p>
+          <p className="label-mono mb-1.5">Labels</p>
           <div className="flex flex-wrap gap-1">
             {issue.labels.map((l) => (
               <Badge key={l.id}>{l.name}</Badge>

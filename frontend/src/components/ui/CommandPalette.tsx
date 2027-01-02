@@ -127,7 +127,7 @@ export function CommandPalette() {
     if (items.length === 0) return null;
     return (
       <div>
-        <div className="flex items-center gap-2 px-4 py-2 text-[11px] font-medium text-text-tertiary uppercase tracking-wider">
+        <div className="label-mono flex items-center gap-2 px-4 py-2">
           {icon}
           {label}
         </div>

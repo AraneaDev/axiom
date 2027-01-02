@@ -82,7 +82,7 @@ export default function WikiHome() {
               key={s.id}
               className={cn(
                 'p-5 transition-all',
-                s.isArchived ? 'opacity-60' : 'hover:border-primary/50 hover:shadow-sm',
+                s.isArchived ? 'opacity-60' : 'hover:border-primary/50',
               )}
             >
               <Link to={`/${org}/${teamSlug}/wiki/${s.slug}`}>

@@ -29,13 +29,13 @@ export const Toggle = forwardRef<HTMLButtonElement, ToggleProps>(
         disabled={disabled}
         onClick={() => onChange(!checked)}
         className={cn(
-          'relative inline-flex shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30 focus-visible:ring-offset-1',
+          'relative inline-flex shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors',
           s.track,
           disabled
             ? 'opacity-40 cursor-not-allowed bg-surface-tertiary'
             : checked
               ? 'bg-primary'
-              : 'bg-surface-tertiary',
+              : 'bg-border-control',
           className,
         )}
         {...props}

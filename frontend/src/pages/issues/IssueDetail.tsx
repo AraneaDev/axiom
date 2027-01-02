@@ -332,7 +332,7 @@ export default function IssueDetail() {
 
         {/* Attachments */}
         <div className="mb-8">
-          <h2 className="text-sm font-semibold uppercase tracking-wider text-text-tertiary mb-3 flex items-center gap-2">
+          <h2 className="label-mono mb-3 flex items-center gap-2">
             <Paperclip className="h-3.5 w-3.5" />
             Attachments
             {attachments.length > 0 && <Badge size="sm">{attachments.length}</Badge>}

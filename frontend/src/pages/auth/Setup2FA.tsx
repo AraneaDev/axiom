@@ -53,7 +53,7 @@ export default function Setup2FA() {
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-surface-secondary">
-      <Card className="w-full max-w-md p-8 shadow-sm">
+      <Card className="w-full max-w-md p-8">
         <div className="flex justify-center mb-6">
           <BrandLockup size="lg" kana />
         </div>

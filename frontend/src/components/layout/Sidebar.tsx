@@ -47,7 +47,7 @@ function NavItem({
           'flex items-center gap-2 rounded-lg px-3 py-2 h-9 text-[13px] transition-all duration-150',
           indent && 'ml-2',
           isActive
-            ? 'bg-primary-light text-primary font-medium'
+            ? 'nav-selected'
             : 'text-text-secondary hover:text-text hover:bg-surface-tertiary',
         )
       }
@@ -78,7 +78,7 @@ function SectionHeader({
         variant="ghost"
         size="xs"
         onClick={onToggle}
-        className="flex items-center gap-1 text-[11px] font-medium uppercase tracking-widest text-text-tertiary hover:text-text-secondary px-0"
+        className="label-mono flex items-center gap-1 hover:text-text-secondary px-0"
         title={collapsed ? `Expand ${label}` : `Collapse ${label}`}
       >
         {onToggle && (
@@ -197,7 +197,7 @@ export function Sidebar() {
                     cn(
                       'flex items-center gap-2 rounded-md px-3 py-1.5 text-[13px] transition-all duration-150',
                       isActive
-                        ? 'bg-primary-light text-primary font-medium'
+                        ? 'nav-selected'
                         : 'text-text-secondary hover:bg-surface-tertiary hover:text-text',
                     )
                   }

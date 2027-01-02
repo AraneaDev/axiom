@@ -247,7 +247,7 @@ export default function TeamMembers() {
         {/* Team summary sidebar */}
         <div className="space-y-4">
           <Card className="p-5">
-            <p className="text-xs text-text-secondary uppercase font-semibold mb-3">Team Summary</p>
+            <p className="label-mono mb-3">Team Summary</p>
             <div className="space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-sm text-text-secondary">Total members</span>

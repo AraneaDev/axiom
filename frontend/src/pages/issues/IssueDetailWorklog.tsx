@@ -96,9 +96,7 @@ export function IssueDetailWorklog({
 
   return (
     <div>
-      <p className="text-xs uppercase tracking-wider text-text-tertiary font-medium mb-1.5">
-        Time Tracking
-      </p>
+      <p className="label-mono mb-1.5">Time Tracking</p>
       <div className="space-y-2">
         {/* Estimate */}
         <div className="flex items-center justify-between">

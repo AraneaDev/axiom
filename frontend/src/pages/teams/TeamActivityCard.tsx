@@ -58,9 +58,7 @@ export function TeamActivityCard({ activity, orgSlug, teamSlug }: TeamActivityCa
   return (
     <Card className="p-5">
       <div className="flex items-center justify-between mb-3">
-        <h3 className="text-sm font-semibold uppercase tracking-wider text-text-tertiary">
-          Recent Activity
-        </h3>
+        <h3 className="label-mono">Recent Activity</h3>
         {activity && activity.length > 0 && (
           <Badge variant="default" size="sm">
             {activity.length}

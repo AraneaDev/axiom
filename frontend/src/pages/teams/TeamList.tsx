@@ -72,7 +72,7 @@ export default function TeamList() {
         <div className="grid gap-4 md:grid-cols-2">
           {teams.map((team) => (
             <Link key={team.id} to={`/${org}/${team.slug}`}>
-              <Card className="p-5 hover:border-primary/50 hover:shadow-sm transition-all">
+              <Card className="p-5 hover:border-primary/50 transition-all">
                 <div className="flex items-center gap-3 mb-3">
                   <div className="flex items-center justify-center h-10 w-10 rounded-md bg-primary-light text-primary">
                     <Users className="h-5 w-5" />

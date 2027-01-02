@@ -64,7 +64,7 @@ export function RoadmapCard({
         onClick={() => onClick(issue)}
         className={cn(
           'group rounded-lg border border-border bg-surface p-2.5 cursor-pointer transition-all duration-150',
-          'hover:border-border-focus hover:shadow-sm',
+          'hover:border-border-focus',
           dragging && 'opacity-50 shadow-lg',
         )}
       >

@@ -188,7 +188,7 @@ export function IssueListTable({
           key={issue.id}
           data-issue-row
           className={cn(
-            'relative p-4 hover:shadow-md hover:-translate-y-px hover:border-primary/30 transition-all duration-150 cursor-pointer',
+            'relative p-4 hover:-translate-y-px hover:border-primary/30 transition-all duration-150 cursor-pointer',
             selectedIds.has(issue.id) && 'border-primary/50 bg-primary-light/5',
             selectedIssueId === issue.id && 'border-primary/50 bg-primary-light/10',
           )}

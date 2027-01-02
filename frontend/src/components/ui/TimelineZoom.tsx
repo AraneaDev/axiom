@@ -34,7 +34,7 @@ export function TimelineZoom({ value, onChange }: TimelineZoomProps) {
             onClick={() => onChange(level.value)}
             className={cn(
               'px-2.5 py-1 text-xs font-medium rounded transition-all duration-150',
-              active ? 'bg-surface text-text shadow-sm' : 'text-text-secondary hover:text-text',
+              active ? 'bg-surface text-text' : 'text-text-secondary hover:text-text',
             )}
             title={`Zoom: ${level.label}`}
           >

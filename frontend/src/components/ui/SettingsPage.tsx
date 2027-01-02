@@ -67,7 +67,7 @@ export function SettingsPage({
 
       {hasHelp && (
         <aside className="hidden lg:block w-80 shrink-0 mt-[4.25rem]">
-          <Card className="sticky top-20 p-5 shadow-sm">
+          <Card className="sticky top-20 p-5">
             {helpTitle && <h3 className="text-sm font-semibold text-text mb-2">{helpTitle}</h3>}
             {helpDescription && (
               <p className="text-sm text-text-secondary leading-relaxed">{helpDescription}</p>

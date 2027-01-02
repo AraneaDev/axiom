@@ -71,8 +71,8 @@ export function IssuePickerModal({
             autoFocus
             className={cn(
               'w-full pl-8 pr-3 py-2 text-sm rounded-md',
-              'bg-surface border border-border text-text placeholder:text-text-tertiary',
-              'focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary',
+              'bg-surface border border-border-control text-text placeholder:text-text-tertiary',
+              'focus:border-primary',
             )}
           />
         </div>

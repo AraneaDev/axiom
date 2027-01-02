@@ -51,7 +51,7 @@ export const ApprovalVoteCard = forwardRef<HTMLDivElement, ApprovalVoteCardProps
             </span>
             <span
               className={cn(
-                'inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 text-xs font-medium leading-none',
+                'inline-flex items-center gap-1 rounded-sm px-1.5 py-0.5 text-xs font-medium leading-none',
                 isApproved ? 'bg-success-light text-success' : 'bg-danger-light text-danger',
               )}
             >

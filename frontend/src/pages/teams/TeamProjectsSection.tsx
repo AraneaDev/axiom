@@ -51,7 +51,7 @@ export function TeamProjectsSection({ projects, orgSlug, teamSlug }: TeamProject
             <Link
               key={p.id}
               to={`/${orgSlug}/${teamSlug}/${p.slug}/board`}
-              className="group bg-surface flex items-center gap-4 rounded-lg border border-border p-4 hover:border-primary/50 hover:shadow-sm transition-all"
+              className="group bg-surface flex items-center gap-4 rounded-lg border border-border p-4 hover:border-primary/50 transition-all"
             >
               <div className="h-10 w-10 rounded-lg bg-primary-light flex items-center justify-center shrink-0">
                 <FolderKanban className="h-5 w-5 text-primary" />
@@ -70,7 +70,7 @@ export function TeamProjectsSection({ projects, orgSlug, teamSlug }: TeamProject
               <div className="flex items-center gap-4 shrink-0">
                 <div className="text-center">
                   <p className="text-lg font-bold text-text">{p._count?.issues ?? 0}</p>
-                  <p className="text-[10px] text-text-tertiary uppercase tracking-wide">Issues</p>
+                  <p className="label-mono">Issues</p>
                 </div>
                 <ArrowRight className="h-4 w-4 text-text-tertiary opacity-0 group-hover:opacity-100 transition-opacity" />
               </div>

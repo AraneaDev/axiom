@@ -269,7 +269,7 @@ export function Breadcrumbs() {
   return (
     <nav
       aria-label="Breadcrumb"
-      className="flex items-center gap-1 text-sm text-text-tertiary mb-4"
+      className="flex items-center gap-1 font-mono text-xs text-text-tertiary mb-4"
     >
       <Link to="/" className="hover:text-text transition-colors">
         <Home className="h-3.5 w-3.5" />

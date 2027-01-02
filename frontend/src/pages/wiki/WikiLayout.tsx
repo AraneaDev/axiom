@@ -199,7 +199,7 @@ export default function WikiLayout() {
             {starredPages &&
               starredPages.filter((s) => s.page.spaceId === currentSpace?.id).length > 0 && (
                 <div className="mb-3">
-                  <div className="flex items-center gap-1.5 px-2 py-1 text-xs font-semibold text-text-tertiary uppercase tracking-wide">
+                  <div className="label-mono flex items-center gap-1.5 px-2 py-1">
                     <Star className="h-3 w-3" />
                     Starred
                   </div>
@@ -212,7 +212,7 @@ export default function WikiLayout() {
                           to={`${basePath}/${s.page.slug}`}
                           className={cn(
                             'flex items-center gap-2 px-2 py-1 rounded-md text-sm hover:bg-surface-tertiary transition-colors',
-                            s.page.slug === pageSlug && 'bg-primary-light text-primary font-medium',
+                            s.page.slug === pageSlug && 'nav-selected',
                           )}
                         >
                           <Star className="h-3 w-3 fill-warning text-warning shrink-0" />
@@ -260,7 +260,7 @@ export default function WikiLayout() {
                     to={`/${org}/${team}/wiki/${s.slug}`}
                     className={cn(
                       'flex items-center gap-2 px-2 py-1.5 rounded-md text-sm hover:bg-surface-tertiary transition-colors',
-                      s.slug === spaceSlug && 'bg-primary-light text-primary font-medium',
+                      s.slug === spaceSlug && 'nav-selected',
                     )}
                   >
                     <BookOpen className="h-3.5 w-3.5 text-text-secondary" />

@@ -65,7 +65,7 @@ export function ParentIssuePicker({
 
   return (
     <div>
-      <p className="text-xs uppercase tracking-wider text-text-tertiary font-medium mb-1.5 flex items-center gap-1.5">
+      <p className="label-mono mb-1.5 flex items-center gap-1.5">
         Parent Issue
         {setParentMutation.isPending && <Spinner size="xs" />}
       </p>

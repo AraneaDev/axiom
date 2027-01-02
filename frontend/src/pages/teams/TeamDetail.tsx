@@ -120,7 +120,7 @@ export default function TeamDetail() {
                   <Link
                     key={s.id}
                     to={`/${org}/${teamSlug}/wiki/${s.slug}`}
-                    className="group bg-surface flex items-center gap-3 rounded-lg border border-border px-4 py-3 hover:border-primary/50 hover:shadow-sm transition-all"
+                    className="group bg-surface flex items-center gap-3 rounded-lg border border-border px-4 py-3 hover:border-primary/50 transition-all"
                   >
                     <BookOpen className="h-4 w-4 text-text-secondary shrink-0" />
                     <div className="flex-1 min-w-0">
@@ -171,14 +171,14 @@ export default function TeamDetail() {
                 <FolderKanban className="h-3.5 w-3.5 text-primary" />
                 <span className="text-lg font-bold text-text">{projects?.length ?? 0}</span>
               </div>
-              <p className="text-[10px] text-text-tertiary uppercase tracking-wide">Projects</p>
+              <p className="label-mono">Projects</p>
             </Card>
             <Card className="p-3 text-center">
               <div className="flex items-center justify-center gap-1.5 mb-1">
                 <BookOpen className="h-3.5 w-3.5 text-primary" />
                 <span className="text-lg font-bold text-text">{spaces?.length ?? 0}</span>
               </div>
-              <p className="text-[10px] text-text-tertiary uppercase tracking-wide">Wiki</p>
+              <p className="label-mono">Wiki</p>
             </Card>
           </div>
 
@@ -186,9 +186,7 @@ export default function TeamDetail() {
           {members && (
             <Card className="p-5">
               <div className="flex items-center justify-between mb-3">
-                <h3 className="text-sm font-semibold uppercase tracking-wider text-text-tertiary">
-                  Members ({members.length})
-                </h3>
+                <h3 className="label-mono">Members ({members.length})</h3>
                 <Tooltip content="View all members">
                   <ButtonLink
                     to={`/${org}/${teamSlug}/members`}

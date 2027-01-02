@@ -48,9 +48,7 @@ export function KeyboardShortcutHelp({ open, onClose }: KeyboardShortcutHelpProp
           <div key={group.title}>
             <div className="flex items-center gap-2 mb-2">
               <Keyboard className="h-3.5 w-3.5 text-text-tertiary" />
-              <h3 className="text-xs font-semibold text-text-secondary uppercase tracking-wider">
-                {group.title}
-              </h3>
+              <h3 className="label-mono">{group.title}</h3>
             </div>
             <div className="space-y-1">
               {group.shortcuts.map((shortcut) => (
