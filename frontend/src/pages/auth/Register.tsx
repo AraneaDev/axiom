@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { ArrowLeft, Lock, UserPlus } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
-import { Link, useNavigate } from 'react-router';
+import { Link, useNavigate, useSearchParams } from 'react-router';
 
 import { siteSettingsApi } from '@/api/site-settings.api';
 import type { SiteSettings } from '@/api/site-settings.api';
@@ -19,6 +19,7 @@ import { useAuthStore } from '@/stores/auth.store';
  */
 export default function Register() {
   const navigate = useNavigate();
+  const invitationToken = useSearchParams()[0].get('invitation') ?? undefined;
   const { register } = useAuthStore();
   const [form, setForm] = useState({ email: '', username: '', displayName: '', password: '' });
   const { error, setError, clearError } = useFormError();
@@ -38,7 +39,7 @@ export default function Register() {
     clearError();
     setLoading(true);
     try {
-      await register(form);
+      await register({ ...form, invitationToken });
       navigate('/setup-2fa');
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : 'Registration failed');

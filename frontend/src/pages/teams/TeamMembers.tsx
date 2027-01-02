@@ -85,8 +85,8 @@ export default function TeamMembers() {
     (data: { email: string; role: string; teamId: string }) =>
       orgsApi.createInvitation(currentOrg!.id, data),
     {
-      successMessage: 'Invitation sent',
-      errorMessage: 'Failed to send invitation',
+      successMessage: 'Invitation made. Copy its link below and send it.',
+      errorMessage: 'Failed to make the invitation',
       invalidateKeys: [['invitations', currentOrg?.id, currentTeam?.id]],
       onSuccess: () => {
         inviteModal.close();
@@ -300,7 +300,7 @@ export default function TeamMembers() {
               <X className="h-4 w-4" /> Cancel
             </Button>
             <Button type="submit" disabled={inviteMutation.isPending}>
-              <Mail className="h-4 w-4" /> Send Invitation
+              <Mail className="h-4 w-4" /> Create Invitation
             </Button>
           </div>
         </form>

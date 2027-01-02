@@ -15,6 +15,7 @@ interface AuthState {
     username: string;
     displayName: string;
     password: string;
+    invitationToken?: string;
   }) => Promise<void>;
   login: (
     login: string,

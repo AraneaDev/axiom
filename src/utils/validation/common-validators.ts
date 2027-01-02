@@ -70,6 +70,7 @@ export const RESERVED_ORG_SLUGS: ReadonlySet<string> = new Set([
   'dashboards',
   'f',
   'forgot-password',
+  'invitations',
   'login',
   'notifications',
   'orgs',
@@ -99,6 +100,7 @@ export const registerSchema = z.object({
   displayName: z.string().min(1).max(100),
   password: z.string().min(8).max(128),
   inviteCode: z.string().optional(),
+  invitationToken: z.string().optional(),
 });
 
 export const loginSchema = z.object({

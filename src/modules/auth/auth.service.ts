@@ -20,6 +20,7 @@ import { ERR } from '../../utils/error-messages';
 import { findOrThrow } from '../../utils/find-or-throw';
 import { logger } from '../../utils/logger';
 import { logAudit } from '../audit/audit.service';
+import { acceptInvitation } from '../invitations/invitations.service';
 import { redeemableInviteRole } from '../orgs/org-roles';
 import { isPerson } from '../service-accounts/person';
 
@@ -184,6 +185,7 @@ function generateTokens(userId: string) {
  * @param data.displayName
  * @param data.password
  * @param data.inviteCode
+ * @param data.invitationToken
  * @returns The created user with access and refresh tokens
  * @throws {AppError} 403 if invite code is missing, invalid, expired, or exhausted
  * @throws {AppError} 409 if email or username already taken
@@ -194,6 +196,7 @@ export async function register(data: {
   displayName: string;
   password: string;
   inviteCode?: string;
+  invitationToken?: string;
 }) {
   // Validate invite code (required unless no users exist — first user is admin)
   const { getSiteSettings } = await import('../site-settings/site-settings.service');
@@ -215,7 +218,22 @@ export async function register(data: {
     maxUses: number;
   } | null = null;
 
-  if (userCount > 0 && settings.registrationMode === 'INVITE_ONLY') {
+  if (data.invitationToken) {
+    const invitation = await prisma.invitation.findUnique({
+      where: { token: data.invitationToken },
+    });
+    if (
+      invitation?.status !== 'PENDING' ||
+      invitation.expiresAt < new Date() ||
+      invitation.email !== data.email
+    ) {
+      throw new AppError(
+        403,
+        'This invitation is not valid, or it is for another email address',
+        'INVALID_INVITE',
+      );
+    }
+  } else if (userCount > 0 && settings.registrationMode === 'INVITE_ONLY') {
     if (!data.inviteCode) {
       throw new AppError(403, 'Registration requires an invite link', 'INVITE_REQUIRED');
     }
@@ -248,15 +266,30 @@ export async function register(data: {
   }
 
   const passwordHash = await bcrypt.hash(data.password, SALT_ROUNDS);
-  const user = await prisma.user.create({
+  const account = {
     data: {
       email: data.email,
       username: data.username,
       displayName: data.displayName,
       passwordHash,
+      // The first account of a new server runs it
+      isAdmin: userCount === 0,
     },
     select: { id: true, email: true, username: true, displayName: true, createdAt: true },
-  });
+  };
+  const user =
+    userCount > 0
+      ? await prisma.user.create(account)
+      : await prisma.$transaction(async (tx) => {
+          // Of several who register at once, one is first
+          await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext('first-account'))`;
+          if ((await tx.user.count({ where: { kind: 'PERSON' } })) > 0) {
+            throw new AppError(403, 'Registration requires an invite link', 'INVITE_REQUIRED');
+          }
+          return tx.user.create(account);
+        });
+
+  if (data.invitationToken) await acceptInvitation(data.invitationToken, user.id);
 
   // If invite was used, add user to the org and increment usage
   if (invite) {

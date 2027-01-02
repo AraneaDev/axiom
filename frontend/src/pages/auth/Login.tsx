@@ -8,6 +8,7 @@ import { Card } from '@/components/ui/Card';
 import { Input } from '@/components/ui/Input';
 import { Spinner } from '@/components/ui/Spinner';
 import { useFormError } from '@/hooks/useFormError';
+import { afterSignIn } from '@/lib/after-sign-in';
 import { useAuthStore } from '@/stores/auth.store';
 
 /**
@@ -32,7 +33,7 @@ export default function Login() {
       if (result.twoFactorRequired) {
         setNeeds2FA(true);
       } else {
-        navigate('/dashboard');
+        navigate(afterSignIn(window.location.search));
       }
     } catch (err: unknown) {
       const msg = (err instanceof Error ? err.message : null) || 'Login failed';
