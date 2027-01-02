@@ -215,7 +215,7 @@ export default function IssueTemplates() {
         {
           title: 'Template types',
           description:
-            'Match templates to issue types (Bug, Feature, Task, etc.) to pre-fill the type field automatically.',
+            'Match templates to issue types (Task, Bug, Story, Epic) to pre-fill the type field automatically.',
         },
         {
           title: 'Template body',
