@@ -62,7 +62,9 @@ function isComplexMode(input: string): boolean {
   // Has explicit operators or keywords that indicate complex (SQL-like) mode
   const operatorPattern = /(?:=|!=|>=|<=|>|<|~)/;
   const keywordPattern = /\b(?:AND|OR|NOT|IN)\b/i;
-  return operatorPattern.test(input) || keywordPattern.test(input);
+  // What stands in the quotes of field:"some value" is text, as the "In" of "In Progress" is
+  const outside = input.replace(/([A-Za-z0-9_]:!?(?:[^\s",]+,)*)"[^"]*"(?:,"[^"]*")*/g, '$1');
+  return operatorPattern.test(outside) || keywordPattern.test(outside);
 }
 
 function parseFunctionArgs(name: string, argsStr: string, position: number): DurationArg[] {
@@ -107,7 +109,7 @@ function tokenizeSimple(input: string): Token[] {
     // Try key:value pattern
     const fieldValueMatch = input
       .slice(i)
-      .match(/^([A-Za-z][A-Za-z0-9_]*):((?:@[A-Za-z]+|[^\s,]+)(?:,[^\s,]+)*)/);
+      .match(/^([A-Za-z][A-Za-z0-9_]*):(!?(?:"[^"]*"|[^\s,]+)(?:,(?:"[^"]*"|[^\s,]+))*)/);
     if (fieldValueMatch) {
       tokens.push({
         type: TokenType.FIELD_VALUE,
