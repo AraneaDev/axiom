@@ -1,4 +1,4 @@
-FROM node:25-alpine AS base
+FROM node:26-alpine AS base
 RUN apk add --no-cache pandoc weasyprint font-noto
 RUN addgroup -S axiom && adduser -S -G axiom axiom
 WORKDIR /app
@@ -20,7 +20,7 @@ COPY prisma.config.ts ./
 RUN npx prisma generate
 
 # Frontend build
-FROM node:25-alpine AS frontend-build
+FROM node:26-alpine AS frontend-build
 WORKDIR /app/frontend
 COPY frontend/package.json frontend/package-lock.json* ./
 RUN npm ci
