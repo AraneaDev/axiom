@@ -452,3 +452,13 @@ describe('query embeds', () => {
     expect(queryEmbedsIn(body)).toEqual(['dashboard:top', 'inlist', 'inquote', 'incallout']);
   });
 });
+
+describe('bold text after another block', () => {
+  it.each([
+    ['a table', '| A |\n| --- |\n| 1 |\n\n**Response 200:**'],
+    ['a heading', '# Title\n\n**Response 200:** ok'],
+    ['the # of a heading', '## **Response**'],
+  ])('keeps both markers after %s', (_name, body) => {
+    expect(normalizeMarkdown(body)).toBe(body);
+  });
+});
