@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router';
 
 import { authApi } from '@/api/auth.api';
+import { BrandLockup } from '@/components/ui/BrandLockup';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { Input } from '@/components/ui/Input';
@@ -53,6 +54,9 @@ export default function Setup2FA() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-surface-secondary">
       <Card className="w-full max-w-md p-8 shadow-sm">
+        <div className="flex justify-center mb-6">
+          <BrandLockup size="lg" kana />
+        </div>
         <h1 className="text-2xl font-bold text-center mb-1">Set up two-factor authentication</h1>
         <p className="text-sm text-text-secondary text-center mb-6">
           Scan this QR code with your authenticator app, then enter the 6-digit code.

@@ -62,7 +62,7 @@ Detailed docs live in `/docs/`. Read these before making changes in their domain
 These are enforced across the entire codebase. See [Design Patterns](docs/design-patterns.md) for the full list with examples.
 
 1. **No emojis** -- never, anywhere (code, UI, seed data, comments, commits). Use Lucide icons.
-2. **Lucide icons only** -- no other icon libraries, no inline SVGs, no unicode symbols.
+2. **Lucide icons only** -- no other icon libraries, no inline SVGs (except the brand in `BrandMark.tsx`), no unicode symbols.
 3. **Every button has an icon** -- no text-only buttons. Icon-only is fine with a `title` prop.
 4. **CSS variable tokens only** -- never use Tailwind palette colors directly (`text-primary` not `text-indigo-600`).
 5. **Check shared components first** -- before building any UI pattern, check `/frontend/src/components/ui/`.

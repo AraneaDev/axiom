@@ -7,7 +7,7 @@ This document is the definitive guide for building new features in Axiom. It cov
 ## Non-Negotiable Rules
 
 1. **No emojis** -- anywhere in source, UI, seed data, or commits
-2. **Lucide icons only** -- import from `lucide-react`, no other icon libraries or inline SVGs
+2. **Lucide icons only** -- import from `lucide-react`, no other icon libraries or inline SVGs. The one exception is the brand: `BrandMark` and `BrandLockup` in `components/ui/`
 3. **Every button must have an icon** -- no text-only buttons (icon-only allowed with `title` prop)
 4. **Design tokens only** -- never use Tailwind palette colors directly (`text-blue-500`); use CSS variables (`text-primary`)
 5. **Shared components first** -- check `components/ui/` before building anything

@@ -4,6 +4,7 @@ import { Link } from 'react-router';
 
 import { NotificationCenter } from '@/components/layout/NotificationCenter';
 import { Avatar } from '@/components/ui/Avatar';
+import { BrandLockup } from '@/components/ui/BrandLockup';
 import { Button } from '@/components/ui/Button';
 import { useDarkMode } from '@/hooks/useDarkMode';
 import { usePendingAgentApprovals } from '@/hooks/usePendingAgentApprovals';
@@ -32,11 +33,8 @@ export function Header() {
         >
           <Menu className="h-4 w-4 text-text-secondary" />
         </Button>
-        <Link to="/" className="flex items-center gap-2">
-          <div className="h-6 w-6 rounded-md bg-primary flex items-center justify-center">
-            <span className="text-text-inverse text-xs font-bold">A</span>
-          </div>
-          <span className="text-sm font-semibold text-text tracking-tight">Axiom</span>
+        <Link to="/">
+          <BrandLockup kana />
         </Link>
       </div>
 

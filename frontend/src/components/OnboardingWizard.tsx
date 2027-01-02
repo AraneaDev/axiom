@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router';
 
 import { orgsApi } from '@/api/orgs.api';
 import { teamsApi } from '@/api/teams.api';
+import { BrandMark } from '@/components/ui/BrandMark';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { Textarea } from '@/components/ui/Textarea';
@@ -139,9 +140,7 @@ export function OnboardingWizard() {
           {/* Step 0: Welcome */}
           {step === 0 && (
             <div className="text-center">
-              <div className="h-16 w-16 rounded-2xl bg-primary-light flex items-center justify-center mx-auto mb-6">
-                <Building2 className="h-8 w-8 text-primary" />
-              </div>
+              <BrandMark className="h-16 w-16 mx-auto mb-6" />
               <h1 className="text-2xl font-bold text-text mb-3">Welcome to Axiom</h1>
               <p className="text-text-secondary mb-8 leading-relaxed">
                 Let&apos;s get you set up with your first organization and team.
