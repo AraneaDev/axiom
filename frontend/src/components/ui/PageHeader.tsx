@@ -17,7 +17,7 @@ interface PageHeaderProps {
  */
 export function PageHeader({ title, prefix, children }: PageHeaderProps) {
   return (
-    <div className="flex items-center justify-between mb-4">
+    <div className="flex items-center justify-between gap-x-4 gap-y-2 mb-4 max-sm:flex-wrap">
       <div className="flex items-center gap-3">
         <h1 className="h2">{title}</h1>
         {prefix && (
@@ -26,7 +26,7 @@ export function PageHeader({ title, prefix, children }: PageHeaderProps) {
           </span>
         )}
       </div>
-      {children && <div className="flex items-center gap-2">{children}</div>}
+      {children && <div className="flex items-center gap-2 max-sm:flex-wrap">{children}</div>}
     </div>
   );
 }
