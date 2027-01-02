@@ -44,6 +44,7 @@ const ROUTES: Record<string, string | ((ids: Ids) => string) | null> = {
   '/register': '/register',
   '/forgot-password': '/forgot-password',
   '/reset-password/:token': '/reset-password/demo',
+  '/invitations/:token/accept': '/invitations/demo/accept',
   '/setup-2fa': '/setup-2fa',
   '/dashboard': '/dashboard',
   '/dashboards': '/dashboards',
@@ -341,6 +342,14 @@ async function main(): Promise<void> {
         // Vite serves the app's own source under /src/api/, which the limiter never sees
         if (new URL(request.url()).pathname.startsWith('/api/')) calls.push(Date.now());
       });
+      if (values.docs) {
+        // The Dutch demo organization is there for the other screens, not for the documentation
+        await page.route('**/api/orgs', async (route) => {
+          const response = await route.fetch();
+          const orgs = (await response.json()) as { slug: string }[];
+          await route.fulfill({ response, json: orgs.filter((org) => org.slug !== 'voorbeeld') });
+        });
+      }
       return page;
     };
     return { newPage, close: () => browser.close() };
