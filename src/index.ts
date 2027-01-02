@@ -10,6 +10,7 @@ import { mountActions } from './actions/rest';
 import { prisma } from './config/database';
 import { env } from './config/env';
 import { assertRedisEnabled } from './config/redis-guard';
+import { APP_VERSION } from './config/version';
 import { openApiRouter } from './lib/openapi';
 import { requestContextMiddleware } from './lib/request-context';
 import {
@@ -166,7 +167,7 @@ app.use('/api', openApiRouter);
 // 2FA enforcement — after auth, before feature routes
 app.use('/api', require2fa);
 app.get('/health', (_req, res) => {
-  res.json({ status: 'ok', version: '0.1.0-alpha', name: 'axiom' });
+  res.json({ status: 'ok', version: APP_VERSION, name: 'axiom' });
 });
 
 // Audit middleware: registers finish listener to log mutating API requests

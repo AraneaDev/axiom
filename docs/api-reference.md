@@ -297,7 +297,7 @@ Check API health. No authentication required.
 ```json
 {
   "status": "ok",
-  "version": "0.1.0-alpha",
+  "version": "0.0.1",
   "name": "axiom"
 }
 ```

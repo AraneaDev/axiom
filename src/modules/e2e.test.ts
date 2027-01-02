@@ -3,6 +3,7 @@ import request from 'supertest';
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 
 import { prisma } from '../config/database';
+import { APP_VERSION } from '../config/version';
 import app from '../index';
 
 describe('E2E: Full workflow', () => {
@@ -233,6 +234,6 @@ describe('E2E: Full workflow', () => {
     const res = await request(app).get('/health');
     expect(res.status).toBe(200);
     expect(res.body.name).toBe('axiom');
-    expect(res.body.version).toBe('0.1.0-alpha');
+    expect(res.body.version).toBe(APP_VERSION);
   });
 });

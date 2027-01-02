@@ -1,0 +1,39 @@
+name: PR Title
+
+# The rule itself, scripts/check-commit-style.sh, comes from the branch that is
+# merged into. Not pull_request_target: GitHub refuses that in public
+# repositories unless its protection is turned off.
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+permissions:
+  contents: read
+
+jobs:
+  conventional-title:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.base.ref }}
+          fetch-depth: 0
+          persist-credentials: false
+      # Through the environment, because the text can be anything
+      - name: Check the title
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: bash scripts/check-commit-style.sh "$PR_TITLE"
+      - name: Check every commit
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          git fetch --quiet origin "refs/pull/$PR_NUMBER/head"
+          base=$(git merge-base HEAD FETCH_HEAD)
+          status=0
+          while IFS= read -r subject; do
+            [ -n "$subject" ] || continue
+            bash scripts/check-commit-style.sh "$subject" || status=1
+          done < <(git log --format='%s' "$base..FETCH_HEAD")
+          exit "$status"

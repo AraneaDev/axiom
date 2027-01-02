@@ -6,6 +6,7 @@ import type { Prisma } from '@prisma/client';
 
 import { prisma } from '../../config/database';
 import { env } from '../../config/env';
+import { APP_VERSION } from '../../config/version';
 import { AppError } from '../../middleware/errorHandler';
 import { disconnectUser, revokeLiveAccess } from '../../realtime/access-revocation';
 import { ERR } from '../../utils/error-messages';
@@ -435,6 +436,6 @@ export function getSystemSettings() {
     nodeEnv: env.NODE_ENV,
     port: env.PORT,
     corsOrigin: env.CORS_ORIGIN,
-    version: '0.1.0-alpha',
+    version: APP_VERSION,
   };
 }

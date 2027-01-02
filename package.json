@@ -1,7 +1,7 @@
 {
   "name": "axiom",
-  "version": "0.1.0-alpha",
-  "description": "Bitbucket + Jira + Confluence in one. Markdown-first. Built-in MCP for Claude.",
+  "version": "0.0.0",
+  "description": "Self-hosted issues, sprints and wiki, built for people and their agents.",
   "main": "dist/index.js",
   "scripts": {
     "dev": "npm run build:editor-core && tsx watch src/index.ts",
@@ -40,9 +40,6 @@
     "e2e:headed": "playwright test --headed",
     "screenshots": "tsx scripts/screenshots.ts",
     "e2e:report": "playwright show-report",
-    "version:patch": "npm version patch --preid=alpha",
-    "version:minor": "npm version minor --preid=alpha",
-    "version:major": "npm version major --preid=alpha",
     "prepare": "husky"
   },
   "dependencies": {
@@ -124,5 +121,6 @@
   },
   "engines": {
     "node": ">=24.0.0"
-  }
+  },
+  "license": "MIT"
 }

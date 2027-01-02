@@ -1,5 +1,6 @@
 import { prisma } from '../../config/database';
 import { redis } from '../../config/redis';
+import { APP_VERSION } from '../../config/version';
 
 const startTime = Date.now();
 
@@ -23,7 +24,7 @@ export async function checkHealth(): Promise<HealthResult> {
     status: 'healthy',
     timestamp: new Date().toISOString(),
     uptime: Math.floor((Date.now() - startTime) / 1000),
-    version: '0.1.0-alpha',
+    version: APP_VERSION,
     services: {
       database: { status: 'up', latencyMs: 0 },
       redis: { status: 'not_configured', latencyMs: 0 },
