@@ -1,6 +1,6 @@
 {
   "name": "axiom",
-  "version": "0.0.3",
+  "version": "0.0.4",
   "description": "Self-hosted issues, sprints and wiki, built for people and their agents.",
   "main": "dist/index.js",
   "scripts": {
