@@ -53,6 +53,7 @@ const scalar = apiReference({
   // Nothing may go to a third party from this origin
   telemetry: false,
   mcp: { disabled: true },
+  agent: { disabled: true },
   hideClientButton: true,
   showDeveloperTools: 'never',
 });

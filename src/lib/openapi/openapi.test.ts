@@ -291,6 +291,11 @@ describe('OpenAPI from the action registry', () => {
       }
     });
 
+    it('offers no assistant, which would send the document to a third party', async () => {
+      const res = await request(app).get('/api/docs');
+      expect(res.text).toMatch(/"agent":\s*\{\s*"disabled":\s*true/);
+    });
+
     it('pins the docs bundle exactly, as a build time dependency', () => {
       const pkg = JSON.parse(readFileSync(path.join(process.cwd(), 'package.json'), 'utf-8'));
       expect(pkg.dependencies['@scalar/api-reference']).toBeUndefined();
