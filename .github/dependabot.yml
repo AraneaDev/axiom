@@ -11,6 +11,8 @@ updates:
     schedule: { interval: monthly }
     commit-message: { prefix: build }
     groups:
+      # These only work at the same version
+      vitest: { patterns: [vitest, "@vitest/*"] }
       # Major updates each get their own pull request, because they can break something
       npm: { patterns: ["*"], update-types: [minor, patch] }
     ignore:
@@ -18,6 +20,8 @@ updates:
       - { dependency-name: typescript, update-types: ["version-update:semver-major"] }
       # Prisma 8 is made of other packages: the client and the adapter Axiom uses stop at 7
       - { dependency-name: prisma, update-types: ["version-update:semver-major"] }
+      # cuid2 3 is the same code for ES modules only, and the backend is CommonJS
+      - { dependency-name: "@paralleldrive/cuid2", update-types: ["version-update:semver-major"] }
       # eslint-plugin-react does not accept ESLint 10 yet
       - { dependency-name: eslint, update-types: ["version-update:semver-major"] }
       - { dependency-name: "@eslint/js", update-types: ["version-update:semver-major"] }

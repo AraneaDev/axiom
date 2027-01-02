@@ -202,12 +202,7 @@ export const githubBranchApi = {
 };
 
 export type GithubImportStatusName =
-  | 'QUEUED'
-  | 'RUNNING'
-  | 'PAUSED'
-  | 'DONE'
-  | 'FAILED'
-  | 'CANCELLED';
+  'QUEUED' | 'RUNNING' | 'PAUSED' | 'DONE' | 'FAILED' | 'CANCELLED';
 
 export interface GithubImportRun {
   status: GithubImportStatusName;

@@ -39,8 +39,7 @@ const STAGED_TTL_MS = 24 * 60 * 60 * 1000;
 
 /** A parent as the actions address it. Task 10 adds issue and page keys. */
 export type UploadTarget =
-  | { projectId: string; issueNumber: number }
-  | { spaceId: string; pageSlug: string };
+  { projectId: string; issueNumber: number } | { spaceId: string; pageSlug: string };
 
 /** A parent by its ids, as stored on the intent. */
 type ResolvedParent = { issueId?: string; pageId?: string };

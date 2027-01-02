@@ -1,9 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 export type RunOnceState<T> =
-  | { status: 'pending' }
-  | { status: 'success'; data: T }
-  | { status: 'error'; error: unknown };
+  { status: 'pending' } | { status: 'success'; data: T } | { status: 'error'; error: unknown };
 
 /**
  * Runs a call once per mounted component and keeps its outcome, however many times effects run

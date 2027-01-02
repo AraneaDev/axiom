@@ -8,13 +8,7 @@ import { ParseError } from './lexer';
 
 /** The issue columns the database can group by. */
 export type GroupColumn =
-  | 'type'
-  | 'priority'
-  | 'columnId'
-  | 'assigneeId'
-  | 'creatorId'
-  | 'sprintId'
-  | 'projectId';
+  'type' | 'priority' | 'columnId' | 'assigneeId' | 'creatorId' | 'sprintId' | 'projectId';
 
 /** What a sort sees of a key: null for an empty key. */
 type SortValue = string | number | null;

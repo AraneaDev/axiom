@@ -28,8 +28,7 @@ export interface PendingChange {
 }
 
 export type ExternalChangeMessage =
-  | ({ state: 'pending' } & PendingChange)
-  | { state: 'resolved'; byName: string };
+  ({ state: 'pending' } & PendingChange) | { state: 'resolved'; byName: string };
 
 export interface LockMessage {
   locked: boolean;

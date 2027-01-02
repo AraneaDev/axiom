@@ -289,8 +289,7 @@ export async function resolveKey(
 export type ContainerKind = 'space' | 'project';
 
 export type ResolvedContainer =
-  | { kind: 'space'; spaceId: string }
-  | { kind: 'project'; projectId: string };
+  { kind: 'space'; spaceId: string } | { kind: 'project'; projectId: string };
 
 const PROJECT_PREFIX = /^[A-Z][A-Z0-9]*$/;
 

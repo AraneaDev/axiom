@@ -239,14 +239,12 @@ describe('place resolvers', () => {
         ['parentId', () => childPageId, () => ({ pageIds: [childPageId] })],
         ['targetParentId', () => pageId, () => ({ pageIds: [pageId] })],
       ] as Array<[string, () => unknown, () => PlaceRefs]>
-    ).map(
-      ([field, value, want]): Case => [
-        `inputPlace, ${field} alone`,
-        places.inputPlace,
-        () => ({ [field]: value() }),
-        want,
-      ],
-    ),
+    ).map(([field, value, want]): Case => [
+      `inputPlace, ${field} alone`,
+      places.inputPlace,
+      () => ({ [field]: value() }),
+      want,
+    ]),
     [
       'inputPlace, a slug that names a page',
       places.inputPlace,

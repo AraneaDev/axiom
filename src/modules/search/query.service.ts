@@ -138,14 +138,12 @@ function withTextConditions(ast: Expression): Expression {
     case 'freetext': {
       const words = ast.value.split(/\s+/).filter(Boolean);
       return (words.length > 0 ? words : [ast.value])
-        .map(
-          (word): Expression => ({
-            type: 'comparison',
-            field: 'text',
-            operator: '~',
-            value: { type: 'string', value: word },
-          }),
-        )
+        .map((word): Expression => ({
+          type: 'comparison',
+          field: 'text',
+          operator: '~',
+          value: { type: 'string', value: word },
+        }))
         .reduce((left, right) => ({ type: 'and', left, right }));
     }
     default:
