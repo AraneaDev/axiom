@@ -24,11 +24,15 @@ jobs:
       - name: Check the title
         env:
           PR_TITLE: ${{ github.event.pull_request.title }}
-        run: bash scripts/check-commit-style.sh "$PR_TITLE"
+        run: |
+          # The pull request that adds the rule has none on its base yet
+          [ -f scripts/check-commit-style.sh ] || exit 0
+          bash scripts/check-commit-style.sh "$PR_TITLE"
       - name: Check every commit
         env:
           PR_NUMBER: ${{ github.event.pull_request.number }}
         run: |
+          [ -f scripts/check-commit-style.sh ] || exit 0
           git fetch --quiet origin "refs/pull/$PR_NUMBER/head"
           base=$(git merge-base HEAD FETCH_HEAD)
           status=0
