@@ -16,7 +16,7 @@ This document is the definitive guide for building new features in Axiom. It cov
 
 ## CSS Design Tokens
 
-Use these semantic tokens everywhere. They adapt automatically for dark mode.
+Use these semantic tokens everywhere. They adapt automatically for dark mode. Their values are in `frontend/src/index.css` and follow the [Aranea house style](https://ui-kit.aranea.dev): mint for what you can act on, violet as the second colour, on black or white ground.
 
 ### Text
 | Token | Purpose |
@@ -40,6 +40,7 @@ Use these semantic tokens everywhere. They adapt automatically for dark mode.
 | `border-border` | Standard borders |
 | `border-border-light` | Subtle separators (table row dividers) |
 | `border-border-focus` | Focus ring borders |
+| `border-border-control` | Inputs, selects and other controls, dark enough to see the edge |
 
 ### Semantic Colors
 | Token | Purpose |
@@ -50,6 +51,23 @@ Use these semantic tokens everywhere. They adapt automatically for dark mode.
 | `bg-danger-light` | Light danger background |
 | `text-warning` / `bg-warning` | Warnings, caution |
 | `text-success` / `bg-success` | Success, positive |
+| `text-info` / `bg-info` | Information, notes |
+| `text-accent` / `bg-accent-light` | Second colour: mentions, admin roles, the kana in the brand |
+
+Each of these has a `-light` version for the ground behind it. Charts take `--color-chart-1` to `--color-chart-8`, always in that order, and never a semantic colour for a series.
+
+### Fonts
+| Class | Font | Use |
+|---|---|---|
+| `font-sans` | Inter | Everything you read |
+| `font-mono` | JetBrains Mono | Issue keys, code, section labels and the wordmark |
+| `font-kana` | A subset with only the kana of the name (`Axiom Kana`) | The brand |
+
+The fonts come with the app, so no page loads anything from another server.
+
+### Brand
+
+`BrandMark` is the mark with 理, and `BrandWordmark` puts the name beside it. Use the component and never draw the mark again. It comes from `aranea-marketplace`, as do the favicon and the banner, so change it there.
 
 ### Sizing Standards
 | Element | Standard |
@@ -57,7 +75,8 @@ Use these semantic tokens everywhere. They adapt automatically for dark mode.
 | Card border radius | `rounded-lg` |
 | Button border radius | `rounded-md` |
 | Modal border radius | `rounded-xl` |
-| Avatars, pills | `rounded-full` |
+| Badges | `rounded-sm` |
+| Avatars | `rounded-full` |
 | Transition duration | `duration-150` (interactions) |
 | Focus ring | `focus-visible:ring-2 focus-visible:ring-primary/30 focus-visible:ring-offset-1` |
 | Data row hover | `hover:bg-surface-secondary transition-colors` (for dense lists, tables) |

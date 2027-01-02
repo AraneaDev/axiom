@@ -213,8 +213,8 @@ The `lint-staged` configuration in `package.json`:
 
 Axiom has two layers of automated tests:
 
-1. **Vitest unit/integration tests** — hit a real PostgreSQL database (`axiom_test`), no mocks.
-2. **Playwright E2E tests** — run against the full dev stack.
+1. **Vitest unit/integration tests**: hit a real PostgreSQL database (`axiom_test`), no mocks.
+2. **Playwright E2E tests**: run against the full dev stack.
 
 ### Vitest (unit and integration)
 

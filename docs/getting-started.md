@@ -1,4 +1,4 @@
-# Getting Started
+# Set up a development environment
 
 This guide covers everything you need to get Axiom running locally, from prerequisites through first login.
 

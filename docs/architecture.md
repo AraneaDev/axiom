@@ -87,24 +87,24 @@ One image, one codebase. Each container runs a different entry point. Production
 
 Requests pass through the following middleware in order:
 
-1. `helmet` — sets security-related HTTP headers
-2. `cors` — allows configured origins with credentials
-3. `requestLogger` — structured request logging (pino) with a request id; served frontend paths are skipped
-4. `metricsCollector` — records method, path, status and duration for `/api/health/metrics`
-5. `signedUploadRouter` — `PUT /api/uploads/:uploadId`, whose signature is its credential; it sits ahead of the JSON parser, the CSRF guard and `require2fa`, with its own limiter
-6. `express.json({ limit: '5mb' })` — JSON body parsing
-7. `nulGuard` — refuses NUL in the path, query or JSON body of an `/api` request (`/api/mcp`, `/api/act` and `/api/read` check it per action)
-8. `requestContextMiddleware` — opens the per-request context that `authenticate` fills in
-9. `globalLimiter` — 300 requests/minute per IP on `/api` (skipped in test env)
-10. `authLimiter` — 15 requests/minute on `/api/auth/login`, `/api/auth/refresh`, `/api/auth/register`, `/api/auth/forgot-password`, `/api/auth/reset-password`; `searchLimiter` — 30 requests/minute on `/api/search`
-11. `csrfGuard` — applied to all `/api/*` routes (see [Security Model](#security-model))
-12. `openApiRouter` — `/api/docs` and `/api/openapi.json`, public
-13. `require2fa` — 2FA enforcement for signed-in sessions
-14. `auditMiddleware` — registers a `finish` listener to log mutating API requests to `AuditLog`
+1. `helmet`: sets security-related HTTP headers
+2. `cors`: allows configured origins with credentials
+3. `requestLogger`: structured request logging (pino) with a request id; served frontend paths are skipped
+4. `metricsCollector`: records method, path, status and duration for `/api/health/metrics`
+5. `signedUploadRouter`: `PUT /api/uploads/:uploadId`, whose signature is its credential; it sits ahead of the JSON parser, the CSRF guard and `require2fa`, with its own limiter
+6. `express.json({ limit: '5mb' })`: JSON body parsing
+7. `nulGuard`: refuses NUL in the path, query or JSON body of an `/api` request (`/api/mcp`, `/api/act` and `/api/read` check it per action)
+8. `requestContextMiddleware`: opens the per-request context that `authenticate` fills in
+9. `globalLimiter`: 300 requests/minute per IP on `/api` (skipped in test env)
+10. `authLimiter`: 15 requests/minute on `/api/auth/login`, `/api/auth/refresh`, `/api/auth/register`, `/api/auth/forgot-password`, `/api/auth/reset-password`; `searchLimiter`, 30 requests/minute on `/api/search`
+11. `csrfGuard`: applied to all `/api/*` routes (see [Security Model](#security-model))
+12. `openApiRouter`: `/api/docs` and `/api/openapi.json`, public
+13. `require2fa`: 2FA enforcement for signed-in sessions
+14. `auditMiddleware`: registers a `finish` listener to log mutating API requests to `AuditLog`
 15. The action routes (`mountActions`), then `/api/act` and `/api/mcp`
 16. A catch-all `authenticate` for `/api`, then a JSON `404`: a stranger gets `401` on any unknown path, a signed-in caller or token gets `404`
 17. The built frontend, when `NODE_ENV` is production or `STATIC_DIR` is set
-18. `errorHandler` — global error handler (must be last)
+18. `errorHandler`: global error handler (must be last)
 
 ### Module System
 
@@ -113,7 +113,7 @@ All feature code lives under `src/modules/`. Each module follows the pattern:
 ```
 src/modules/<feature>/
   <feature>.actions.ts    # defineAction: input, output, authorize, REST binding, handler
-  <feature>.service.ts    # Business logic — interacts with Prisma
+  <feature>.service.ts    # Business logic: interacts with Prisma
 ```
 
 There are no route or controller files. An action's `rest` binding gives it a path, and the REST adapter mounts it. A handler calls a service. Services never touch `req`/`res` and throw `AppError` on failure.
@@ -175,18 +175,18 @@ A service account (`src/modules/service-accounts/`) gives an unattended bot its 
 
 ### Supporting Infrastructure
 
-- `src/realtime/` — WebSocket server, Yjs collaboration
-- `src/storage/` — File storage abstraction
-- `src/email/` — BullMQ-backed email queue (started only when `SMTP_HOST` is set)
-- `src/actions/` — The action registry: `defineAction`, `registerActions`, `executeAction`, the REST adapter, `act` batches, keys and `item.read`. Modules declare their actions in `*.actions.ts`
-- `src/mcp/` — The MCP server: five tools (`search`, `read`, `describe`, `act`, `upload`) over the registry, stateless Streamable HTTP
+- `src/realtime/`: WebSocket server, Yjs collaboration
+- `src/storage/`: File storage abstraction
+- `src/email/`: BullMQ-backed email queue (started only when `SMTP_HOST` is set)
+- `src/actions/`: The action registry: `defineAction`, `registerActions`, `executeAction`, the REST adapter, `act` batches, keys and `item.read`. Modules declare their actions in `*.actions.ts`
+- `src/mcp/`: The MCP server: five tools (`search`, `read`, `describe`, `act`, `upload`) over the registry, stateless Streamable HTTP
 - `src/modules/service-accounts/`: Service accounts (bots): the accounts, owners, bot tokens, the owner-present invariant and the hourly worker job
 - `src/modules/github/`: The GitHub integration: one client module (`github-client.ts`, which checks every host it calls), the App set up through GitHub's manifest flow, the webhook and its delivery log, and users' connected accounts. Auth resolvers (`github-resolvers.ts`) and webhook handlers (`webhook-handlers.ts`) are imported by both `index.ts` and `worker.ts`
 - `src/lib/secret-box.ts`, `src/lib/secret-migration.ts`, Encryption of stored secrets and re-encryption on key rotation
-- `src/lib/openapi/` — OpenAPI and the `/api/docs` page, generated from the registry
-- `src/lib/` — Shared cross-cutting libraries (query engine, etc.)
-- `src/utils/` — Logger, Pandoc export, param helpers, validation
-- `src/config/` — `database.ts` (Prisma), `redis.ts` (ioredis), `env.ts` (typed env vars)
+- `src/lib/openapi/`: OpenAPI and the `/api/docs` page, generated from the registry
+- `src/lib/`: Shared cross-cutting libraries (query engine, etc.)
+- `src/utils/`: Logger, Pandoc export, param helpers, validation
+- `src/config/`: `database.ts` (Prisma), `redis.ts` (ioredis), `env.ts` (typed env vars)
 
 ---
 
@@ -222,7 +222,7 @@ AST
 | Prisma compiler | Query AST | `Prisma.IssueWhereInput` | Issue list / search endpoint |
 | Boolean evaluator | Query AST + issue object | `true` / `false` | Automation condition matching |
 
-**Field registry:** Each backend registers a set of known field names and their type mappings. Adding support for a new filterable field means registering it in the field registry — the lexer, parser, and AST are unaffected.
+**Field registry:** Each backend registers a set of known field names and their type mappings. Adding support for a new filterable field means registering it in the field registry, the lexer, parser, and AST are unaffected.
 
 **Template expression resolver:** Handles `{{expression}}` substitution in automation action values and wiki page templates. Expressions are evaluated against a typed context object and may reference context properties or built-in functions.
 
@@ -355,7 +355,7 @@ erDiagram
 
 **Projects and Issues:** `Project`, `BoardColumn`, `Issue` (types: TASK/BUG/STORY/EPIC; priorities: CRITICAL/HIGH/MEDIUM/LOW), `Label`, `Comment`, `IssueLink` (types: BLOCKS/IS_BLOCKED_BY/RELATES_TO/DUPLICATES), `IssueVote`, `IssueWatcher`, `TimeEntry`
 
-**Planning:** `Sprint`, `Milestone`, `CustomFieldDefinition`, `CustomFieldValue`, `WorkflowRule`, `AutomationRule` (`condition String?` — query string format; `conditions Json?` — deprecated, kept for migration), `SavedFilter`
+**Planning:** `Sprint`, `Milestone`, `CustomFieldDefinition`, `CustomFieldValue`, `WorkflowRule`, `AutomationRule` (`condition String?`, query string format; `conditions Json?`, deprecated, kept for migration), `SavedFilter`
 
 **Wiki:** `WikiSpace`, `Page`, `PageVersion`, `PageComment`, `PageLabel`, `PageTemplate`
 
@@ -409,7 +409,7 @@ RBAC is enforced at the route level via middleware in `src/middleware/rbac.ts` a
 
 **Team-level roles:** ADMIN > MEMBER > VIEWER
 
-Org-level admins and owners bypass team-level checks — they have implicit permission on all teams in their org. The `requireTeamPermission(action)` middleware checks team membership first, then falls back to the org role.
+Org-level admins and owners bypass team-level checks, they have implicit permission on all teams in their org. The `requireTeamPermission(action)` middleware checks team membership first, then falls back to the org role.
 
 The `hasPermission(orgRole, teamRole, action)` and `hasOrgPermission(orgRole, action)` utilities in `src/utils/permissions.ts` define the permission matrix.
 
@@ -517,22 +517,22 @@ React Router v7 is used throughout. All imports come from `'react-router'` (not 
 
 - **Guest routes** (`GuestGuard`): `/login`, `/register`, `/forgot-password`, `/reset-password/:token`
 - **Authenticated routes** (`AuthGuard` + `AppShell`):
-  - `/` — Dashboard
-  - `/:org` — Team list for org
-  - `/:org/:team` — Team detail
-  - `/:org/:team/:project/*` — Project routes (issues, board, backlog, sprints, wiki, settings)
-  - `/admin/*` — Platform admin routes
+  - `/`: Dashboard
+  - `/:org`: Team list for org
+  - `/:org/:team`: Team detail
+  - `/:org/:team/:project/*`: Project routes (issues, board, backlog, sprints, wiki, settings)
+  - `/admin/*`: Platform admin routes
 
 All page components are lazy-loaded with `React.lazy` and wrapped in `<Suspense fallback={<PageLoader />}>` and `<ErrorBoundary>`.
 
 ### State Management
 
-**Server state** is managed entirely by TanStack Query. Query keys follow the resource hierarchy (e.g., `['issue', projectId, issueNumber]`). Mutations invalidate related queries — for example, updating an issue invalidates `['issue']`, `['board']`, and `['issues']`.
+**Server state** is managed entirely by TanStack Query. Query keys follow the resource hierarchy (e.g., `['issue', projectId, issueNumber]`). Mutations invalidate related queries, for example, updating an issue invalidates `['issue']`, `['board']`, and `['issues']`.
 
 **Client state** uses two Zustand stores:
 
-- `useAuthStore` — `user`, `isAuthenticated`, `isLoading`; actions: `login`, `logout`, `register`, `loadUser`
-- `useUIStore` — sidebar state, command palette visibility, keyboard shortcut help panel state
+- `useAuthStore`: `user`, `isAuthenticated`, `isLoading`; actions: `login`, `logout`, `register`, `loadUser`
+- `useUIStore`: sidebar state, command palette visibility, keyboard shortcut help panel state
 
 On app load, `App.tsx` calls `loadUser()`. If an access token exists in `localStorage`, it fetches `GET /api/users/me` to rehydrate the user; otherwise it sets `isAuthenticated: false` immediately.
 
@@ -552,7 +552,7 @@ Binary downloads (e.g., Pandoc wiki exports) use raw `fetch` with a manual `Auth
 
 ## Caching Strategy
 
-Redis 7 is used via `ioredis` for server-side caching. The client is configured in `src/config/redis.ts` with lazy connect and a retry strategy that gives up after 3 attempts. If Redis is unavailable, the application logs a warning and continues without caching (graceful degradation — `connected` flag gates all cache reads/writes).
+Redis 7 is used via `ioredis` for server-side caching. The client is configured in `src/config/redis.ts` with lazy connect and a retry strategy that gives up after 3 attempts. If Redis is unavailable, the application logs a warning and continues without caching (graceful degradation, `connected` flag gates all cache reads/writes).
 
 Cache operations are centralized through `cacheGet(key)` and `cacheSet(key, value, ttl)` helpers exposed from `src/config/redis.ts`. The default TTL is 60 seconds. `cacheInvalidate(key)` is called from service mutations to bust stale entries.
 
@@ -595,9 +595,9 @@ Email sending is backed by a BullMQ queue (`src/email/queue.ts`) using Redis as 
 
 Services throw `new AppError(statusCode, message, code?)`. The global error handler in `src/middleware/errorHandler.ts` is registered as the last middleware and handles three cases:
 
-- `AppError` — responds with `{ error: { message, code } }` at the specified HTTP status code
-- `ZodError` — responds with `400 { error: { message: 'Validation failed', code: 'VALIDATION_ERROR', details: issues[] } }`
-- All other errors — logged via `logger.error`, responds with `500 { error: { message: 'Internal server error', code: 'INTERNAL_ERROR' } }`
+- `AppError`: responds with `{ error: { message, code } }` at the specified HTTP status code
+- `ZodError`: responds with `400 { error: { message: 'Validation failed', code: 'VALIDATION_ERROR', details: issues[] } }`
+- All other errors, logged via `logger.error`, responds with `500 { error: { message: 'Internal server error', code: 'INTERNAL_ERROR' } }`
 
 All error responses share the shape `{ error: { message: string, code?: string } }`.
 
@@ -634,10 +634,10 @@ Standard `RateLimit-*` response headers are sent by every limiter. Only the glob
 
 There is no guard middleware on routes. Every route is an action's binding, and each action authorizes itself before its input is fully validated: its `authorize` function (built from the helpers in `src/actions/authorize.ts`) runs after `authenticate` has set `req.userId`. The helpers call the checks in `src/middleware/rbac.ts` and `src/middleware/requireProjectAccess.ts`:
 
-- `assertOrgPermission` / `checkOrgMember` — `OrgMembership.role` against the permission matrix
-- `checkTeamPermission` / `checkTeamRead` — `TeamMembership.role` with org-level fallback
-- `checkWikiSpaceOrgAccess`, `assertPageAccess`, `assertPageAccessBySlug`, `assertCommentAccess`, `assertTemplateAccess`, `assertRestrictionAccess` — org membership, space permissions and page restrictions for wiki resources
-- `checkProjectAccess` / `checkProjectAction` — project membership and the role a project write needs
+- `assertOrgPermission` / `checkOrgMember`, `OrgMembership.role` against the permission matrix
+- `checkTeamPermission` / `checkTeamRead`, `TeamMembership.role` with org-level fallback
+- `checkWikiSpaceOrgAccess`, `assertPageAccess`, `assertPageAccessBySlug`, `assertCommentAccess`, `assertTemplateAccess`, `assertRestrictionAccess`: org membership, space permissions and page restrictions for wiki resources
+- `checkProjectAccess` / `checkProjectAction`, project membership and the role a project write needs
 
 ### HTTP Security Headers
 
@@ -697,7 +697,7 @@ The dev stack is defined in `docker-compose.dev.yml` and started with `npm run d
 | `api` | Custom (Dockerfile.dev) | 3000 | Express API with `tsx` watch |
 | `worker` | Custom (Dockerfile.dev) | none | Email queue consumer with `tsx` watch |
 | `web` | Custom (Dockerfile.dev) | 7000 | Vite dev server |
-| `tunnel` | cloudflare/cloudflared | — | Optional Cloudflare tunnel (Docker profile: `tunnel`) |
+| `tunnel` | cloudflare/cloudflared |: | Optional Cloudflare tunnel (Docker profile: `tunnel`) |
 
 Source directories are bind-mounted into the containers so that code changes on the host are reflected immediately without rebuilding images.
 
