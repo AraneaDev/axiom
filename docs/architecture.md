@@ -23,7 +23,7 @@
 Axiom is a self-hosted Jira and Confluence replacement built for agents: issue tracking, sprints and boards, a collaborative wiki, and an MCP server so agents can work in the same projects you do. A GitHub integration links one repository per project for the code side. It is built as a monorepo with a Node.js/Express API backend and a React single-page application frontend.
 
 **Key versions:**
-- Node.js 25
+- Node.js 26
 - Express 5.2
 - Prisma 7.5 (with `@prisma/adapter-pg` driver adapter)
 - PostgreSQL 16
