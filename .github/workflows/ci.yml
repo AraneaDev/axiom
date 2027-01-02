@@ -6,13 +6,19 @@ on:
   pull_request:
     branches: [master]
 
+permissions:
+  contents: read
+
+# A new push to a pull request replaces the run before it
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   # Only nonempty pull requests confined to the listed docs paths qualify.
   # Both sides of a rename count. Pushes and release evidence stay unchanged.
   docs-scope:
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
     timeout-minutes: 15
     outputs:
       docs_only: ${{ steps.classify.outputs.docs_only }}
@@ -48,8 +54,6 @@ jobs:
   # Always runs: the docs are read by people, and the shortcut above skips the rest
   docs:
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -67,6 +71,7 @@ jobs:
     needs: docs-scope
     if: ${{ !cancelled() && needs.docs-scope.outputs.docs_only != 'true' }}
     runs-on: ubuntu-latest
+    timeout-minutes: 40
 
     services:
       postgres:
@@ -91,12 +96,17 @@ jobs:
       NODE_ENV: test
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 25
           cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            frontend/package-lock.json
 
       - name: Start Redis
         # Service containers cannot take a command, and the tests expect a password.
@@ -123,11 +133,17 @@ jobs:
       - name: Format check
         run: npm run format:check
 
+      - name: Shell scripts
+        run: shellcheck -S warning scripts/*.sh
+
       - name: Run tests with coverage
         run: npx vitest run --coverage
 
       - name: Frontend typecheck
         run: cd frontend && npx tsc --noEmit
+
+      - name: Frontend lint and format check
+        run: cd frontend && npm run lint && npm run format:check
 
       - name: Frontend tests
         run: cd frontend && npx vitest run
@@ -137,7 +153,7 @@ jobs:
 
       - name: Upload coverage report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: coverage-report
           path: coverage/
