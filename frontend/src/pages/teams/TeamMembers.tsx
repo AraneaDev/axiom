@@ -23,8 +23,8 @@ import { useTeamContext } from '@/hooks/useTeamContext';
 import type { TeamMember } from '@/lib/types';
 import { formatDate } from '@/lib/utils';
 
-const ROLE_BADGE: Record<string, 'primary' | 'default' | 'warning'> = {
-  ADMIN: 'primary',
+const ROLE_BADGE: Record<string, 'accent' | 'default' | 'warning'> = {
+  ADMIN: 'accent',
   MEMBER: 'default',
   VIEWER: 'warning',
 };
@@ -131,7 +131,7 @@ export default function TeamMembers() {
       <div className="flex items-center justify-center h-64">
         <div className="text-center">
           <AlertTriangle className="h-8 w-8 text-danger mx-auto mb-2" />
-          <p className="text-secondary">Failed to load team members</p>
+          <p className="text-text-secondary">Failed to load team members</p>
         </div>
       </div>
     );

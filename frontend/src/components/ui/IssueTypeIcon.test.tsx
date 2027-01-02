@@ -19,4 +19,12 @@ describe('IssueTypeIcon', () => {
     const svg = container.querySelector('svg');
     expect(svg?.getAttribute('class')).toContain('text-primary');
   });
+
+  it('shows each type in its own colour, unless the caller gives one', () => {
+    const { container, rerender } = render(<IssueTypeIcon type="STORY" />);
+    expect(container.querySelector('svg')).toHaveClass('text-accent');
+    rerender(<IssueTypeIcon type="BUG" className="text-text-tertiary" />);
+    expect(container.querySelector('svg')).toHaveClass('text-text-tertiary');
+    expect(container.querySelector('svg')).not.toHaveClass('text-danger');
+  });
 });

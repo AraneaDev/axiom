@@ -70,7 +70,7 @@ export function FormBuilder({
       <div className="flex items-center justify-between gap-2">
         <div className="flex-1 min-w-0">
           <h2 className="text-[15px] font-semibold text-text truncate">{form.name}</h2>
-          <p className="text-[12px] text-text-muted">
+          <p className="text-[12px] text-text-tertiary">
             {form.pages.length} {form.pages.length === 1 ? 'page' : 'pages'} &middot;{' '}
             {allFields.length} {allFields.length === 1 ? 'field' : 'fields'}
           </p>
@@ -122,7 +122,7 @@ export function FormBuilder({
         ))}
 
         {form.pages.length === 0 && (
-          <div className="text-center py-12 text-text-muted text-[13px] border border-dashed border-border rounded-lg">
+          <div className="text-center py-12 text-text-tertiary text-[13px] border border-dashed border-border rounded-lg">
             No pages yet. Add a page to start building your form.
           </div>
         )}

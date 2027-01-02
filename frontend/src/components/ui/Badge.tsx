@@ -3,13 +3,23 @@ import { forwardRef, type HTMLAttributes } from 'react';
 import { cn } from '@/lib/utils';
 
 interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
-  variant?: 'default' | 'primary' | 'danger' | 'warning' | 'success' | 'outline';
+  variant?:
+    | 'default'
+    | 'primary'
+    | 'accent'
+    | 'info'
+    | 'danger'
+    | 'warning'
+    | 'success'
+    | 'outline';
   size?: 'sm' | 'md';
 }
 
 const variants = {
   default: 'bg-surface-tertiary text-text-secondary',
   primary: 'bg-primary-light text-primary',
+  accent: 'bg-accent-light text-accent',
+  info: 'bg-info-light text-info',
   danger: 'bg-danger-light text-danger',
   warning: 'bg-warning-light text-warning',
   success: 'bg-success-light text-success',
@@ -25,7 +35,7 @@ const sizes = {
  * Inline status or label chip with color variants.
  * Renders as a rounded pill with icon and text support.
  * @param props - Badge props extending native span attributes.
- * @param props.variant - Color scheme: default, primary, danger, warning, success, outline. Defaults to default.
+ * @param props.variant - Color scheme: default, primary, accent, info, danger, warning, success, outline. Defaults to default.
  * @param props.size - Badge size: sm, md. Defaults to md.
  */
 export const Badge = forwardRef<HTMLSpanElement, BadgeProps>(

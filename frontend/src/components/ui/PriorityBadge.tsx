@@ -1,7 +1,8 @@
-import { PRIORITY_COLORS, PRIORITY_LABELS } from '@/lib/constants';
+import { PRIORITY_LABELS } from '@/lib/constants';
+import { PRIORITY_TONE } from '@/lib/issue-colors';
 import { cn } from '@/lib/utils';
 
-type Priority = keyof typeof PRIORITY_COLORS;
+type Priority = keyof typeof PRIORITY_TONE;
 
 interface PriorityBadgeProps {
   priority: string;
@@ -18,7 +19,7 @@ interface PriorityBadgeProps {
  * @param root0.className
  */
 export function PriorityBadge({ priority, display = 'full', className }: PriorityBadgeProps) {
-  const colors = PRIORITY_COLORS[priority as Priority] ?? '';
+  const colors = PRIORITY_TONE[priority as Priority]?.badge ?? '';
   const label =
     display === 'short' ? priority[0] : (PRIORITY_LABELS[priority as Priority] ?? priority);
 

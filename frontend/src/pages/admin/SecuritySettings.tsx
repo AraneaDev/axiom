@@ -125,7 +125,7 @@ function SecuritySettingsForm({ settings }: { settings: SiteSettings }) {
                 'flex items-start gap-3 rounded-lg border p-4 cursor-pointer transition-colors',
                 registrationMode === mode.value
                   ? 'border-primary bg-primary-light'
-                  : 'border-border hover:border-border-hover',
+                  : 'border-border hover:border-border-control',
               )}
             >
               <input
@@ -156,7 +156,7 @@ function SecuritySettingsForm({ settings }: { settings: SiteSettings }) {
             'flex items-center justify-between rounded-lg border p-4 cursor-pointer transition-colors',
             enforce2fa
               ? 'border-primary bg-primary-light'
-              : 'border-border hover:border-border-hover',
+              : 'border-border hover:border-border-control',
           )}
         >
           <div>

@@ -102,8 +102,8 @@ export default function IssueEmbedNode({ node }: NodeViewProps) {
     return (
       <NodeViewWrapper>
         <div className="flex items-center gap-2 rounded-lg border border-border bg-surface-secondary p-3 my-2">
-          <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" />
-          <span className="text-sm text-muted-foreground">Loading issue {issueKey}...</span>
+          <Loader2 className="h-4 w-4 animate-spin text-text-tertiary" />
+          <span className="text-sm text-text-tertiary">Loading issue {issueKey}...</span>
         </div>
       </NodeViewWrapper>
     );
@@ -113,8 +113,8 @@ export default function IssueEmbedNode({ node }: NodeViewProps) {
     return (
       <NodeViewWrapper>
         <div className="flex items-center gap-2 rounded-lg border border-border bg-surface-secondary p-3 my-2">
-          <CircleDot className="h-4 w-4 text-muted-foreground" />
-          <span className="text-sm text-muted-foreground">
+          <CircleDot className="h-4 w-4 text-text-tertiary" />
+          <span className="text-sm text-text-tertiary">
             {issueKey ? `Issue not found: ${issueKey}` : 'No issue key specified'}
           </span>
         </div>
@@ -136,7 +136,7 @@ export default function IssueEmbedNode({ node }: NodeViewProps) {
         )}
         title={`${issue.key}: ${issue.title}`}
       >
-        <TypeIcon className="h-5 w-5 shrink-0 text-muted-foreground" />
+        <TypeIcon className="h-5 w-5 shrink-0 text-text-tertiary" />
 
         <div className="flex flex-1 items-center gap-2 min-w-0">
           <Badge variant="outline" size="sm">

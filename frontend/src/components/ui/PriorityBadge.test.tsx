@@ -17,7 +17,7 @@ describe('PriorityBadge', () => {
   it('applies correct color classes for priority', () => {
     render(<PriorityBadge priority="MEDIUM" />);
     const badge = screen.getByText('Medium');
-    expect(badge.className).toContain('bg-primary-light');
-    expect(badge.className).toContain('text-primary');
+    expect(badge.className).toContain('bg-surface-tertiary');
+    expect(badge.className).toContain('text-text-secondary');
   });
 });

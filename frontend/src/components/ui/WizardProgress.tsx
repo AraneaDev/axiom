@@ -37,7 +37,7 @@ export function WizardProgress({ steps, currentStep, className }: WizardProgress
                   isActive && 'bg-primary text-text-inverse ring-4 ring-primary/20',
                   !isCompleted &&
                     !isActive &&
-                    'bg-surface-tertiary text-text-muted border border-border',
+                    'bg-surface-tertiary text-text-tertiary border border-border',
                 )}
               >
                 {isCompleted ? <Check size={14} strokeWidth={2.5} /> : index + 1}
@@ -47,7 +47,7 @@ export function WizardProgress({ steps, currentStep, className }: WizardProgress
                   'text-[11px] font-medium whitespace-nowrap',
                   isActive && 'text-primary',
                   isCompleted && 'text-text-secondary',
-                  !isCompleted && !isActive && 'text-text-muted',
+                  !isCompleted && !isActive && 'text-text-tertiary',
                 )}
               >
                 {step.title}

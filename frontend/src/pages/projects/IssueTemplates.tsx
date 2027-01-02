@@ -16,6 +16,7 @@ import { SettingsPage } from '@/components/ui/SettingsPage';
 import { ListSkeleton } from '@/components/ui/Skeleton';
 import { useCRUDSettings } from '@/hooks/useCRUDSettings';
 import { useProjectContext } from '@/hooks/useProjectContext';
+import { ISSUE_TYPE_TONE } from '@/lib/issue-colors';
 import { cn } from '@/lib/utils';
 
 const ISSUE_TYPES = [
@@ -24,13 +25,6 @@ const ISSUE_TYPES = [
   { value: 'STORY', label: 'Story' },
   { value: 'EPIC', label: 'Epic' },
 ];
-
-const TYPE_BADGE_CLASS: Record<string, string> = {
-  TASK: 'bg-primary-light text-primary',
-  BUG: 'bg-danger-light text-danger',
-  STORY: 'bg-success/10 text-success',
-  EPIC: 'bg-warning/10 text-warning',
-};
 
 /**
  *
@@ -299,7 +293,13 @@ export default function IssueTemplates() {
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2">
                       <span className="font-medium text-sm">{template.name}</span>
-                      <Badge className={TYPE_BADGE_CLASS[template.type]}>{template.type}</Badge>
+                      <Badge
+                        className={
+                          ISSUE_TYPE_TONE[template.type as keyof typeof ISSUE_TYPE_TONE]?.badge
+                        }
+                      >
+                        {template.type}
+                      </Badge>
                     </div>
                     <p className="text-xs text-text-tertiary mt-0.5 truncate">
                       Title: {template.title}

@@ -48,7 +48,7 @@ function renderField(
   onChange: (fieldId: string, val: unknown) => void,
 ) {
   const inputClass =
-    'w-full px-3 py-2 text-[14px] bg-surface border border-border rounded-md focus:outline-none focus:border-primary text-text placeholder:text-text-muted';
+    'w-full px-3 py-2 text-[14px] bg-surface border border-border rounded-md focus:outline-none focus:border-primary text-text placeholder:text-text-tertiary';
 
   switch (field.type) {
     case 'HEADING':
@@ -224,7 +224,7 @@ function FieldLabel({ field }: { field: FormField }) {
 
 function FieldHelp({ field }: { field: FormField }) {
   if (!field.helpText) return null;
-  return <p className="text-[12px] text-text-muted">{field.helpText}</p>;
+  return <p className="text-[12px] text-text-tertiary">{field.helpText}</p>;
 }
 
 /**

@@ -37,7 +37,7 @@ const HAS_OPTIONS = ['SELECT', 'RADIO', 'MULTISELECT'];
 const IS_CONTENT = ['HEADING', 'DESCRIPTION'];
 
 const inputClass =
-  'w-full h-8 px-2.5 text-[13px] bg-surface border border-border rounded-md focus:outline-none focus:border-primary text-text placeholder:text-text-muted';
+  'w-full h-8 px-2.5 text-[13px] bg-surface border border-border rounded-md focus:outline-none focus:border-primary text-text placeholder:text-text-tertiary';
 
 /**
  * Expandable editor panel for a single form field. Configures type, label,
@@ -67,14 +67,14 @@ export function FormFieldEditor({ field, onUpdate, onDelete }: FormFieldEditorPr
           className="flex items-center gap-1.5 flex-1 text-left min-w-0"
         >
           {expanded ? (
-            <ChevronDown size={14} className="text-text-muted shrink-0" />
+            <ChevronDown size={14} className="text-text-tertiary shrink-0" />
           ) : (
-            <ChevronRight size={14} className="text-text-muted shrink-0" />
+            <ChevronRight size={14} className="text-text-tertiary shrink-0" />
           )}
           <span className="text-[13px] font-medium text-text truncate">
-            {field.label || <span className="text-text-muted italic">Untitled field</span>}
+            {field.label || <span className="text-text-tertiary italic">Untitled field</span>}
           </span>
-          <span className="ml-1 text-[11px] text-text-muted shrink-0">
+          <span className="ml-1 text-[11px] text-text-tertiary shrink-0">
             {FIELD_TYPES.find((t) => t.value === field.type)?.label ?? field.type}
           </span>
         </button>
@@ -84,7 +84,7 @@ export function FormFieldEditor({ field, onUpdate, onDelete }: FormFieldEditorPr
           title="Delete field"
           aria-label="Delete field"
           onClick={() => onDelete(field.id)}
-          className="text-text-muted hover:text-danger shrink-0"
+          className="text-text-tertiary hover:text-danger shrink-0"
         >
           <Trash2 size={14} />
         </Button>

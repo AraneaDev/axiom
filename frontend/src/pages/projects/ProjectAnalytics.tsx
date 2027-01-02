@@ -21,18 +21,19 @@ import { LineChart } from '@/components/ui/charts';
 import { AnalyticsGridSkeleton } from '@/components/ui/Skeleton';
 import { Table, Tbody, Td, Th, Thead, Tr, TrHead } from '@/components/ui/Table';
 import { useProjectContext } from '@/hooks/useProjectContext';
+import { comparePriority, PRIORITY_TONE } from '@/lib/issue-colors';
 import { cn } from '@/lib/utils';
 
 const CHART_PRIORITY_COLORS: Record<string, string> = {
-  URGENT: 'bg-danger',
-  HIGH: 'bg-warning',
-  MEDIUM: 'bg-primary',
-  LOW: 'bg-text-tertiary',
+  CRITICAL: PRIORITY_TONE.CRITICAL.dot,
+  HIGH: PRIORITY_TONE.HIGH.dot,
+  MEDIUM: PRIORITY_TONE.MEDIUM.dot,
+  LOW: PRIORITY_TONE.LOW.dot,
   NONE: 'bg-border',
 };
 
 const PRIORITY_LABELS: Record<string, string> = {
-  URGENT: 'Urgent',
+  CRITICAL: 'Critical',
   HIGH: 'High',
   MEDIUM: 'Medium',
   LOW: 'Low',
@@ -225,11 +226,8 @@ export default function ProjectAnalytics() {
                   <p className="text-sm text-text-tertiary">No issues yet</p>
                 ) : (
                   <div className="space-y-3">
-                    {analytics.issuesByPriority
-                      .sort((a, b) => {
-                        const order = ['URGENT', 'HIGH', 'MEDIUM', 'LOW', 'NONE'];
-                        return order.indexOf(a.priority) - order.indexOf(b.priority);
-                      })
+                    {[...analytics.issuesByPriority]
+                      .sort((a, b) => comparePriority(a.priority, b.priority))
                       .map((item) => (
                         <div key={item.priority}>
                           <div className="flex items-center justify-between mb-1">
@@ -242,7 +240,7 @@ export default function ProjectAnalytics() {
                             <div
                               className={cn(
                                 'h-full rounded-full transition-all duration-500',
-                                CHART_PRIORITY_COLORS[item.priority] ?? 'bg-primary',
+                                CHART_PRIORITY_COLORS[item.priority] ?? 'bg-border',
                               )}
                               style={{
                                 width: `${(item.count / maxPriorityCount) * 100}%`,
@@ -274,7 +272,7 @@ export default function ProjectAnalytics() {
                       x: d.date.slice(5),
                       y: d.opened,
                     })),
-                    color: 'var(--color-primary)',
+                    color: 'var(--color-chart-4)',
                   },
                   {
                     label: 'Closed',
@@ -282,7 +280,7 @@ export default function ProjectAnalytics() {
                       x: d.date.slice(5),
                       y: d.closed,
                     })),
-                    color: 'var(--color-success)',
+                    color: 'var(--color-chart-1)',
                   },
                 ]}
                 area={true}
@@ -358,7 +356,7 @@ export default function ProjectAnalytics() {
                                     title={`Completed: ${member.completedCount}`}
                                   />
                                   <div
-                                    className="bg-primary transition-all"
+                                    className="bg-info transition-all"
                                     style={{
                                       width: `${(member.inProgressCount / member.assignedCount) * 100}%`,
                                     }}
@@ -390,7 +388,7 @@ export default function ProjectAnalytics() {
                     <span className="inline-block w-3 h-3 rounded-sm bg-success" /> Completed
                   </span>
                   <span className="flex items-center gap-1.5">
-                    <span className="inline-block w-3 h-3 rounded-sm bg-primary" /> In Progress
+                    <span className="inline-block w-3 h-3 rounded-sm bg-info" /> In Progress
                   </span>
                   <span className="flex items-center gap-1.5">
                     <span className="inline-block w-3 h-3 rounded-sm bg-border" /> Open

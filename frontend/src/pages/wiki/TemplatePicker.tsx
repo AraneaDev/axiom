@@ -63,7 +63,7 @@ export function TemplatePicker({ templates, onSelect, onBlank }: TemplatePickerP
           <Button
             variant="outline"
             size="lg"
-            className="w-full bg-surface justify-start gap-3 px-4 py-3 text-left rounded-lg hover:border-primary/50 hover:bg-surface-hover"
+            className="w-full bg-surface justify-start gap-3 px-4 py-3 text-left rounded-lg hover:border-primary/50 hover:bg-surface-tertiary"
             onClick={onBlank}
             onMouseEnter={() => setHoveredTemplate(null)}
           >
@@ -89,8 +89,8 @@ export function TemplatePicker({ templates, onSelect, onBlank }: TemplatePickerP
                       variant="outline"
                       size="lg"
                       className={cn(
-                        'bg-surface justify-start gap-3 rounded-lg px-4 py-3 text-left hover:border-primary/50 hover:bg-surface-hover',
-                        hoveredTemplate === tpl.id && 'border-primary/50 bg-surface-hover',
+                        'bg-surface justify-start gap-3 rounded-lg px-4 py-3 text-left hover:border-primary/50 hover:bg-surface-tertiary',
+                        hoveredTemplate === tpl.id && 'border-primary/50 bg-surface-tertiary',
                       )}
                       onClick={() => onSelect(tpl)}
                       onMouseEnter={() => setHoveredTemplate(tpl.id)}
@@ -125,8 +125,8 @@ export function TemplatePicker({ templates, onSelect, onBlank }: TemplatePickerP
                     variant="outline"
                     size="lg"
                     className={cn(
-                      'bg-surface justify-start gap-3 rounded-lg px-4 py-3 text-left hover:border-primary/50 hover:bg-surface-hover',
-                      hoveredTemplate === tpl.id && 'border-primary/50 bg-surface-hover',
+                      'bg-surface justify-start gap-3 rounded-lg px-4 py-3 text-left hover:border-primary/50 hover:bg-surface-tertiary',
+                      hoveredTemplate === tpl.id && 'border-primary/50 bg-surface-tertiary',
                     )}
                     onClick={() => onSelect(tpl)}
                     onMouseEnter={() => setHoveredTemplate(tpl.id)}

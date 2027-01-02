@@ -27,10 +27,10 @@ const FIELD_TYPES = [
 
 const TYPE_COLORS: Record<string, string> = {
   TEXT: 'bg-surface-secondary text-text-secondary',
-  NUMBER: 'bg-primary-light text-primary',
+  NUMBER: 'bg-info-light text-info',
   DATE: 'bg-warning/10 text-warning',
   SELECT: 'bg-success/10 text-success',
-  MULTI_SELECT: 'bg-primary-light text-primary',
+  MULTI_SELECT: 'bg-accent-light text-accent',
   USER: 'bg-danger-light text-danger',
 };
 

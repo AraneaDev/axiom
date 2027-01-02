@@ -40,9 +40,9 @@ function StatCard({
 }) {
   const variantStyles = {
     default: 'border-border',
-    success: 'border-status-success/30',
-    warning: 'border-status-warning/30',
-    info: 'border-primary/30',
+    success: 'border-success/30',
+    warning: 'border-warning/30',
+    info: 'border-info/30',
   };
 
   return (
@@ -103,7 +103,7 @@ function IssueTable({
             </Button>
             <span className="text-sm text-text truncate flex-1">{issue.title}</span>
             {issue.addedMidSprint && (
-              <Badge variant="primary" className="text-[9px]">
+              <Badge variant="info" className="text-[9px]">
                 Mid-sprint
               </Badge>
             )}
@@ -212,7 +212,7 @@ export default function SprintReport() {
     return (
       <div className="p-6">
         <div className="text-center py-12">
-          <AlertCircle className="h-8 w-8 text-status-error mx-auto mb-2" />
+          <AlertCircle className="h-8 w-8 text-danger mx-auto mb-2" />
           <p className="text-text-secondary">{(error as Error).message}</p>
           <Button
             variant="outline"
@@ -247,7 +247,7 @@ export default function SprintReport() {
         <PageHeader title={sprint.name} prefix="Sprint Report" />
         {sprint.goal && <p className="text-sm text-text-secondary -mt-3 mb-2">{sprint.goal}</p>}
         <div className="flex items-center gap-3 text-xs text-text-tertiary">
-          <Badge variant={sprint.status === 'COMPLETED' ? 'success' : 'primary'}>
+          <Badge variant={sprint.status === 'COMPLETED' ? 'success' : 'info'}>
             {sprint.status}
           </Badge>
           <span className="flex items-center gap-1">

@@ -23,8 +23,8 @@ import { ViaLabel } from '@/components/ui/ViaLabel';
 import { useTeamContext } from '@/hooks/useTeamContext';
 import { formatDate, formatRelative } from '@/lib/utils';
 
-const ROLE_BADGE: Record<string, 'primary' | 'default' | 'warning'> = {
-  ADMIN: 'primary',
+const ROLE_BADGE: Record<string, 'accent' | 'default' | 'warning'> = {
+  ADMIN: 'accent',
   MEMBER: 'default',
   VIEWER: 'warning',
 };
@@ -53,7 +53,7 @@ export default function MemberProfile() {
       <div className="flex items-center justify-center h-64">
         <div className="text-center">
           <AlertTriangle className="h-8 w-8 text-danger mx-auto mb-2" />
-          <p className="text-secondary">Failed to load member profile</p>
+          <p className="text-text-secondary">Failed to load member profile</p>
         </div>
       </div>
     );

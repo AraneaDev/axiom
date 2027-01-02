@@ -127,7 +127,7 @@ export function IssueListToolbar({
       <Button variant="secondary" size="sm" onClick={onToggleFilters}>
         <Filter className="h-3.5 w-3.5" /> Filters
         {activeFilterCount > 0 && (
-          <span className="ml-1 bg-primary text-on-primary text-[10px] rounded-full px-1.5 py-0.5">
+          <span className="ml-1 bg-primary text-text-inverse text-[10px] rounded-full px-1.5 py-0.5">
             {activeFilterCount}
           </span>
         )}

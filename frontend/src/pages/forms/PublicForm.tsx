@@ -55,7 +55,7 @@ export default function PublicForm() {
       <div className="min-h-screen flex items-center justify-center bg-surface-secondary px-4">
         <div className="max-w-md w-full text-center space-y-3">
           <p className="text-[15px] font-semibold text-text">Form not found</p>
-          <p className="text-[13px] text-text-muted">
+          <p className="text-[13px] text-text-tertiary">
             This form may have been removed or the link is invalid.
           </p>
         </div>
@@ -74,7 +74,7 @@ export default function PublicForm() {
           }}
         >
           <h1 className="text-[17px] font-semibold text-text">{form.name}</h1>
-          <p className="text-[13px] text-text-muted">This form needs an access code.</p>
+          <p className="text-[13px] text-text-tertiary">This form needs an access code.</p>
           <Input
             type="password"
             label="Access code"
@@ -101,7 +101,7 @@ export default function PublicForm() {
           <h1 className="text-[20px] font-bold text-text">
             {form.successMessage ?? 'Thank you for your submission!'}
           </h1>
-          <p className="text-[13px] text-text-muted">
+          <p className="text-[13px] text-text-tertiary">
             Your response has been recorded. We will review it shortly.
           </p>
         </div>

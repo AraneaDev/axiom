@@ -326,7 +326,7 @@ function ProjectSprintHealth({
           {projectName}
         </Link>
         {activeSprint && (
-          <Badge variant="primary" size="sm">
+          <Badge variant="info" size="sm">
             {activeSprint.name}
           </Badge>
         )}

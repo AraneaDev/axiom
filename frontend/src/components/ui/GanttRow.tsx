@@ -2,19 +2,12 @@ import { ChevronDown, ChevronRight } from 'lucide-react';
 import { useCallback, useRef } from 'react';
 
 import type { TimelineIssue } from '@/api/roadmap.api';
+import { ISSUE_TYPE_TONE } from '@/lib/issue-colors';
 
 import { GanttBar } from './GanttBar';
 import { GanttMilestone } from './GanttMilestone';
 
 const MS_PER_DAY = 86_400_000;
-
-/** Default colors by issue type using CSS variable tokens. */
-const TYPE_COLORS: Record<string, string> = {
-  EPIC: 'var(--color-primary)',
-  STORY: 'var(--color-success)',
-  BUG: 'var(--color-danger)',
-  TASK: 'var(--color-info, var(--color-primary))',
-};
 
 interface GanttRowProps {
   issue: TimelineIssue;
@@ -72,7 +65,8 @@ export function GanttRow({
   const startDateRef = useRef<Date | null>(issue.startDate ? new Date(issue.startDate) : null);
   const dueDateRef = useRef<Date | null>(issue.dueDate ? new Date(issue.dueDate) : null);
 
-  const color = TYPE_COLORS[issue.type] ?? 'var(--color-primary)';
+  const color =
+    ISSUE_TYPE_TONE[issue.type as keyof typeof ISSUE_TYPE_TONE]?.cssVar ?? 'var(--color-info)';
   const hasStart = !!issue.startDate;
   const hasDue = !!issue.dueDate;
 

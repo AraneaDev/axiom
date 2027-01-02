@@ -33,9 +33,9 @@ import { useMutationWithToast } from '@/hooks/useMutationWithToast';
 import type { Issue, Sprint } from '@/lib/types';
 import { formatDate } from '@/lib/utils';
 
-const STATUS_BADGE: Record<string, 'default' | 'primary' | 'success'> = {
+const STATUS_BADGE: Record<string, 'default' | 'info' | 'success'> = {
   PLANNING: 'default',
-  ACTIVE: 'primary',
+  ACTIVE: 'info',
   COMPLETED: 'success',
 };
 

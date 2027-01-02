@@ -28,10 +28,10 @@ export const STATUS_LABELS: Record<AgentApprovalStatus, string> = {
 
 export const STATUS_VARIANTS: Record<
   AgentApprovalStatus,
-  'default' | 'primary' | 'danger' | 'warning' | 'success'
+  'default' | 'info' | 'danger' | 'warning' | 'success'
 > = {
   PENDING: 'warning',
-  APPROVED: 'primary',
+  APPROVED: 'info',
   REJECTED: 'default',
   EXPIRED: 'default',
   EXECUTED: 'success',
