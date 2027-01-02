@@ -69,8 +69,8 @@ const tempStorage: multer.StorageEngine = {
 
 const upload = multer({
   storage: tempStorage,
-  // Busboy stops at this size, not past it, and a file of exactly the maximum is allowed
-  limits: { fileSize: MAX_ATTACHMENT_BYTES + 1 },
+  // A file of exactly the maximum is allowed
+  limits: { fileSize: MAX_ATTACHMENT_BYTES },
   fileFilter,
 });
 
