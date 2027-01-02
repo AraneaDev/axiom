@@ -4,7 +4,7 @@ let mermaidPromise: Promise<typeof import('mermaid')> | null = null;
 function loadMermaid() {
   if (!mermaidPromise) {
     mermaidPromise = import('mermaid').then((m) => {
-      m.default.initialize({ startOnLoad: false, theme: 'neutral', securityLevel: 'loose' });
+      m.default.initialize({ startOnLoad: false, theme: 'neutral', securityLevel: 'strict' });
       return m;
     });
   }
