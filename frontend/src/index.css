@@ -1,50 +1,63 @@
 @import 'tailwindcss';
 @plugin "@tailwindcss/typography";
 
+/* Only the five signs of the name below the wordmark: src/assets/fonts/README.md */
+@font-face {
+  font-family: 'Axiom Kana';
+  src: url('./assets/fonts/axiom-kana.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
 @theme {
   /* Core palette */
-  --color-primary: #7c3aed;
-  --color-primary-hover: #6d28d9;
-  --color-primary-light: #ede9fe;
-  --color-primary-muted: #a78bfa;
-  --color-accent: #06b6d4;
-  --color-accent-light: #ecfeff;
-  --color-danger: #ef4444;
-  --color-danger-light: #fef2f2;
-  --color-warning: #f59e0b;
-  --color-warning-light: #fffbeb;
-  --color-success: #10b981;
-  --color-success-light: #ecfdf5;
+  --color-primary: #0b7d4c;
+  --color-primary-hover: #096a40;
+  --color-primary-light: #e5f4ec;
+  --color-primary-muted: #a9dcc2;
+  --color-accent: #5b3fe0;
+  --color-accent-light: #ece8fd;
+  --color-danger: #c2364a;
+  --color-danger-light: #fdeef0;
+  --color-warning: #8f5a00;
+  --color-warning-light: #fdf3e0;
+  --color-info: #2f5fd0;
+  --color-info-light: #eaf0fc;
+  --color-success: #0b7d4c;
+  --color-success-light: #e5f4ec;
 
   /* Surfaces */
-  --color-surface: #fafafa;
-  --color-surface-secondary: #f4f4f6;
-  --color-surface-tertiary: #e8e8ec;
+  --color-surface: #ffffff;
+  --color-surface-secondary: #f3f6f8;
+  --color-surface-tertiary: #e6ecf0;
   --color-surface-elevated: #ffffff;
-  --color-surface-overlay: rgba(250, 250, 250, 0.8);
-  --color-backdrop: rgba(0, 0, 0, 0.5);
-  --color-surface-inverse: #18181b;
+  --color-surface-overlay: rgba(255, 255, 255, 0.85);
+  --color-backdrop: rgba(11, 17, 22, 0.5);
+  --color-surface-inverse: #0b1116;
 
   /* Borders */
-  --color-border: #e4e4e7;
-  --color-border-light: #f0f0f2;
-  --color-border-focus: #7c3aed;
+  --color-border: #d6dee4;
+  /* The edge of a control: inputs, checkboxes, toggles */
+  --color-border-control: #7a8793;
+  --color-border-light: #e6ecf0;
+  --color-border-focus: #0b7d4c;
 
   /* Text */
-  --color-text: #18181b;
-  --color-text-secondary: #52525b;
-  --color-text-tertiary: #a1a1aa;
+  --color-text: #0b1116;
+  --color-text-secondary: #3b4752;
+  --color-text-tertiary: #5d6b78;
   --color-text-inverse: #ffffff;
 
   /* Fonts */
-  --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-mono: 'Geist Mono', 'JetBrains Mono', 'Fira Code', 'SF Mono', Menlo, monospace;
+  --font-sans: 'Inter Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'Fira Code', 'SF Mono', Menlo, monospace;
+  --font-kana: 'Axiom Kana', var(--font-sans);
 
   /* Shadows — cool-tinted */
   --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.03);
   --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.05);
   --shadow-lg: 0 12px 24px rgba(0, 0, 0, 0.1), 0 4px 8px rgba(0, 0, 0, 0.06);
-  --shadow-glow: 0 0 0 3px rgba(124, 58, 237, 0.15);
+  --shadow-glow: 0 0 0 3px rgba(11, 125, 76, 0.2);
 
   /* Card color coding */
   --card-color-critical: var(--color-danger);
@@ -57,82 +70,85 @@
   --card-color-epic: oklch(0.6 0.2 300);
 
   /* Radii */
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
-  --radius-xl: 16px;
+  --radius-sm: 3px;
+  --radius-md: 4px;
+  --radius-lg: 4px;
+  --radius-xl: 6px;
   --radius-full: 9999px;
 
   /* Chart palette — categorical */
-  --color-chart-1: #7c3aed;
-  --color-chart-2: #06b6d4;
-  --color-chart-3: #e87b35;
-  --color-chart-4: #3b82f6;
-  --color-chart-5: #ec4899;
-  --color-chart-6: #84cc16;
-  --color-chart-7: #f59e0b;
-  --color-chart-8: #8b5cf6;
+  --color-chart-1: #0b7d4c;
+  --color-chart-2: #5b3fe0;
+  --color-chart-3: #c2364a;
+  --color-chart-4: #2f7fd0;
+  --color-chart-5: #7a7a14;
+  --color-chart-6: #b0419a;
+  --color-chart-7: #c26a00;
+  --color-chart-8: #008f9c;
 
   /* Chart palette — sequential */
-  --color-chart-seq-1: rgba(124, 58, 237, 0.2);
-  --color-chart-seq-2: rgba(124, 58, 237, 0.4);
-  --color-chart-seq-3: rgba(124, 58, 237, 0.6);
-  --color-chart-seq-4: rgba(124, 58, 237, 0.8);
-  --color-chart-seq-5: #7c3aed;
+  --color-chart-seq-1: rgba(11, 125, 76, 0.2);
+  --color-chart-seq-2: rgba(11, 125, 76, 0.4);
+  --color-chart-seq-3: rgba(11, 125, 76, 0.6);
+  --color-chart-seq-4: rgba(11, 125, 76, 0.8);
+  --color-chart-seq-5: #0b7d4c;
 }
 
 .dark {
-  --color-primary: #a78bfa;
-  --color-primary-hover: #c4b5fd;
-  --color-primary-light: #1e1637;
-  --color-primary-muted: #4c1d95;
-  --color-accent: #22d3ee;
-  --color-accent-light: #0c2a30;
-  --color-danger: #f87171;
-  --color-danger-light: #2a1215;
-  --color-warning: #fbbf24;
-  --color-warning-light: #2a2510;
-  --color-success: #34d399;
-  --color-success-light: #0d2a1f;
+  --color-primary: #3bff9e;
+  --color-primary-hover: #7dffc0;
+  --color-primary-light: #0f2b21;
+  --color-primary-muted: #1f5c41;
+  --color-accent: #b8a8ff;
+  --color-accent-light: #1f1c3a;
+  --color-danger: #ff8a80;
+  --color-danger-light: #2e1b1e;
+  --color-warning: #ffbd2e;
+  --color-warning-light: #2c2413;
+  --color-info: #5b8cff;
+  --color-info-light: #131d33;
+  --color-success: #3bff9e;
+  --color-success-light: #0f2b21;
 
-  --color-surface: #0c0d10;
-  --color-surface-secondary: #0a0a0c;
-  --color-surface-tertiary: #16171c;
-  --color-surface-elevated: #1a1b22;
-  --color-surface-overlay: rgba(12, 13, 16, 0.85);
-  --color-backdrop: rgba(0, 0, 0, 0.7);
-  --color-surface-inverse: #ececef;
+  --color-surface: #10151b;
+  --color-surface-secondary: #08090b;
+  --color-surface-tertiary: #1d2731;
+  --color-surface-elevated: #151c24;
+  --color-surface-overlay: rgba(16, 21, 27, 0.85);
+  --color-backdrop: rgba(5, 6, 9, 0.75);
+  --color-surface-inverse: #edf3f6;
 
-  --color-border: #27272a;
-  --color-border-light: #1e1e22;
-  --color-border-focus: #a78bfa;
+  --color-border: #293640;
+  --color-border-control: #647480;
+  --color-border-light: #1a2229;
+  --color-border-focus: #3bff9e;
 
-  --color-text: #ececef;
-  --color-text-secondary: #a1a1aa;
-  --color-text-tertiary: #52525b;
-  --color-text-inverse: #18181b;
+  --color-text: #edf3f6;
+  --color-text-secondary: #b4bec7;
+  --color-text-tertiary: #8b96a6;
+  --color-text-inverse: #08090b;
 
   /* Chart palette — categorical (brighter for dark backgrounds) */
-  --color-chart-1: #a78bfa;
-  --color-chart-2: #22d3ee;
-  --color-chart-3: #f5a060;
-  --color-chart-4: #60a5fa;
-  --color-chart-5: #f472b6;
-  --color-chart-6: #a3e635;
-  --color-chart-7: #fbbf24;
-  --color-chart-8: #c4b5fd;
+  --color-chart-1: #1fb871;
+  --color-chart-2: #957aff;
+  --color-chart-3: #f0606e;
+  --color-chart-4: #3f8fe8;
+  --color-chart-5: #9a9a2a;
+  --color-chart-6: #d463b8;
+  --color-chart-7: #d98a1f;
+  --color-chart-8: #16a3ad;
 
   /* Chart palette — sequential */
-  --color-chart-seq-1: rgba(167, 139, 250, 0.2);
-  --color-chart-seq-2: rgba(167, 139, 250, 0.4);
-  --color-chart-seq-3: rgba(167, 139, 250, 0.6);
-  --color-chart-seq-4: rgba(167, 139, 250, 0.8);
-  --color-chart-seq-5: #a78bfa;
+  --color-chart-seq-1: rgba(31, 184, 113, 0.2);
+  --color-chart-seq-2: rgba(31, 184, 113, 0.4);
+  --color-chart-seq-3: rgba(31, 184, 113, 0.6);
+  --color-chart-seq-4: rgba(31, 184, 113, 0.8);
+  --color-chart-seq-5: #1fb871;
 
   --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.2);
   --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4), 0 1px 3px rgba(0, 0, 0, 0.3);
   --shadow-lg: 0 12px 24px rgba(0, 0, 0, 0.5), 0 4px 8px rgba(0, 0, 0, 0.3);
-  --shadow-glow: 0 0 0 3px rgba(167, 139, 250, 0.2);
+  --shadow-glow: 0 0 0 3px rgba(59, 255, 158, 0.2);
 }
 
 /* Clickable elements should always show pointer cursor */
