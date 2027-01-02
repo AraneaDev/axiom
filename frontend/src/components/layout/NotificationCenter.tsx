@@ -90,6 +90,7 @@ export function NotificationCenter() {
         onClick={() => setOpen(!open)}
         className="p-1.5 relative"
         title="Notifications"
+        aria-label={unreadCount > 0 ? `Notifications, ${unreadCount} unread` : 'Notifications'}
       >
         <Bell className="h-4 w-4 text-text-tertiary" />
         {unreadCount > 0 && (
