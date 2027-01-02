@@ -48,7 +48,7 @@ function renderField(
   onChange: (fieldId: string, val: unknown) => void,
 ) {
   const inputClass =
-    'w-full px-3 py-2 text-[14px] bg-surface border border-border rounded-md focus:border-primary text-text placeholder:text-text-tertiary';
+    'w-full px-3 py-2 text-[14px] bg-surface border border-border-control rounded-md focus:border-primary text-text placeholder:text-text-tertiary';
 
   switch (field.type) {
     case 'HEADING':

@@ -25,7 +25,7 @@ interface PeriodSelectorProps {
  */
 export function PeriodSelector({ value, onChange, className }: PeriodSelectorProps) {
   return (
-    <div className={cn('relative inline-block', className)}>
+    <div className={cn('relative inline-block w-fit self-start', className)}>
       <select
         value={value}
         onChange={(e) => onChange(e.target.value as Period)}

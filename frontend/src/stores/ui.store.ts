@@ -26,7 +26,8 @@ interface UIState {
  * command palette search, and current org/team selection.
  */
 export const useUIStore = create<UIState>((set) => ({
-  sidebarOpen: true,
+  // Below lg the menu lies over the page
+  sidebarOpen: window.innerWidth >= 1024,
   searchOpen: false,
   shortcutHelpOpen: false,
   currentOrgId: null,

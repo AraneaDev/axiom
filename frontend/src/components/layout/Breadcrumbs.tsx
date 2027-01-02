@@ -70,6 +70,7 @@ function CrumbSkeleton() {
 }
 
 function deSlugify(seg: string) {
+  if (seg === 'github') return 'GitHub';
   return seg.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
 }
 
@@ -194,6 +195,8 @@ export function Breadcrumbs() {
     ? []
     : segments
   ).forEach((seg, i) => {
+    // An id from the database says nothing, and the page itself names what it shows
+    if (/^c[a-z0-9]{24}$/.test(seg)) return;
     const path = '/' + segments.slice(0, i + 1).join('/');
 
     // Segment 0: org

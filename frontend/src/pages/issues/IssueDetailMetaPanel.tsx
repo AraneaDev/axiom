@@ -101,7 +101,7 @@ export function IssueDetailMetaPanel({
                 </span>
                 {child.column && (
                   <Badge
-                    variant={child.column.isDone ? 'default' : 'info'}
+                    variant={child.column.isDone ? 'success' : 'info'}
                     className="text-[10px] px-1.5"
                   >
                     {child.column.name}

@@ -122,7 +122,7 @@ export function BoardColumn({
         onDragOver={(e) => onDragOver(e, column.id)}
         onDrop={(e) => onDrop(e, column.id)}
         className={cn(
-          'flex-1 rounded-lg bg-surface-secondary p-2 min-h-[200px] transition-all duration-150',
+          'flex-1 space-y-2 rounded-lg bg-surface-secondary p-2 min-h-[200px] transition-all duration-150',
           column.isDone && !isDragging && 'opacity-60',
           isValidTarget &&
             !isOver &&

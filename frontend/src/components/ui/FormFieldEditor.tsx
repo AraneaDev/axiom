@@ -37,7 +37,7 @@ const HAS_OPTIONS = ['SELECT', 'RADIO', 'MULTISELECT'];
 const IS_CONTENT = ['HEADING', 'DESCRIPTION'];
 
 const inputClass =
-  'w-full h-8 px-2.5 text-[13px] bg-surface border border-border rounded-md focus:border-primary text-text placeholder:text-text-tertiary';
+  'w-full h-8 px-2.5 text-[13px] bg-surface border border-border-control rounded-md focus:border-primary text-text placeholder:text-text-tertiary';
 
 /**
  * Expandable editor panel for a single form field. Configures type, label,

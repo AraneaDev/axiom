@@ -1,6 +1,6 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { render, screen } from '@testing-library/react';
-import { MemoryRouter } from 'react-router';
+import { MemoryRouter, Route, Routes } from 'react-router';
 import { describe, expect, it, vi } from 'vitest';
 
 vi.mock('@/api/orgs.api', () => ({ orgsApi: { list: vi.fn() } }));
@@ -94,4 +94,19 @@ describe('Breadcrumbs on the org settings pages', () => {
     expect(screen.getByText('Agent approvals')).toBeInTheDocument();
     expect(container.querySelector('.lucide-users')).toBeNull();
   });
+});
+
+it('leaves the id of a sprint out of the trail', () => {
+  const id = 'cmyeczdze001wktlhmn15foig';
+  render(
+    <QueryClientProvider client={new QueryClient()}>
+      <MemoryRouter initialEntries={[`/o/t/p/sprints/${id}/report`]}>
+        <Routes>
+          <Route path="/:org/:team/:project/*" element={<Breadcrumbs />} />
+        </Routes>
+      </MemoryRouter>
+    </QueryClientProvider>,
+  );
+  expect(screen.getByText('Report')).toBeInTheDocument();
+  expect(screen.queryByText(/001wktlh/)).toBeNull();
 });

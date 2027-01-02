@@ -61,7 +61,9 @@ export function IssueDetailFieldsPanel({
         <div>
           <p className="label-mono mb-1.5">Status</p>
           <div className="flex items-center gap-1.5">
-            <Badge variant="info">{issue.column?.name ?? 'Backlog'}</Badge>
+            <Badge variant={issue.column?.isDone ? 'success' : 'info'}>
+              {issue.column?.name ?? 'Backlog'}
+            </Badge>
             {isUpdating && <Spinner size="xs" />}
           </div>
         </div>

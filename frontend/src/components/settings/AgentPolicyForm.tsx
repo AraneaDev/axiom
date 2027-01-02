@@ -221,7 +221,7 @@ export function AgentPolicyForm({
             <p className="mb-2 text-xs text-text-secondary">
               Write actions that wait for you whenever an agent asks.
             </p>
-            <div className="grid max-h-56 gap-1 overflow-y-auto rounded-md border border-border p-2 sm:grid-cols-2">
+            <div className="grid max-h-56 gap-1 overflow-y-auto rounded-md border border-border p-2 2xl:grid-cols-2">
               {policy.writeActions.map((name) => (
                 <Checkbox
                   key={name}

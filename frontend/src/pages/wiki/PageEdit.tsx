@@ -416,8 +416,8 @@ export default function PageEdit() {
         {/* Hidden, not unmounted, while resolving conflicts: the merge replaces this content */}
         <QueryBlockScope value={{ pageId: existingPage?.id, editing: true }}>
           <div className="flex gap-0" hidden={conflictsOpen}>
-            <div className={cn('flex-1 gap-4', showPreview ? 'grid grid-cols-2' : '')}>
-              <div className="flex flex-col gap-1">
+            <div className={cn('min-w-0 flex-1 gap-4', showPreview ? 'grid grid-cols-2' : '')}>
+              <div className="flex min-w-0 flex-col gap-1">
                 <label className="text-sm font-medium text-text">Content</label>
                 {useCollab && collab.ydoc && collab.provider ? (
                   <CollaborativeEditor

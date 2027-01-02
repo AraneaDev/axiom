@@ -85,6 +85,7 @@
 }
 
 .dark {
+  color-scheme: dark;
   --color-primary: #3bff9e;
   --color-primary-hover: #7dffc0;
   --color-primary-light: #0f2b21;

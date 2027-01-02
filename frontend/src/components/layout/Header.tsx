@@ -42,11 +42,12 @@ export function Header() {
         variant="secondary"
         size="sm"
         onClick={toggleSearch}
-        className="flex items-center gap-2 rounded-sm bg-surface-tertiary px-4 py-1.5 text-text-secondary hover:text-text w-80"
+        className="flex items-center gap-2 rounded-sm bg-surface-tertiary px-4 py-1.5 text-text-secondary hover:text-text sm:w-64 lg:w-80"
+        title="Search"
       >
         <Search className="h-3.5 w-3.5" />
-        <span className="text-xs">Search anything...</span>
-        <kbd className="ml-auto text-[10px] font-mono bg-surface-tertiary text-text-tertiary px-1.5 py-0.5 rounded">
+        <span className="hidden text-xs sm:inline">Search anything...</span>
+        <kbd className="ml-auto hidden sm:inline text-[10px] font-mono bg-surface-tertiary text-text-tertiary px-1.5 py-0.5 rounded">
           Ctrl+K
         </kbd>
       </Button>

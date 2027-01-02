@@ -20,7 +20,7 @@ interface FormPageEditorProps {
 }
 
 const inputClass =
-  'w-full h-8 px-2.5 text-[13px] bg-surface border border-border rounded-md focus:border-primary text-text placeholder:text-text-tertiary';
+  'w-full h-8 px-2.5 text-[13px] bg-surface border border-border-control rounded-md focus:border-primary text-text placeholder:text-text-tertiary';
 
 /**
  * Editor panel for a single form page. Shows page title, optional branching config
