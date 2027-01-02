@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.0.4](https://github.com/AraneaDev/axiom/compare/v0.0.3...v0.0.4) (2027-01-02)
+
+
+### Fixes
+
+* keep the focus while someone types in a new dialog ([#18](https://github.com/AraneaDev/axiom/issues/18)) ([b8ab069](https://github.com/AraneaDev/axiom/commit/b8ab0691b569d4e1d846b4b86d1adbb2a0d4cd32))
+* say what the number on the notification bell is ([#18](https://github.com/AraneaDev/axiom/issues/18)) ([b8ab069](https://github.com/AraneaDev/axiom/commit/b8ab0691b569d4e1d846b4b86d1adbb2a0d4cd32))
+
+
+### Dependencies
+
+* update packages, except the editor ([#18](https://github.com/AraneaDev/axiom/issues/18)) ([b8ab069](https://github.com/AraneaDev/axiom/commit/b8ab0691b569d4e1d846b4b86d1adbb2a0d4cd32))
+
 ## [0.0.3](https://github.com/AraneaDev/axiom/compare/v0.0.2...v0.0.3) (2027-01-02)
 
 
