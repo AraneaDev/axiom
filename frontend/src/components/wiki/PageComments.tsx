@@ -90,7 +90,7 @@ function ReactionPicker({
             <button
               key={type}
               type="button"
-              className="rounded p-1.5 hover:bg-surface-hover transition-colors"
+              className="rounded p-1.5 hover:bg-surface-tertiary transition-colors"
               title={type}
               onClick={() => {
                 onSelect(type);
@@ -129,10 +129,10 @@ function ReactionBar({
             key={group.type}
             type="button"
             className={cn(
-              'inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs border transition-colors',
+              'inline-flex items-center gap-1 rounded-sm px-2 py-0.5 text-xs border transition-colors',
               hasReacted
                 ? 'border-primary bg-primary/10 text-primary'
-                : 'border-border bg-surface-hover text-text-secondary hover:border-primary/50',
+                : 'border-border bg-surface-tertiary text-text-secondary hover:border-primary/50',
             )}
             onClick={() => onToggle(comment.id, group.type)}
             title={group.type}

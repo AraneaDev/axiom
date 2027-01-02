@@ -24,10 +24,10 @@ import { cn, formatRelative } from '@/lib/utils';
 const ACTION_CONFIG: Record<string, { icon: React.ElementType; label: string; color: string }> = {
   created: { icon: Plus, label: 'created', color: 'text-success' },
   updated: { icon: Pencil, label: 'updated', color: 'text-text-secondary' },
-  status_changed: { icon: ArrowRight, label: 'changed status', color: 'text-primary' },
-  assigned: { icon: UserPlus, label: 'assigned', color: 'text-primary' },
+  status_changed: { icon: ArrowRight, label: 'changed status', color: 'text-info' },
+  assigned: { icon: UserPlus, label: 'assigned', color: 'text-info' },
   unassigned: { icon: UserMinus, label: 'unassigned', color: 'text-text-secondary' },
-  commented: { icon: MessageSquare, label: 'commented', color: 'text-primary' },
+  commented: { icon: MessageSquare, label: 'commented', color: 'text-info' },
   closed: { icon: XCircle, label: 'closed', color: 'text-danger' },
   labeled: { icon: Tag, label: 'updated labels', color: 'text-warning' },
   unlabeled: { icon: Tag, label: 'removed label', color: 'text-text-secondary' },

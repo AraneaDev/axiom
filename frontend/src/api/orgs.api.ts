@@ -71,7 +71,7 @@ export const orgsApi = {
     post<{
       org: { id: string; name: string; slug: string };
       team: { id: string; name: string; slug: string } | null;
-    }>(`/invitations/${token}/accept`, {}),
+    }>(`/invitations/${encodeURIComponent(token)}/accept`, {}),
 };
 
 /** A member of an org, as the member list gives it */

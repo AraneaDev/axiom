@@ -11,9 +11,15 @@ export const authApi = {
    * @param data.username
    * @param data.displayName
    * @param data.password
+   * @param data.invitationToken
    */
-  register: (data: { email: string; username: string; displayName: string; password: string }) =>
-    post<AuthResponse>('/auth/register', data),
+  register: (data: {
+    email: string;
+    username: string;
+    displayName: string;
+    password: string;
+    invitationToken?: string;
+  }) => post<AuthResponse>('/auth/register', data),
 
   /**
    * Log in with username/email and password, with optional 2FA code.

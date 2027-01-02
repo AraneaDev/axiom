@@ -12,10 +12,13 @@ import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { Select } from '@/components/ui/Dropdown';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Input } from '@/components/ui/Input';
+import { LabelBadge } from '@/components/ui/LabelBadge';
 import { SettingsPage } from '@/components/ui/SettingsPage';
 import { ListSkeleton } from '@/components/ui/Skeleton';
 import { useCRUDSettings } from '@/hooks/useCRUDSettings';
 import { useProjectContext } from '@/hooks/useProjectContext';
+import { ISSUE_TYPE_TONE } from '@/lib/issue-colors';
+import { labelStyle } from '@/lib/label-color';
 import { cn } from '@/lib/utils';
 
 const ISSUE_TYPES = [
@@ -24,13 +27,6 @@ const ISSUE_TYPES = [
   { value: 'STORY', label: 'Story' },
   { value: 'EPIC', label: 'Epic' },
 ];
-
-const TYPE_BADGE_CLASS: Record<string, string> = {
-  TASK: 'bg-primary-light text-primary',
-  BUG: 'bg-danger-light text-danger',
-  STORY: 'bg-success/10 text-success',
-  EPIC: 'bg-warning/10 text-warning',
-};
 
 /**
  *
@@ -188,15 +184,12 @@ export default function IssueTemplates() {
                 size="xs"
                 onClick={() => toggleLabel(label.name)}
                 className={cn(
-                  'inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium transition-opacity',
+                  'inline-flex items-center rounded-sm px-2.5 py-0.5 text-xs font-medium transition-opacity',
                   formLabels.includes(label.name)
                     ? 'opacity-100 ring-2 ring-border-focus'
                     : 'opacity-50 hover:opacity-75',
                 )}
-                style={{
-                  backgroundColor: label.color + '20',
-                  color: label.color,
-                }}
+                style={labelStyle(label.color)}
                 title={
                   formLabels.includes(label.name)
                     ? `Remove ${label.name} label`
@@ -222,7 +215,7 @@ export default function IssueTemplates() {
         {
           title: 'Template types',
           description:
-            'Match templates to issue types (Bug, Feature, Task, etc.) to pre-fill the type field automatically.',
+            'Match templates to issue types (Task, Bug, Story, Epic) to pre-fill the type field automatically.',
         },
         {
           title: 'Template body',
@@ -299,7 +292,13 @@ export default function IssueTemplates() {
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2">
                       <span className="font-medium text-sm">{template.name}</span>
-                      <Badge className={TYPE_BADGE_CLASS[template.type]}>{template.type}</Badge>
+                      <Badge
+                        className={
+                          ISSUE_TYPE_TONE[template.type as keyof typeof ISSUE_TYPE_TONE]?.badge
+                        }
+                      >
+                        {template.type}
+                      </Badge>
                     </div>
                     <p className="text-xs text-text-tertiary mt-0.5 truncate">
                       Title: {template.title}
@@ -309,16 +308,9 @@ export default function IssueTemplates() {
                         {template.labels.map((l) => {
                           const labelDef = projectLabels.find((pl) => pl.name === l);
                           return (
-                            <Badge
-                              key={l}
-                              size="sm"
-                              style={{
-                                backgroundColor: (labelDef?.color ?? '#6366f1') + '20',
-                                color: labelDef?.color ?? '#6366f1',
-                              }}
-                            >
+                            <LabelBadge key={l} color={labelDef?.color}>
                               {l}
-                            </Badge>
+                            </LabelBadge>
                           );
                         })}
                       </div>

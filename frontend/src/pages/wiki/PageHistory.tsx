@@ -22,10 +22,10 @@ import { useWikiContext } from './WikiLayout';
 /** History label and badge colour per version kind */
 const KIND_BADGES: Record<
   PageVersionKind,
-  { label: string; variant: 'default' | 'primary' | 'warning' | 'success' | 'outline' }
+  { label: string; variant: 'default' | 'info' | 'warning' | 'success' | 'outline' }
 > = {
   EDIT: { label: 'Edit', variant: 'default' },
-  EXTERNAL: { label: 'Agent/API', variant: 'primary' },
+  EXTERNAL: { label: 'Agent/API', variant: 'info' },
   SESSION_DRAFT: { label: 'Session draft', variant: 'warning' },
   MERGE: { label: 'Merge', variant: 'success' },
   RESTORE: { label: 'Restore', variant: 'outline' },
@@ -96,7 +96,7 @@ export default function PageHistory() {
       <div className="flex items-center justify-center h-64">
         <div className="text-center">
           <AlertTriangle className="h-8 w-8 text-danger mx-auto mb-2" />
-          <p className="text-secondary">Failed to load page history</p>
+          <p className="text-text-secondary">Failed to load page history</p>
         </div>
       </div>
     );

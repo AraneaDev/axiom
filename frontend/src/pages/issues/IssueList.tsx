@@ -275,7 +275,7 @@ export default function IssueList() {
       <div className="flex items-center justify-center h-64">
         <div className="text-center">
           <AlertTriangle className="h-8 w-8 text-danger mx-auto mb-2" />
-          <p className="text-secondary">Failed to load issues</p>
+          <p className="text-text-secondary">Failed to load issues</p>
         </div>
       </div>
     );

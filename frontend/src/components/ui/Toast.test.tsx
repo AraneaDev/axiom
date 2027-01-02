@@ -56,7 +56,7 @@ describe('Toast', () => {
     fireEvent.click(screen.getByText('Show Info'));
     const toast = screen.getByText('Info message');
     expect(toast).toBeInTheDocument();
-    expect(toast.closest('div[class*="bg-primary"]')).toBeTruthy();
+    expect(toast.closest('div[class*="bg-info-light"]')).toBeTruthy();
   });
 
   it('auto-dismisses after timeout', () => {

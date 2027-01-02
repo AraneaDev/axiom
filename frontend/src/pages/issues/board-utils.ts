@@ -1,34 +1,35 @@
 import { PRIORITY_LABELS } from '@/lib/constants';
+import { ISSUE_TYPE_TONE, PRIORITY_TONE } from '@/lib/issue-colors';
 import type { Issue } from '@/lib/types';
 
 import type { Filters } from './BoardFilters';
 
 export const PRIORITY_CARD_COLORS: Record<string, string> = {
-  CRITICAL: 'var(--card-color-critical)',
-  HIGH: 'var(--card-color-high)',
-  MEDIUM: 'var(--card-color-medium)',
-  LOW: 'var(--card-color-low)',
+  CRITICAL: PRIORITY_TONE.CRITICAL.cssVar,
+  HIGH: PRIORITY_TONE.HIGH.cssVar,
+  MEDIUM: PRIORITY_TONE.MEDIUM.cssVar,
+  LOW: PRIORITY_TONE.LOW.cssVar,
 };
 
 export const TYPE_CARD_COLORS: Record<string, string> = {
-  BUG: 'var(--card-color-bug)',
-  STORY: 'var(--card-color-story)',
-  TASK: 'var(--card-color-task)',
-  EPIC: 'var(--card-color-epic)',
+  BUG: ISSUE_TYPE_TONE.BUG.cssVar,
+  STORY: ISSUE_TYPE_TONE.STORY.cssVar,
+  TASK: ISSUE_TYPE_TONE.TASK.cssVar,
+  EPIC: ISSUE_TYPE_TONE.EPIC.cssVar,
 };
 
 export const PRIORITY_LEGEND: { key: string; label: string; color: string }[] = [
-  { key: 'CRITICAL', label: 'Critical', color: 'var(--card-color-critical)' },
-  { key: 'HIGH', label: 'High', color: 'var(--card-color-high)' },
-  { key: 'MEDIUM', label: 'Medium', color: 'var(--card-color-medium)' },
-  { key: 'LOW', label: 'Low', color: 'var(--card-color-low)' },
+  { key: 'CRITICAL', label: 'Critical', color: PRIORITY_TONE.CRITICAL.cssVar },
+  { key: 'HIGH', label: 'High', color: PRIORITY_TONE.HIGH.cssVar },
+  { key: 'MEDIUM', label: 'Medium', color: PRIORITY_TONE.MEDIUM.cssVar },
+  { key: 'LOW', label: 'Low', color: PRIORITY_TONE.LOW.cssVar },
 ];
 
 export const TYPE_LEGEND: { key: string; label: string; color: string }[] = [
-  { key: 'BUG', label: 'Bug', color: 'var(--card-color-bug)' },
-  { key: 'STORY', label: 'Story', color: 'var(--card-color-story)' },
-  { key: 'TASK', label: 'Task', color: 'var(--card-color-task)' },
-  { key: 'EPIC', label: 'Epic', color: 'var(--card-color-epic)' },
+  { key: 'BUG', label: 'Bug', color: ISSUE_TYPE_TONE.BUG.cssVar },
+  { key: 'STORY', label: 'Story', color: ISSUE_TYPE_TONE.STORY.cssVar },
+  { key: 'TASK', label: 'Task', color: ISSUE_TYPE_TONE.TASK.cssVar },
+  { key: 'EPIC', label: 'Epic', color: ISSUE_TYPE_TONE.EPIC.cssVar },
 ];
 
 export interface SwimLane {

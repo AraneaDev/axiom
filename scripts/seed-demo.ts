@@ -328,6 +328,78 @@ async function main() {
       dueDate: futureDate(7),
       labels: ['frontend'],
     },
+    {
+      title: 'Open a saved filter as a board',
+      body: 'A saved filter opens as a list today. Let people open the same filter as a board, with the columns of its project.',
+      type: 'STORY',
+      priority: 'HIGH',
+      column: 'Todo',
+      assignee: 'tim',
+      creator: 'tim',
+      dueDate: futureDate(10),
+      labels: ['frontend', 'enhancement'],
+    },
+    {
+      title: 'Wiki search misses text in code blocks',
+      body: 'Searching the wiki for a command finds nothing when the command only stands in a code block.',
+      type: 'BUG',
+      priority: 'HIGH',
+      column: 'Todo',
+      assignee: 'test',
+      creator: 'tim',
+      dueDate: futureDate(4),
+      labels: ['backend', 'bug'],
+    },
+    {
+      title: 'Show why an approval is waiting',
+      body: 'The list of agent approvals says that a call waits, not which rule made it wait. Name the rule on the card.',
+      type: 'TASK',
+      priority: 'MEDIUM',
+      column: 'In Progress',
+      assignee: 'tim',
+      creator: 'tim',
+      dueDate: futureDate(6),
+      labels: ['frontend'],
+    },
+    {
+      title: 'Let agents follow an issue without asking every minute',
+      body: 'An agent that waits for a review reads the issue again and again. Give it one call that answers when something changed.',
+      type: 'STORY',
+      priority: 'MEDIUM',
+      column: 'Review',
+      assignee: 'test',
+      creator: 'tim',
+      labels: ['backend', 'enhancement'],
+    },
+    {
+      title: 'Attachments fail above the upload limit without a message',
+      body: 'A file over the limit ends in an empty error. Say what the limit is before the upload starts.',
+      type: 'BUG',
+      priority: 'CRITICAL',
+      column: 'Review',
+      assignee: 'tim',
+      creator: 'tim',
+      dueDate: futureDate(2),
+      labels: ['frontend', 'bug'],
+    },
+    {
+      title: 'Mobile layout for the board',
+      body: 'Columns are hard to read on a phone. Show one at a time, with a way to go to the next.',
+      type: 'EPIC',
+      priority: 'LOW',
+      column: 'Backlog',
+      creator: 'tim',
+      labels: ['frontend', 'enhancement'],
+    },
+    {
+      title: 'Export a sprint report as a page in the wiki',
+      body: 'Put the report of a finished sprint in the wiki, so that it stays readable after the sprint.',
+      type: 'STORY',
+      priority: 'LOW',
+      column: 'Backlog',
+      creator: 'tim',
+      labels: ['enhancement'],
+    },
   ];
 
   const maxIssue = await prisma.issue.findFirst({
@@ -491,7 +563,7 @@ async function main() {
   // Auto-import markdown files from docs/ as wiki pages
   const docsDir = path.resolve(__dirname, '..', 'docs');
   if (fs.existsSync(docsDir)) {
-    const docFiles = fs.readdirSync(docsDir).filter((f) => f.endsWith('.md'));
+    const docFiles = fs.readdirSync(docsDir).filter((f) => f.endsWith('.md') && !/^(README|index)\.md$/.test(f));
     for (const file of docFiles) {
       const slug = file.replace(/\.md$/, '');
       const existingPage = await prisma.page.findUnique({

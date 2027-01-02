@@ -46,7 +46,7 @@ const ICONS = { success: CheckCircle, error: AlertCircle, info: Info };
 const STYLES = {
   success: 'bg-success/10 border-success/20 text-success',
   error: 'bg-danger-light border-danger/20 text-danger',
-  info: 'bg-primary-light border-primary/20 text-primary',
+  info: 'bg-info-light border-info/20 text-info',
 };
 
 /**

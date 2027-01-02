@@ -1,6 +1,6 @@
 {
   "name": "axiom-frontend",
-  "version": "0.1.0-alpha",
+  "version": "0.0.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -20,8 +20,8 @@
     "@dnd-kit/core": "^6.3.1",
     "@dnd-kit/sortable": "^10.0.0",
     "@dnd-kit/utilities": "^3.2.2",
-    "@fontsource-variable/geist": "^5.2.8",
-    "@fontsource-variable/geist-mono": "^5.2.7",
+    "@fontsource-variable/inter": "^6.0.3",
+    "@fontsource-variable/jetbrains-mono": "^6.0.3",
     "@tailwindcss/typography": "^0.5.19",
     "@tanstack/react-query": "^5.95.2",
     "@tiptap/extension-code": "^3.32.1",
@@ -53,6 +53,7 @@
     "marked": "^17.0.5",
     "mermaid": "^11.13.0",
     "node-diff3": "^3.2.1",
+    "qrcode.react": "^4.2.0",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
     "react-router": "^7.13.2",

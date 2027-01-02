@@ -125,7 +125,7 @@ function SecuritySettingsForm({ settings }: { settings: SiteSettings }) {
                 'flex items-start gap-3 rounded-lg border p-4 cursor-pointer transition-colors',
                 registrationMode === mode.value
                   ? 'border-primary bg-primary-light'
-                  : 'border-border hover:border-border-hover',
+                  : 'border-border hover:border-border-control',
               )}
             >
               <input
@@ -156,7 +156,7 @@ function SecuritySettingsForm({ settings }: { settings: SiteSettings }) {
             'flex items-center justify-between rounded-lg border p-4 cursor-pointer transition-colors',
             enforce2fa
               ? 'border-primary bg-primary-light'
-              : 'border-border hover:border-border-hover',
+              : 'border-border hover:border-border-control',
           )}
         >
           <div>
@@ -179,7 +179,7 @@ function SecuritySettingsForm({ settings }: { settings: SiteSettings }) {
           >
             <span
               className={cn(
-                'pointer-events-none inline-block h-5 w-5 rounded-full bg-white shadow-sm transition-transform mt-0.5',
+                'pointer-events-none inline-block h-5 w-5 rounded-full bg-white transition-transform mt-0.5',
                 enforce2fa ? 'translate-x-5 ml-0.5' : 'translate-x-0.5',
               )}
             />

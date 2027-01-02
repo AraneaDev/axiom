@@ -69,9 +69,7 @@ function UserDetailModal({ user, onClose }: { user: AdminUser; onClose: () => vo
 
         {user.orgMemberships.length > 0 && (
           <div>
-            <p className="text-xs font-semibold text-text-tertiary uppercase tracking-wide mb-2">
-              Organizations
-            </p>
+            <p className="label-mono mb-2">Organizations</p>
             <div className="space-y-1">
               {user.orgMemberships.map((m) => (
                 <div
@@ -90,9 +88,7 @@ function UserDetailModal({ user, onClose }: { user: AdminUser; onClose: () => vo
 
         {user.teamMemberships && user.teamMemberships.length > 0 && (
           <div>
-            <p className="text-xs font-semibold text-text-tertiary uppercase tracking-wide mb-2">
-              Teams
-            </p>
+            <p className="label-mono mb-2">Teams</p>
             <div className="space-y-1">
               {user.teamMemberships.map((m) => (
                 <div
@@ -274,7 +270,7 @@ export default function UserManagement() {
         <div className="flex items-center justify-center h-64">
           <div className="text-center">
             <AlertTriangle className="h-8 w-8 text-danger mx-auto mb-2" />
-            <p className="text-secondary">Failed to load users</p>
+            <p className="text-text-secondary">Failed to load users</p>
           </div>
         </div>
       ) : isLoading ? (

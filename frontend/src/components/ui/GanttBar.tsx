@@ -134,7 +134,7 @@ export function GanttBar({
       />
 
       {/* Label */}
-      <span className="relative z-[1] px-2 text-xs font-medium text-white truncate leading-none">
+      <span className="relative z-[1] px-2 text-xs font-medium text-text-inverse truncate leading-none">
         {label}
       </span>
 

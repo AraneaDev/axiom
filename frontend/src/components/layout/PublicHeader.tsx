@@ -1,6 +1,7 @@
 import { LogIn, Moon, Sun } from 'lucide-react';
 import { Link } from 'react-router';
 
+import { BrandLockup } from '@/components/ui/BrandLockup';
 import { ButtonLink } from '@/components/ui/ButtonLink';
 import { useDarkMode } from '@/hooks/useDarkMode';
 
@@ -14,11 +15,8 @@ export function PublicHeader({ showSignIn = false }: { showSignIn?: boolean }) {
 
   return (
     <header className="flex items-center justify-between px-6 py-4 border-b border-border">
-      <Link to="/" className="flex items-center gap-2">
-        <div className="h-8 w-8 rounded-lg bg-primary flex items-center justify-center">
-          <span className="text-text-inverse text-sm font-bold">A</span>
-        </div>
-        <span className="text-xl font-bold text-text">Axiom</span>
+      <Link to="/">
+        <BrandLockup size="lg" kana />
       </Link>
       <div className="flex items-center gap-3">
         <button

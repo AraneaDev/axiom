@@ -213,8 +213,8 @@ The `lint-staged` configuration in `package.json`:
 
 Axiom has two layers of automated tests:
 
-1. **Vitest unit/integration tests** — hit a real PostgreSQL database (`axiom_test`), no mocks.
-2. **Playwright E2E tests** — run against the full dev stack.
+1. **Vitest unit/integration tests**: hit a real PostgreSQL database (`axiom_test`), no mocks.
+2. **Playwright E2E tests**: run against the full dev stack.
 
 ### Vitest (unit and integration)
 
@@ -389,7 +389,7 @@ This applies all pending migrations without interactive prompts and does not reg
 npx prisma studio
 ```
 
-Opens a browser-based GUI at http://localhost:5555.
+Opens a browser-based GUI at `http://localhost:5555`.
 
 ---
 
@@ -794,7 +794,7 @@ refactor/label-badge
 - Set `NODE_ENV=development` for verbose error responses including stack traces.
 - Morgan HTTP logging is active in development; all requests are printed to stdout.
 - Attach a debugger via `node --inspect` by replacing the `dev` script temporarily, or use VS Code's "Attach to Node Process" launch configuration.
-- Use `npx prisma studio` to inspect database state at http://localhost:5555.
+- Use `npx prisma studio` to inspect database state at `http://localhost:5555`.
 
 ### Frontend
 

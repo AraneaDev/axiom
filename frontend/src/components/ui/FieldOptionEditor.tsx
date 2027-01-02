@@ -66,14 +66,14 @@ export function FieldOptionEditor({ options, onChange, className }: FieldOptionE
             value={opt.label}
             onChange={(e) => handleLabelChange(i, e.target.value)}
             placeholder="Label"
-            className="flex-1 h-8 px-2.5 text-[13px] bg-surface border border-border rounded-md focus:outline-none focus:border-primary text-text placeholder:text-text-muted"
+            className="flex-1 h-8 px-2.5 text-[13px] bg-surface border border-border-control rounded-md focus:border-primary text-text placeholder:text-text-tertiary"
           />
           <input
             type="text"
             value={opt.value}
             onChange={(e) => handleValueChange(i, e.target.value)}
             placeholder="Value"
-            className="w-32 h-8 px-2.5 text-[13px] bg-surface border border-border rounded-md focus:outline-none focus:border-primary text-text placeholder:text-text-muted font-mono"
+            className="w-32 h-8 px-2.5 text-[13px] bg-surface border border-border-control rounded-md focus:border-primary text-text placeholder:text-text-tertiary font-mono"
           />
           <Button
             variant="ghost"
@@ -81,7 +81,7 @@ export function FieldOptionEditor({ options, onChange, className }: FieldOptionE
             title="Remove option"
             aria-label="Remove option"
             onClick={() => handleDelete(i)}
-            className="text-text-muted hover:text-danger"
+            className="text-text-tertiary hover:text-danger"
           >
             <Trash2 size={14} />
           </Button>

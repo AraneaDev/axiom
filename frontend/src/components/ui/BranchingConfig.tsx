@@ -23,7 +23,7 @@ const OPERATORS = [
 ];
 
 const inputClass =
-  'h-8 px-2.5 text-[13px] bg-surface border border-border rounded-md focus:outline-none focus:border-primary text-text w-full';
+  'h-8 px-2.5 text-[13px] bg-surface border border-border-control rounded-md focus:border-primary text-text w-full';
 
 /**
  * Page branching condition editor. Lets users configure when a page should be shown
@@ -66,7 +66,7 @@ export function BranchingConfig({
 
   return (
     <div className={cn('space-y-2', className)}>
-      <div className="flex items-center gap-1.5 text-xs text-text-muted">
+      <div className="flex items-center gap-1.5 text-xs text-text-tertiary">
         <span>Show this page when</span>
       </div>
       <div className="flex items-center gap-2 flex-wrap">

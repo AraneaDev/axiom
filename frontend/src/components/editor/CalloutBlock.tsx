@@ -13,9 +13,9 @@ const calloutConfig: Record<
 > = {
   info: {
     icon: Info,
-    borderColor: 'border-l-primary',
-    bgColor: 'bg-primary/10',
-    iconColor: 'text-primary',
+    borderColor: 'border-l-info',
+    bgColor: 'bg-info/10',
+    iconColor: 'text-info',
     label: 'Info',
   },
   warning: {
@@ -27,9 +27,9 @@ const calloutConfig: Record<
   },
   note: {
     icon: StickyNote,
-    borderColor: 'border-l-primary',
-    bgColor: 'bg-primary/10',
-    iconColor: 'text-primary',
+    borderColor: 'border-l-accent',
+    bgColor: 'bg-accent/10',
+    iconColor: 'text-accent',
     label: 'Note',
   },
   success: {

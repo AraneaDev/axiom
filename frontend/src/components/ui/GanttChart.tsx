@@ -393,7 +393,9 @@ export function GanttChart({
                 onToggleExpand={handleToggleExpand}
                 onDateChange={handleDateChange}
                 onClick={onIssueClick}
-                projectPrefix={projectPrefix}
+                projectPrefix={
+                  multiProject ? (row.issue.project?.prefix ?? projectPrefix) : projectPrefix
+                }
               />
             );
           })}

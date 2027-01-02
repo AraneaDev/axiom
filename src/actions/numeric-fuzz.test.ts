@@ -15,7 +15,7 @@ import { executeAction } from './execute';
 import { listActions } from './registry';
 
 type JsonSchema = {
-  type?: string;
+  type?: string | string[];
   properties?: Record<string, JsonSchema>;
   required?: string[];
   anyOf?: JsonSchema[];
@@ -32,10 +32,11 @@ const EDGES = [2 ** 31, 2 ** 31 - 1, -(2 ** 31), -(2 ** 31) - 1, 1e15, -1e15, 0,
  * @param schema
  */
 function numberKinds(schema: JsonSchema): { number: boolean; text: boolean } {
-  const options = schema.anyOf ?? [schema];
+  // Zod writes a union of plain types as one list of types
+  const types = (schema.anyOf ?? [schema]).flatMap((option) => option.type ?? []);
   return {
-    number: options.some((option) => option.type === 'number' || option.type === 'integer'),
-    text: options.some((option) => option.type === 'string'),
+    number: types.includes('number') || types.includes('integer'),
+    text: types.includes('string'),
   };
 }
 
@@ -67,12 +68,13 @@ describe('numeric inputs of every action', () => {
   function sample(field: string, schema: JsonSchema): unknown {
     if (field in known) return known[field];
     const option = schema.anyOf?.[0] ?? schema;
+    const type = [option.type].flat()[0];
     if (option.enum) return option.enum[0];
     if (option.const !== undefined) return option.const;
-    if (option.type === 'boolean') return true;
-    if (option.type === 'number' || option.type === 'integer') return 1;
-    if (option.type === 'array') return [];
-    if (option.type === 'object') return filled(option);
+    if (type === 'boolean') return true;
+    if (type === 'number' || type === 'integer') return 1;
+    if (type === 'array') return [];
+    if (type === 'object') return filled(option);
     if (option.format === 'date-time') return new Date().toISOString();
     return 'x';
   }

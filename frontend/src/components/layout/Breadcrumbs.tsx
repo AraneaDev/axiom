@@ -70,6 +70,7 @@ function CrumbSkeleton() {
 }
 
 function deSlugify(seg: string) {
+  if (seg === 'github') return 'GitHub';
   return seg.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
 }
 
@@ -194,6 +195,8 @@ export function Breadcrumbs() {
     ? []
     : segments
   ).forEach((seg, i) => {
+    // An id from the database says nothing, and the page itself names what it shows
+    if (/^c[a-z0-9]{24}$/.test(seg)) return;
     const path = '/' + segments.slice(0, i + 1).join('/');
 
     // Segment 0: org
@@ -269,7 +272,7 @@ export function Breadcrumbs() {
   return (
     <nav
       aria-label="Breadcrumb"
-      className="flex items-center gap-1 text-sm text-text-tertiary mb-4"
+      className="flex items-center gap-1 font-mono text-xs text-text-tertiary mb-4"
     >
       <Link to="/" className="hover:text-text transition-colors">
         <Home className="h-3.5 w-3.5" />

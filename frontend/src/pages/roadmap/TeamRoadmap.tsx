@@ -98,7 +98,7 @@ export default function TeamRoadmap() {
             <select
               value={filters.type ?? ''}
               onChange={(e) => setFilters((f) => ({ ...f, type: e.target.value || undefined }))}
-              className="rounded-md border border-border bg-surface px-3 py-1.5 text-sm text-text"
+              className="rounded-md border border-border-control bg-surface px-3 py-1.5 text-sm text-text"
             >
               <option value="">All types</option>
               <option value="EPIC">Epic</option>

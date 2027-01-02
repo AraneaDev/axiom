@@ -99,14 +99,14 @@ export default function OrgAnalytics() {
                       label: w.displayName,
                       segments: [
                         { value: w.open, color: 'var(--color-text-tertiary)' },
-                        { value: w.inProgress, color: 'var(--color-primary)' },
+                        { value: w.inProgress, color: 'var(--color-info)' },
                         { value: w.inReview, color: 'var(--color-warning)' },
                       ],
                     }))}
                     segmentLabels={['Open', 'In Progress', 'In Review']}
                     segmentColors={[
                       'var(--color-text-tertiary)',
-                      'var(--color-primary)',
+                      'var(--color-info)',
                       'var(--color-warning)',
                     ]}
                     className="mb-4"

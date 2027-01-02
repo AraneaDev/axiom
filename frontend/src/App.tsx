@@ -16,6 +16,7 @@ import { useUIStore } from '@/stores/ui.store';
 
 // Lazy load pages
 const Login = lazy(() => import('@/pages/auth/Login'));
+const AcceptInvitation = lazy(() => import('@/pages/auth/AcceptInvitation'));
 const Register = lazy(() => import('@/pages/auth/Register'));
 const Setup2FA = lazy(() => import('@/pages/auth/Setup2FA'));
 const ForgotPassword = lazy(() => import('@/pages/auth/ForgotPassword'));
@@ -78,6 +79,8 @@ function AppWithKeyboard() {
             </SuspenseLoader>
           }
         />
+
+        <Route path="/invitations/:token/accept" element={<AcceptInvitation />} />
 
         {/* Guest routes */}
         <Route element={<GuestGuard />}>

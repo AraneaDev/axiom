@@ -430,9 +430,9 @@ const calloutIcons: Record<CalloutType, typeof Info> = {
 
 const calloutStyles: Record<CalloutType, { border: string; bg: string; icon: string }> = {
   info: {
-    border: 'border-l-primary',
-    bg: 'bg-primary/10',
-    icon: 'text-primary',
+    border: 'border-l-info',
+    bg: 'bg-info/10',
+    icon: 'text-info',
   },
   warning: {
     border: 'border-l-warning',
@@ -440,9 +440,9 @@ const calloutStyles: Record<CalloutType, { border: string; bg: string; icon: str
     icon: 'text-warning',
   },
   note: {
-    border: 'border-l-primary',
-    bg: 'bg-primary/10',
-    icon: 'text-primary',
+    border: 'border-l-accent',
+    bg: 'bg-accent/10',
+    icon: 'text-accent',
   },
   success: {
     border: 'border-l-success',

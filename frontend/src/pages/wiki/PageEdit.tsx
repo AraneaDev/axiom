@@ -416,8 +416,8 @@ export default function PageEdit() {
         {/* Hidden, not unmounted, while resolving conflicts: the merge replaces this content */}
         <QueryBlockScope value={{ pageId: existingPage?.id, editing: true }}>
           <div className="flex gap-0" hidden={conflictsOpen}>
-            <div className={cn('flex-1 gap-4', showPreview ? 'grid grid-cols-2' : '')}>
-              <div className="flex flex-col gap-1">
+            <div className={cn('min-w-0 flex-1 gap-4', showPreview ? 'grid grid-cols-2' : '')}>
+              <div className="flex min-w-0 flex-col gap-1">
                 <label className="text-sm font-medium text-text">Content</label>
                 {useCollab && collab.ydoc && collab.provider ? (
                   <CollaborativeEditor
@@ -495,7 +495,7 @@ export default function PageEdit() {
         {/* Attachments (existing pages only) */}
         {!isNew && existingPage?.id && (
           <div>
-            <h2 className="text-sm font-semibold uppercase tracking-wider text-text-tertiary mb-3 flex items-center gap-2">
+            <h2 className="label-mono mb-3 flex items-center gap-2">
               <Paperclip className="h-3.5 w-3.5" />
               Attachments
               {pageAttachments.length > 0 && <Badge size="sm">{pageAttachments.length}</Badge>}

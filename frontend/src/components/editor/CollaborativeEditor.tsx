@@ -158,8 +158,7 @@ export function CollaborativeEditor({
     },
     editorProps: {
       attributes: {
-        class:
-          'tiptap-editor prose prose-sm max-w-none dark:prose-invert focus:outline-none min-h-[300px] px-4 py-3',
+        class: 'tiptap-editor prose prose-sm max-w-none dark:prose-invert min-h-[300px] px-4 py-3',
       },
     },
   });

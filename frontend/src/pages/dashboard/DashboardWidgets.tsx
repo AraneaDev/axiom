@@ -326,7 +326,7 @@ function ProjectSprintHealth({
           {projectName}
         </Link>
         {activeSprint && (
-          <Badge variant="primary" size="sm">
+          <Badge variant="info" size="sm">
             {activeSprint.name}
           </Badge>
         )}
@@ -391,10 +391,7 @@ export function UpcomingDueDatesWidget({ issues }: { issues: DashboardIssue[] })
                 </span>
                 <span className="text-sm truncate flex-1">{issue.title}</span>
                 <span
-                  className={cn(
-                    'text-xs px-2 py-0.5 rounded-full shrink-0',
-                    getDueBadgeClass(days),
-                  )}
+                  className={cn('text-xs px-2 py-0.5 rounded-sm shrink-0', getDueBadgeClass(days))}
                 >
                   {getDueLabel(days)}
                 </span>

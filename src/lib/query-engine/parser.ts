@@ -67,8 +67,14 @@ function parseSimple(tokens: Token[]): Expression {
           operator: negated ? '!=' : '=',
           value: { type: 'function', name: 'currentuser', args: [] },
         });
-      } else if (cleanValue.includes(',')) {
-        const parts = cleanValue.split(',').map((v) => ({ type: 'string' as const, value: v }));
+        continue;
+      }
+      // A comma inside quotes belongs to the value
+      const parts = (cleanValue.match(/"[^"]*"|[^,]+/g) ?? []).map((value) => ({
+        type: 'string' as const,
+        value: value.replace(/^"(.*)"$/, '$1'),
+      }));
+      if (parts.length > 1) {
         expressions.push({
           type: 'in',
           field: tok.field,
@@ -80,7 +86,7 @@ function parseSimple(tokens: Token[]): Expression {
           type: 'comparison',
           field: tok.field,
           operator: negated ? '!=' : '=',
-          value: { type: 'string', value: cleanValue },
+          value: parts[0] ?? { type: 'string', value: '' },
         });
       }
     } else if (tok.type === TokenType.FREETEXT) {

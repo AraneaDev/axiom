@@ -31,6 +31,7 @@ import { Textarea } from '@/components/ui/Textarea';
 import { useModalState } from '@/hooks/useModalState';
 import { useMutationWithToast } from '@/hooks/useMutationWithToast';
 import { useProjectContext } from '@/hooks/useProjectContext';
+import { milestoneColor } from '@/lib/issue-colors';
 import { cn, formatDate } from '@/lib/utils';
 
 type FilterTab = 'all' | 'open' | 'closed';
@@ -69,15 +70,12 @@ function MilestoneCard({
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-start gap-3 min-w-0">
           <Flag
-            className={cn(
-              'h-5 w-5 shrink-0 mt-0.5',
-              isOpen ? 'text-primary' : 'text-text-tertiary',
-            )}
+            className={cn('h-5 w-5 shrink-0 mt-0.5', isOpen ? 'text-info' : 'text-text-tertiary')}
           />
           <div className="min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
               <span className="font-semibold text-text truncate">{milestone.title}</span>
-              <Badge variant={isOpen ? 'primary' : 'default'} size="sm">
+              <Badge variant={isOpen ? 'info' : 'default'} size="sm">
                 {isOpen ? 'Open' : 'Closed'}
               </Badge>
             </div>
@@ -148,7 +146,7 @@ function MilestoneCard({
               : 0
           }
           label="Complete"
-          color={isOpen ? 'var(--color-primary)' : 'var(--color-success)'}
+          color={milestoneColor(isOpen)}
           size={80}
           arc={180}
         />
@@ -267,7 +265,7 @@ export default function Milestones() {
         <div className="flex items-center justify-center h-64">
           <div className="text-center">
             <AlertTriangle className="h-8 w-8 text-danger mx-auto mb-2" />
-            <p className="text-secondary">Failed to load milestones</p>
+            <p className="text-text-secondary">Failed to load milestones</p>
           </div>
         </div>
       ) : isLoading ? (

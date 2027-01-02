@@ -40,7 +40,7 @@ export default function SmartLinkNode({ node }: NodeViewProps) {
         )}
         title={`${key}: ${title}`}
       >
-        <IconComponent className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
+        <IconComponent className="h-3.5 w-3.5 shrink-0 text-text-tertiary" />
         <span className="font-mono text-xs font-medium text-text">{key}</span>
         <span className="max-w-[200px] truncate text-xs text-text-secondary">{title}</span>
         {status && (

@@ -38,14 +38,14 @@ export function CopyInput({ value, label, className }: CopyInputProps) {
           aria-label={label}
           rows={value.split('\n').length}
           wrap="off"
-          className="flex-1 min-w-0 text-xs font-mono bg-surface-secondary border border-border rounded px-2 py-1.5 text-text resize-none overflow-x-auto"
+          className="flex-1 min-w-0 text-xs font-mono bg-surface-secondary border border-border-control rounded px-2 py-1.5 text-text resize-none overflow-x-auto"
         />
       ) : (
         <input
           readOnly
           value={value}
           aria-label={label}
-          className="flex-1 min-w-0 text-xs font-mono bg-surface-secondary border border-border rounded px-2 py-1.5 h-8 text-text"
+          className="flex-1 min-w-0 text-xs font-mono bg-surface-secondary border border-border-control rounded px-2 py-1.5 h-8 text-text"
         />
       )}
       <Button

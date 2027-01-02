@@ -42,7 +42,7 @@ export default function PageDiff() {
       <div className="flex items-center justify-center h-64">
         <div className="text-center">
           <AlertTriangle className="h-8 w-8 text-danger mx-auto mb-2" />
-          <p className="text-secondary">
+          <p className="text-text-secondary">
             {isNaN(from) || isNaN(to)
               ? 'Invalid version numbers. Please select two versions to compare.'
               : 'Failed to load version diff'}

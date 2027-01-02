@@ -176,10 +176,10 @@ export function ExternalChangeBanner({
       role="status"
       className={cn(
         'mb-4 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-lg border px-4 py-3',
-        isDraft ? 'border-warning/30 bg-warning-light' : 'border-primary/20 bg-primary-light',
+        isDraft ? 'border-warning/30 bg-warning-light' : 'border-info/20 bg-info-light',
       )}
     >
-      <Icon className={cn('h-4 w-4 shrink-0', isDraft ? 'text-warning' : 'text-primary')} />
+      <Icon className={cn('h-4 w-4 shrink-0', isDraft ? 'text-warning' : 'text-info')} />
       <div className="min-w-0 flex-1">
         <p className="text-sm font-medium text-text">{headline(pendingChange)}</p>
         {canEdit && (

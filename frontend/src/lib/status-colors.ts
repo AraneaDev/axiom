@@ -4,8 +4,8 @@
  */
 export function statusColorClass(status: string): string {
   const s = status.toUpperCase();
-  if (s === 'OPEN' || s === 'IN PROGRESS' || s === 'TO DO') return 'bg-primary/15 text-primary';
+  if (s === 'OPEN' || s === 'IN PROGRESS' || s === 'TO DO') return 'bg-info/15 text-info';
   if (s === 'MERGED' || s === 'DONE' || s === 'PUBLISHED') return 'bg-success/15 text-success';
-  if (s === 'CLOSED' || s === 'DRAFT') return 'bg-muted text-muted-foreground';
-  return 'bg-muted text-muted-foreground';
+  if (s === 'CLOSED' || s === 'DRAFT') return 'bg-surface-tertiary text-text-secondary';
+  return 'bg-surface-tertiary text-text-secondary';
 }

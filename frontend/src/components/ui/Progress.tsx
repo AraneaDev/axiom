@@ -15,7 +15,7 @@ const heights = {
 };
 
 const variants = {
-  primary: 'bg-gradient-to-r from-primary to-primary-hover',
+  primary: 'bg-primary',
   success: 'bg-success',
   warning: 'bg-warning',
   danger: 'bg-danger',

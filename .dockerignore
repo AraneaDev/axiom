@@ -7,3 +7,5 @@ frontend/dist
 .git
 .DS_Store
 dist-editor-core
+
+website

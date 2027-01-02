@@ -8,6 +8,7 @@ import { Card } from '@/components/ui/Card';
 import { Input } from '@/components/ui/Input';
 import { Spinner } from '@/components/ui/Spinner';
 import { useFormError } from '@/hooks/useFormError';
+import { afterSignIn } from '@/lib/after-sign-in';
 import { useAuthStore } from '@/stores/auth.store';
 
 /**
@@ -32,7 +33,7 @@ export default function Login() {
       if (result.twoFactorRequired) {
         setNeeds2FA(true);
       } else {
-        navigate('/dashboard');
+        navigate(afterSignIn(window.location.search));
       }
     } catch (err: unknown) {
       const msg = (err instanceof Error ? err.message : null) || 'Login failed';
@@ -52,7 +53,7 @@ export default function Login() {
 
       {/* Centered form */}
       <div className="flex-1 flex items-center justify-center px-4">
-        <Card className="w-full max-w-sm p-8 shadow-sm">
+        <Card className="w-full max-w-sm p-8">
           <h2 className="text-2xl font-bold text-center text-text mb-1">Welcome back</h2>
           <p className="text-sm text-text-secondary text-center mb-6">Sign in to your account</p>
 

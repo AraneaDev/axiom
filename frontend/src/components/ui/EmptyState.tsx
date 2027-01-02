@@ -32,7 +32,7 @@ export function EmptyState({ icon, title, description, action, card }: EmptyStat
 
   if (card) {
     return (
-      <Card className="flex flex-col items-center justify-center py-16 text-center shadow-sm mb-6">
+      <Card className="flex flex-col items-center justify-center py-16 text-center mb-6">
         {inner}
       </Card>
     );

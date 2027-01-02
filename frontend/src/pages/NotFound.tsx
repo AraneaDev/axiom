@@ -7,7 +7,7 @@ import { ButtonLink } from '@/components/ui/ButtonLink';
  */
 export default function NotFound() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-surface p-6">
+    <div className="flex min-h-[70vh] items-center justify-center p-6">
       <div className="text-center max-w-md">
         <FileQuestion className="h-16 w-16 text-text-tertiary mx-auto mb-6" />
         <h1 className="text-4xl font-bold text-text mb-2">404</h1>

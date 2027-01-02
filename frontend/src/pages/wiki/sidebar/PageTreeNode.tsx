@@ -95,7 +95,7 @@ export function PageTreeNodeItem({
         {...attributes}
         className={cn(
           'group relative flex items-center gap-1 py-1 px-1 rounded-md text-sm hover:bg-surface-tertiary transition-colors',
-          isActive && 'bg-primary-light text-primary font-medium',
+          isActive && 'nav-selected',
         )}
         style={{ paddingLeft: `${depth * 16 + 4}px` }}
       >

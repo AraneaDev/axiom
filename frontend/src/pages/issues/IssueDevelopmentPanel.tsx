@@ -35,7 +35,7 @@ import { CreateBranchModal } from './CreateBranchModal';
 const PR_STATE_VARIANT = {
   open: 'success',
   draft: 'default',
-  merged: 'primary',
+  merged: 'accent',
   closed: 'danger',
 } as const;
 
@@ -102,7 +102,7 @@ function PullRequestRow({ pr }: { pr: GithubPullRequestView }) {
     <li className="flex flex-col gap-1.5 px-5 py-3">
       <div className="flex flex-wrap items-center gap-2 text-sm">
         {pr.state === 'merged' ? (
-          <GitMerge className="h-4 w-4 shrink-0 text-primary" />
+          <GitMerge className="h-4 w-4 shrink-0 text-accent" />
         ) : (
           <GitPullRequest className="h-4 w-4 shrink-0 text-text-secondary" />
         )}
@@ -217,9 +217,7 @@ function CheckRow({ check }: { check: GithubCheckView }) {
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section>
-      <h3 className="px-5 pt-3 pb-1 text-[11px] font-medium uppercase tracking-wider text-text-tertiary">
-        {title}
-      </h3>
+      <h3 className="label-mono px-5 pt-3 pb-1">{title}</h3>
       <ul className="divide-y divide-border-light">{children}</ul>
     </section>
   );

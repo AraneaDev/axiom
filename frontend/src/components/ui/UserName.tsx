@@ -27,7 +27,7 @@ export function UserName({ user, externalLogin }: UserNameProps) {
         <>
           {' '}
           <span
-            className="inline-flex items-center gap-0.5 rounded-full bg-surface-tertiary px-1.5 py-px align-middle text-[11px] font-medium leading-none text-text-secondary"
+            className="inline-flex items-center gap-0.5 rounded-sm bg-surface-tertiary px-1.5 py-px align-middle text-[11px] font-medium leading-none text-text-secondary"
             title="Service account"
           >
             <Bot className="h-3 w-3" aria-hidden="true" />

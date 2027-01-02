@@ -75,7 +75,7 @@ export function BoardIssueCard({
         onDragStart(e, issue, columnId);
       }}
       className={cn(
-        'block rounded-md border border-border bg-surface p-3 hover:shadow-md hover:border-primary/50 hover:bg-surface-secondary transition-all',
+        'block rounded-md border border-border bg-surface p-3 hover:border-primary/50 hover:bg-surface-secondary transition-all',
         hasPending ? 'cursor-default opacity-80' : 'cursor-grab active:cursor-grabbing',
       )}
       style={borderColor ? { borderLeftWidth: '4px', borderLeftColor: borderColor } : undefined}

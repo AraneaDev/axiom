@@ -49,9 +49,7 @@ function TocSidebar({ tocEntries }: { tocEntries: { level: number; text: string;
     <aside className="hidden xl:block w-[340px] shrink-0 sticky top-20 self-start max-h-[calc(100vh-6rem)] overflow-y-auto">
       <Card className="overflow-hidden">
         <div className="px-4 py-3 border-b border-border bg-surface-secondary/50">
-          <h3 className="text-xs font-semibold text-text-secondary uppercase tracking-wide">
-            On This Page
-          </h3>
+          <h3 className="label-mono">On This Page</h3>
         </div>
         <nav className="p-3 space-y-1">
           {tocEntries.map((entry, i) => (
@@ -248,7 +246,7 @@ export default function PageView() {
       <div className="flex items-center justify-center h-64">
         <div className="text-center">
           <AlertTriangle className="h-8 w-8 text-danger mx-auto mb-2" />
-          <p className="text-secondary">Failed to load wiki page</p>
+          <p className="text-text-secondary">Failed to load wiki page</p>
         </div>
       </div>
     );
@@ -299,7 +297,7 @@ export default function PageView() {
               <div className="mb-8">
                 <Link
                   to={`${basePath}/${welcomePage.slug}`}
-                  className="group block bg-surface rounded-lg border border-border overflow-hidden hover:border-primary/40 hover:shadow-sm transition-all"
+                  className="group block bg-surface rounded-lg border border-border overflow-hidden hover:border-primary/40 transition-all"
                 >
                   <div className="px-6 py-4 border-b border-border-light bg-surface-secondary/50 flex items-center justify-between">
                     <div className="flex items-center gap-2">
@@ -324,15 +322,13 @@ export default function PageView() {
 
             {/* Page index as cards */}
             <div>
-              <h2 className="text-sm font-semibold text-text-secondary uppercase tracking-wide mb-3">
-                All Pages
-              </h2>
+              <h2 className="label-mono mb-3">All Pages</h2>
               <div className="grid gap-3 grid-cols-1 md:grid-cols-2">
                 {tree.map((node) => (
                   <Link
                     key={node.id}
                     to={`${basePath}/${node.slug}`}
-                    className="group bg-surface flex items-start gap-3 p-4 rounded-lg border border-border hover:border-primary/40 hover:shadow-sm transition-all"
+                    className="group bg-surface flex items-start gap-3 p-4 rounded-lg border border-border hover:border-primary/40 transition-all"
                   >
                     <div className="h-8 w-8 rounded-md bg-primary-light flex items-center justify-center shrink-0 mt-0.5">
                       <FileText className="h-4 w-4 text-primary" />
@@ -409,7 +405,7 @@ export default function PageView() {
 
       {/* Attachments */}
       <div className="mt-6">
-        <h2 className="text-sm font-semibold uppercase tracking-wider text-text-tertiary mb-3 flex items-center gap-2">
+        <h2 className="label-mono mb-3 flex items-center gap-2">
           <Paperclip className="h-3.5 w-3.5" />
           Attachments
           {pageAttachments.length > 0 && <Badge size="sm">{pageAttachments.length}</Badge>}
@@ -429,7 +425,7 @@ export default function PageView() {
       {/* Linked Issues */}
       {linkedIssues.length > 0 && (
         <div className="mt-6">
-          <h2 className="text-sm font-semibold uppercase tracking-wider text-text-tertiary mb-3 flex items-center gap-2">
+          <h2 className="label-mono mb-3 flex items-center gap-2">
             <CircleDot className="h-3.5 w-3.5" />
             Linked Issues
             <Badge size="sm">{linkedIssues.length}</Badge>
@@ -439,7 +435,7 @@ export default function PageView() {
               <Link
                 key={link.id}
                 to={`/${link.issue.project.team.org.slug}/${link.issue.project.team.slug}/${link.issue.project.slug}/issues/${link.issue.number}`}
-                className="flex items-center gap-3 p-3 rounded-lg border border-border bg-surface hover:border-primary/40 hover:shadow-sm transition-all"
+                className="flex items-center gap-3 p-3 rounded-lg border border-border bg-surface hover:border-primary/40 transition-all"
               >
                 <CircleDot className="h-4 w-4 text-primary shrink-0" />
                 <span className="text-xs font-mono font-medium text-text-secondary shrink-0">

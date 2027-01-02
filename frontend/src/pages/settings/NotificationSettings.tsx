@@ -96,7 +96,7 @@ export default function NotificationSettings() {
         <div className="flex items-center justify-center h-64">
           <div className="text-center">
             <AlertTriangle className="h-8 w-8 text-danger mx-auto mb-2" />
-            <p className="text-secondary">Failed to load notification preferences</p>
+            <p className="text-text-secondary">Failed to load notification preferences</p>
           </div>
         </div>
       </SettingsPage>
@@ -130,7 +130,7 @@ export default function NotificationSettings() {
       ]}
     >
       <Card>
-        <div className="grid grid-cols-[1fr_80px_80px] items-center gap-4 px-4 py-3 border-b border-border bg-surface-secondary text-xs font-semibold text-text-secondary uppercase tracking-wide">
+        <div className="label-mono grid grid-cols-[1fr_80px_80px] items-center gap-4 px-4 py-3 border-b border-border bg-surface-secondary">
           <span>Event</span>
           <span className="text-center flex items-center justify-center gap-1">
             <Monitor className="h-3.5 w-3.5" /> In-app

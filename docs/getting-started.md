@@ -1,4 +1,4 @@
-# Getting Started
+# Set up a development environment
 
 This guide covers everything you need to get Axiom running locally, from prerequisites through first login.
 
@@ -25,7 +25,7 @@ npm run docker:dev          # Start PostgreSQL, Redis, mailserver, API (port 300
 npm run db:seed             # Seed demo users, org, team, project, issues, wiki
 ```
 
-Once the containers are healthy, open http://localhost:7000 and log in with the demo credentials listed in the [Seed Data](#seed-data) section below.
+Once the containers are healthy, open `http://localhost:7000` and log in with the demo credentials listed in the [Seed Data](#seed-data) section below.
 
 The `docker:dev` command starts all services detached. To tail logs:
 
@@ -216,7 +216,7 @@ A healthy response is `200 OK`.
 
 ### Log in via the UI
 
-1. Open http://localhost:7000
+1. Open `http://localhost:7000`
 2. Log in as `tim` / `password123`
 3. You should land on the dashboard for the `Aranea.Dev` organisation
 

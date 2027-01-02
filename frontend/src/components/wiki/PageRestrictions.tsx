@@ -227,7 +227,7 @@ function RestrictionsDialogContent({
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           placeholder="Search team members..."
-          className="w-full rounded border border-border bg-surface px-3 py-1.5 text-sm text-text placeholder:text-text-tertiary focus:border-border-focus focus:ring-1 focus:ring-primary/15 focus:outline-none"
+          className="w-full rounded border border-border-control bg-surface px-3 py-1.5 text-sm text-text placeholder:text-text-tertiary focus:border-border-focus"
         />
         {searchQuery && filteredMembers.length > 0 && (
           <div className="mt-1 max-h-40 overflow-y-auto rounded border border-border bg-surface">

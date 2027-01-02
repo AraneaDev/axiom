@@ -39,7 +39,7 @@ const EXTRA_REGISTRY_ROUTES = [{ method: 'POST', path: '/api/act' }];
  * unreadable call in the same file does not hide behind it.
  */
 const UNREADABLE_ALLOWED: Array<{ file: string; arg: string; reason: string }> = [
-  ...['`${API_BASE}${path}`', 'path', 'url'].map((arg) => ({
+  ...['endpoint(path)', 'path', 'straight(url)', 'url'].map((arg) => ({
     file: CLIENT_FILE,
     arg,
     reason:

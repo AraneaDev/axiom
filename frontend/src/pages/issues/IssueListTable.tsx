@@ -7,21 +7,22 @@ import { Card } from '@/components/ui/Card';
 import { Checkbox } from '@/components/ui/Checkbox';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { IssueTypeIcon } from '@/components/ui/IssueTypeIcon';
+import { PRIORITY_TONE } from '@/lib/issue-colors';
 import { cn, formatRelative } from '@/lib/utils';
 
 const PRIORITY_DOT_COLORS: Record<string, string> = {
-  CRITICAL: 'bg-danger',
-  HIGH: 'bg-warning',
-  MEDIUM: 'bg-primary',
-  LOW: 'bg-success',
-  NONE: 'bg-text-tertiary',
+  CRITICAL: PRIORITY_TONE.CRITICAL.dot,
+  HIGH: PRIORITY_TONE.HIGH.dot,
+  MEDIUM: PRIORITY_TONE.MEDIUM.dot,
+  LOW: PRIORITY_TONE.LOW.dot,
+  NONE: 'bg-border',
 };
 
 const PRIORITY_BORDER_COLORS: Record<string, string> = {
   CRITICAL: 'border-l-danger',
   HIGH: 'border-l-warning',
-  MEDIUM: 'border-l-primary',
-  LOW: 'border-l-success',
+  MEDIUM: 'border-l-text-secondary',
+  LOW: 'border-l-text-tertiary',
   NONE: 'border-l-transparent',
 };
 
@@ -187,7 +188,7 @@ export function IssueListTable({
           key={issue.id}
           data-issue-row
           className={cn(
-            'relative p-4 hover:shadow-md hover:-translate-y-px hover:border-primary/30 transition-all duration-150 cursor-pointer',
+            'relative p-4 hover:-translate-y-px hover:border-primary/30 transition-all duration-150 cursor-pointer',
             selectedIds.has(issue.id) && 'border-primary/50 bg-primary-light/5',
             selectedIssueId === issue.id && 'border-primary/50 bg-primary-light/10',
           )}

@@ -69,9 +69,7 @@ const SlashCommandMenu = forwardRef<SlashCommandMenuRef, SlashCommandMenuProps>(
       <div className="bg-surface-elevated border border-border rounded-lg shadow-lg overflow-hidden min-w-[200px] max-h-[320px] overflow-y-auto">
         {grouped.map((group) => (
           <div key={group.category}>
-            <div className="px-3 pt-2 pb-1 text-xs font-semibold text-text-tertiary uppercase tracking-wider">
-              {group.category}
-            </div>
+            <div className="label-mono px-3 pt-2 pb-1">{group.category}</div>
             {group.items.map((item) => {
               const Icon = item.icon;
               const idx = flatIdx++;

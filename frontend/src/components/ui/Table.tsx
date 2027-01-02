@@ -59,10 +59,7 @@ export const Th = forwardRef<HTMLTableCellElement, ThHTMLAttributes<HTMLTableCel
     <th
       ref={ref}
       scope={scope ?? 'col'}
-      className={cn(
-        'px-4 py-3.5 text-left text-xs font-medium text-text-tertiary uppercase tracking-wide',
-        className,
-      )}
+      className={cn('label-mono px-4 py-3.5 text-left', className)}
       {...props}
     />
   ),

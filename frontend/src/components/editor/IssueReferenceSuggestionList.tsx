@@ -67,7 +67,7 @@ const IssueReferenceSuggestionList = forwardRef<
           )}
         >
           <CircleAlert className="h-3.5 w-3.5 text-text-tertiary shrink-0" />
-          <span className="font-medium text-primary shrink-0">{item.key}</span>
+          <span className="font-mono font-medium text-primary shrink-0">{item.key}</span>
           <span className="text-text truncate">{item.title}</span>
           {item.status && (
             <Badge variant="outline" className="ml-auto shrink-0 text-xs">

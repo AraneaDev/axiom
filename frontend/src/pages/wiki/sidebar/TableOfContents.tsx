@@ -23,9 +23,7 @@ export function TableOfContents({ entries }: { entries: TocEntry[] }) {
 
   return (
     <nav className="space-y-1">
-      <h3 className="text-xs font-semibold text-text-secondary uppercase tracking-wide mb-2">
-        On this page
-      </h3>
+      <h3 className="label-mono mb-2">On this page</h3>
       {entries.map((entry, i) => (
         <Button
           key={`${entry.id}-${i}`}

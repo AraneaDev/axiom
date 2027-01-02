@@ -128,12 +128,12 @@ Common HTTP status codes:
 
 | Code | Meaning                                   |
 | ---- | ----------------------------------------- |
-| 400  | Bad request — invalid input               |
-| 401  | Unauthorized — missing or expired token   |
-| 403  | Forbidden — insufficient permissions      |
+| 400  | Bad request: invalid input               |
+| 401  | Unauthorized: missing or expired token   |
+| 403  | Forbidden: insufficient permissions      |
 | 404  | Not found                                 |
-| 409  | Conflict — duplicate resource             |
-| 422  | Unprocessable entity — validation failure |
+| 409  | Conflict: duplicate resource             |
+| 422  | Unprocessable entity: validation failure |
 | 429  | Rate limit exceeded                       |
 | 500  | Internal server error                     |
 
@@ -297,7 +297,7 @@ Check API health. No authentication required.
 ```json
 {
   "status": "ok",
-  "version": "0.1.0-alpha",
+  "version": "0.0.1",
   "name": "axiom"
 }
 ```
@@ -2253,7 +2253,7 @@ Resolve template variables in a wiki template body. All `{{expression}}` placeho
 
 ```json
 {
-  "body": "# {{project.name}} — Sprint {{sprint.name}}\n\nCreated by {{currentUser()}} on {{now()}}",
+  "body": "# {{project.name}}: Sprint {{sprint.name}}\n\nCreated by {{currentUser()}} on {{now()}}",
   "context": {
     "teamId": "team_01HZ...",
     "spaceId": "space_01HZ...",
@@ -2273,7 +2273,7 @@ Resolve template variables in a wiki template body. All `{{expression}}` placeho
 
 ```json
 {
-  "body": "# Axiom MVP — Sprint 3\n\nCreated by tim on 2026-03-29"
+  "body": "# Axiom MVP: Sprint 3\n\nCreated by tim on 2026-03-29"
 }
 ```
 
@@ -2529,7 +2529,7 @@ Update a notification preference.
 
 ## Query Language Reference
 
-The query engine is used in two places:
+The query engine is used in three places:
 
 - The `q` parameter on `GET /api/projects/:projectId/issues` for structured issue filtering.
 - The `condition` field on automation rules for conditional execution.
@@ -2565,7 +2565,7 @@ status != Done AND assignee = currentUser() AND created >= now(-7d)
 
 | Field         | Type   | Notes                                            |
 | ------------- | ------ | ------------------------------------------------ |
-| `type`        | string | Issue type name (e.g. `Bug`, `Feature`, `Task`)  |
+| `type`        | string | `Task`, `Bug`, `Story` or `Epic`  |
 | `status`      | string | Status name (e.g. `Todo`, `In Progress`, `Done`) |
 | `priority`    | string | `Low`, `Medium`, `High`, `Critical`              |
 | `assignee`    | string | Username, user ID, or `@me` / `currentUser()`    |
@@ -2814,7 +2814,7 @@ Get a signed URL for one upload, for a client that can't send multipart or doesn
 | `filename` | string  | The name to store the file under                                                                                                                                    |
 | `mimeType` | string  | One of the allowed types; the upload must be sent with this type                                                                                                    |
 | `size`     | integer | The most the upload may hold, at most 25 MB                                                                                                                         |
-| `target`   | object  | Optional. `{ projectId, issueNumber }`, `{ spaceId, pageSlug }`, `{ issueKey }` or `{ pageKey }` (see [Read by key](#post-apiread)). Without one the file is staged |
+| `target`   | object  | Optional. `{ projectId, issueNumber }`, `{ spaceId, pageSlug }`, `{ issueKey }` or `{ pageKey }` (see [Read by key](#post-api-read)). Without one the file is staged |
 
 **Response 201:** `{ uploadUrl, uploadId, expiresAt, attachmentUrl }`
 

@@ -250,9 +250,7 @@ export default function IntakeQueue() {
                               {Object.entries(sub.responses as Record<string, unknown>).map(
                                 ([key, value]) => (
                                   <div key={key}>
-                                    <dt className="text-text-tertiary text-[11px] uppercase tracking-wider">
-                                      {key}
-                                    </dt>
+                                    <dt className="label-mono">{key}</dt>
                                     <dd className="text-text">{String(value)}</dd>
                                   </div>
                                 ),
@@ -260,17 +258,13 @@ export default function IntakeQueue() {
                             </dl>
                             {sub.reviewNote && (
                               <div className="mt-3 pt-3 border-t border-border">
-                                <span className="text-text-tertiary text-[11px] uppercase tracking-wider">
-                                  Review Note
-                                </span>
+                                <span className="label-mono">Review Note</span>
                                 <p className="text-text">{sub.reviewNote}</p>
                               </div>
                             )}
                             {sub.issue && (
                               <div className="mt-3 pt-3 border-t border-border">
-                                <span className="text-text-tertiary text-[11px] uppercase tracking-wider">
-                                  Created Issue
-                                </span>
+                                <span className="label-mono">Created Issue</span>
                                 <p className="text-text font-medium">
                                   #{sub.issue.number} {sub.issue.title}
                                 </p>

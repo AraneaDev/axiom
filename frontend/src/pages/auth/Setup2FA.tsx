@@ -1,10 +1,13 @@
 import { useQuery } from '@tanstack/react-query';
-import { LogOut, ShieldCheck } from 'lucide-react';
+import { ArrowRight, LogOut, ShieldCheck } from 'lucide-react';
+import { QRCodeSVG } from 'qrcode.react';
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
 
 import { authApi } from '@/api/auth.api';
+import { BrandLockup } from '@/components/ui/BrandLockup';
 import { Button } from '@/components/ui/Button';
+import { ButtonLink } from '@/components/ui/ButtonLink';
 import { Card } from '@/components/ui/Card';
 import { Input } from '@/components/ui/Input';
 import { Spinner, PageLoader } from '@/components/ui/Spinner';
@@ -52,20 +55,25 @@ export default function Setup2FA() {
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-surface-secondary">
-      <Card className="w-full max-w-md p-8 shadow-sm">
+      <Card className="w-full max-w-md p-8">
+        <div className="flex justify-center mb-6">
+          <BrandLockup size="lg" kana />
+        </div>
         <h1 className="text-2xl font-bold text-center mb-1">Set up two-factor authentication</h1>
         <p className="text-sm text-text-secondary text-center mb-6">
           Scan this QR code with your authenticator app, then enter the 6-digit code.
         </p>
 
         <div className="flex flex-col items-center gap-4 mb-6">
-          <div className="rounded-lg border border-border p-4 bg-surface">
-            <img
-              src={`https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(data.otpauthUrl)}`}
-              alt="2FA QR Code"
-              className="h-48 w-48"
-            />
-          </div>
+          {/* Drawn here: the address in it holds the secret. The quiet zone is part of the code. */}
+          <QRCodeSVG
+            value={data.otpauthUrl}
+            size={208}
+            marginSize={4}
+            role="img"
+            title="2FA QR code"
+            className="rounded-sm"
+          />
           <div className="text-center">
             <p className="text-xs text-text-secondary mb-1">Or enter this secret manually:</p>
             <code className="text-sm bg-surface-secondary px-3 py-1 rounded-md font-mono select-all">
@@ -99,7 +107,10 @@ export default function Setup2FA() {
           </Button>
         </div>
 
-        <Button variant="ghost" size="sm" onClick={logout} className="mt-4 w-full">
+        <ButtonLink to="/dashboard" variant="ghost" size="sm" className="mt-4 w-full">
+          <ArrowRight className="h-3.5 w-3.5" /> Set up later
+        </ButtonLink>
+        <Button variant="ghost" size="sm" onClick={logout} className="mt-1 w-full">
           <LogOut className="h-3.5 w-3.5" /> Sign out
         </Button>
       </Card>

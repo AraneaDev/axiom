@@ -32,7 +32,7 @@ export default function ForgotPassword() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-surface p-6">
+    <div className="flex min-h-screen items-center justify-center bg-surface-secondary p-6">
       <div className="w-full max-w-sm">
         <Link
           to="/login"

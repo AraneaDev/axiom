@@ -238,7 +238,7 @@ export function PageViewHeader({
         {labels.map((pl) => (
           <span
             key={pl.id}
-            className="inline-flex items-center gap-1 rounded-full bg-primary-light px-2.5 py-0.5 text-xs font-medium text-primary"
+            className="inline-flex items-center gap-1 rounded-sm bg-primary-light px-2.5 py-0.5 text-xs font-medium text-primary"
           >
             <Tag className="h-3 w-3" />
             <Link
@@ -276,7 +276,7 @@ export function PageViewHeader({
               value={labelInput}
               onChange={(e) => setLabelInput(e.target.value)}
               placeholder="Label name"
-              className="h-6 w-32 rounded border border-border bg-surface px-2 text-xs focus:border-border-focus focus:ring-1 focus:ring-primary/15 focus:outline-none"
+              className="h-6 w-32 rounded border border-border bg-surface px-2 text-xs focus:border-border-focus"
               autoFocus
             />
             <Button type="submit" size="xs" disabled={!labelInput.trim()}>

@@ -39,7 +39,7 @@ import { BotLine } from './BotLine';
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="grid grid-cols-[8rem_1fr] gap-3 py-2">
-      <dt className="text-xs font-medium uppercase tracking-wide text-text-tertiary">{label}</dt>
+      <dt className="label-mono">{label}</dt>
       <dd className="text-sm text-text min-w-0">{children}</dd>
     </div>
   );

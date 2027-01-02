@@ -5,6 +5,7 @@ import { AppError } from '../../middleware/errorHandler';
 import { isMintableScope } from '../../middleware/token-scopes';
 import { ERR } from '../../utils/error-messages';
 import { findOrThrow } from '../../utils/find-or-throw';
+import { formatIssueKey } from '../../utils/issue-key';
 import { parseServicePagination } from '../../utils/pagination';
 import {
   TEAM_ORG_INCLUDE,
@@ -264,10 +265,15 @@ export async function getDashboard(userId: string) {
     recentActivity: bucketByDay(trendActivity.map((a) => new Date(a.createdAt))),
   };
 
+  const withKey = <T extends { number: number; project: { prefix: string } }>(issue: T) => ({
+    ...issue,
+    key: formatIssueKey(issue.project.prefix, issue.number),
+  });
+
   return {
-    assignedIssues,
+    assignedIssues: assignedIssues.map(withKey),
     recentActivity: enrichedActivity,
-    upcomingDueDates,
+    upcomingDueDates: upcomingDueDates.map(withKey),
     trends,
   };
 }

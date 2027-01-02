@@ -24,9 +24,9 @@ import { useUIStore } from '@/stores/ui.store';
 import { SprintCard } from './SprintCard';
 import { SprintFormModal } from './SprintFormModal';
 
-const STATUS_BADGE: Record<string, 'default' | 'primary' | 'success'> = {
+const STATUS_BADGE: Record<string, 'default' | 'info' | 'success'> = {
   PLANNING: 'default',
-  ACTIVE: 'primary',
+  ACTIVE: 'info',
   COMPLETED: 'success',
 };
 
@@ -69,7 +69,7 @@ function BacklogIssueRow({
         <ChevronRight className="h-3 w-3 opacity-0" /> {issue.title}
       </Button>
       {issue.storyPoints != null && (
-        <span className="text-[10px] bg-surface-tertiary text-text-secondary px-1.5 py-0.5 rounded-full tabular-nums">
+        <span className="text-[10px] bg-surface-tertiary text-text-secondary px-1.5 py-0.5 rounded-sm tabular-nums">
           {issue.storyPoints} SP
         </span>
       )}
@@ -246,7 +246,7 @@ export default function Backlog() {
       <div className="flex items-center justify-center h-64">
         <div className="text-center">
           <AlertTriangle className="h-8 w-8 text-danger mx-auto mb-2" />
-          <p className="text-secondary">Failed to load backlog</p>
+          <p className="text-text-secondary">Failed to load backlog</p>
         </div>
       </div>
     );
@@ -335,7 +335,7 @@ export default function Backlog() {
                         )}
                         {inProgressPct > 0 && (
                           <div
-                            className="bg-primary transition-all"
+                            className="bg-info transition-all"
                             style={{ width: `${inProgressPct}%` }}
                           />
                         )}
@@ -352,7 +352,7 @@ export default function Backlog() {
                           Done {done}
                         </span>
                         <span className="flex items-center gap-1">
-                          <span className="inline-block h-2 w-2 rounded-full bg-primary" />
+                          <span className="inline-block h-2 w-2 rounded-full bg-info" />
                           In Progress {inProgress}
                         </span>
                         <span className="flex items-center gap-1">

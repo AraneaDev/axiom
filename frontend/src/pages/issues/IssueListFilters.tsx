@@ -95,9 +95,7 @@ export function IssueListFilters({
       {!queryMode && (
         <div className="flex flex-wrap gap-4 items-start">
           <div>
-            <p className="text-xs uppercase tracking-wider text-text-tertiary font-medium mb-1.5">
-              Type
-            </p>
+            <p className="label-mono mb-1.5">Type</p>
             <div className="flex flex-wrap gap-1">
               {Object.entries(ISSUE_TYPE_LABELS).map(([key, label]) => (
                 <Button
@@ -117,9 +115,7 @@ export function IssueListFilters({
             </div>
           </div>
           <div>
-            <p className="text-xs uppercase tracking-wider text-text-tertiary font-medium mb-1.5">
-              Priority
-            </p>
+            <p className="label-mono mb-1.5">Priority</p>
             <div className="flex flex-wrap gap-1">
               {Object.entries(PRIORITY_LABELS).map(([key, label]) => (
                 <Button
@@ -140,9 +136,7 @@ export function IssueListFilters({
           </div>
           {allAssignees.length > 0 && (
             <div>
-              <p className="text-xs uppercase tracking-wider text-text-tertiary font-medium mb-1.5">
-                Assignee
-              </p>
+              <p className="label-mono mb-1.5">Assignee</p>
               <div className="flex flex-wrap gap-1">
                 {allAssignees.map((a) => (
                   <Button
@@ -164,9 +158,7 @@ export function IssueListFilters({
           )}
           {allLabels.length > 0 && (
             <div>
-              <p className="text-xs uppercase tracking-wider text-text-tertiary font-medium mb-1.5">
-                Label
-              </p>
+              <p className="label-mono mb-1.5">Label</p>
               <div className="flex flex-wrap gap-1">
                 {allLabels.map((l) => (
                   <Button
@@ -187,9 +179,7 @@ export function IssueListFilters({
             </div>
           )}
           <div>
-            <p className="text-xs uppercase tracking-wider text-text-tertiary font-medium mb-1.5">
-              Sprint
-            </p>
+            <p className="label-mono mb-1.5">Sprint</p>
             <div className="flex flex-wrap gap-1">
               <Button
                 variant="outline"
@@ -222,9 +212,7 @@ export function IssueListFilters({
           </div>
           {allColumns.length > 0 && (
             <div>
-              <p className="text-xs uppercase tracking-wider text-text-tertiary font-medium mb-1.5">
-                Status
-              </p>
+              <p className="label-mono mb-1.5">Status</p>
               <div className="flex flex-wrap gap-1">
                 {allColumns.map((c) => (
                   <Button

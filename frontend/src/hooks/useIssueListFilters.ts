@@ -1,5 +1,6 @@
 import { useState, useMemo, useEffect, useRef, useCallback } from 'react';
 
+import { comparePriority } from '@/lib/issue-colors';
 import type { Issue } from '@/lib/types';
 
 type SortField = 'createdAt' | 'updatedAt' | 'priority';
@@ -23,8 +24,6 @@ const INITIAL_FILTERS: FilterState = {
   sprint: '',
   column: '',
 };
-
-const PRIORITY_ORDER: Record<string, number> = { URGENT: 0, HIGH: 1, MEDIUM: 2, LOW: 3, NONE: 4 };
 
 /**
  *
@@ -121,7 +120,7 @@ export function useIssueListFilters(issues: Issue[]) {
     return [...result].sort((a, b) => {
       const cmp =
         sortField === 'priority'
-          ? (PRIORITY_ORDER[a.priority] ?? 4) - (PRIORITY_ORDER[b.priority] ?? 4)
+          ? comparePriority(a.priority, b.priority)
           : new Date((a as unknown as Record<string, string>)[sortField]).getTime() -
             new Date((b as unknown as Record<string, string>)[sortField]).getTime();
       return sortDir === 'asc' ? cmp : -cmp;

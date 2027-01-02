@@ -1,10 +1,3 @@
-export const PRIORITY_COLORS = {
-  CRITICAL: 'bg-danger-light text-danger',
-  HIGH: 'bg-warning-light text-warning',
-  MEDIUM: 'bg-primary-light text-primary',
-  LOW: 'bg-success-light text-success',
-} as const;
-
 // Issue type icon names — render with Lucide components in UI
 export const ISSUE_TYPE_ICON_NAMES = {
   TASK: 'CheckSquare',

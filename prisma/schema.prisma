@@ -1402,8 +1402,8 @@ model RoadmapBucket {
 
 model SiteSettings {
   id               Int      @id @default(1)
-  heroTitle        String   @default("Code. Track. Document.")
-  heroSubtitle     String   @default("Git hosting, issue tracking, and documentation — unified with built-in AI integration.")
+  heroTitle        String   @default("Plan. Track. Document.")
+  heroSubtitle     String   @default("Issues, sprints and a wiki on your own server, for you and your agents.")
   ctaText          String   @default("Get Started")
   ctaLink          String   @default("/register")
   bodyMarkdown     String   @default("")

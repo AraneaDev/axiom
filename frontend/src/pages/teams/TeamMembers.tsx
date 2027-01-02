@@ -23,8 +23,8 @@ import { useTeamContext } from '@/hooks/useTeamContext';
 import type { TeamMember } from '@/lib/types';
 import { formatDate } from '@/lib/utils';
 
-const ROLE_BADGE: Record<string, 'primary' | 'default' | 'warning'> = {
-  ADMIN: 'primary',
+const ROLE_BADGE: Record<string, 'accent' | 'default' | 'warning'> = {
+  ADMIN: 'accent',
   MEMBER: 'default',
   VIEWER: 'warning',
 };
@@ -85,8 +85,8 @@ export default function TeamMembers() {
     (data: { email: string; role: string; teamId: string }) =>
       orgsApi.createInvitation(currentOrg!.id, data),
     {
-      successMessage: 'Invitation sent',
-      errorMessage: 'Failed to send invitation',
+      successMessage: 'Invitation made. Copy its link below and send it.',
+      errorMessage: 'Failed to make the invitation',
       invalidateKeys: [['invitations', currentOrg?.id, currentTeam?.id]],
       onSuccess: () => {
         inviteModal.close();
@@ -131,7 +131,7 @@ export default function TeamMembers() {
       <div className="flex items-center justify-center h-64">
         <div className="text-center">
           <AlertTriangle className="h-8 w-8 text-danger mx-auto mb-2" />
-          <p className="text-secondary">Failed to load team members</p>
+          <p className="text-text-secondary">Failed to load team members</p>
         </div>
       </div>
     );
@@ -247,7 +247,7 @@ export default function TeamMembers() {
         {/* Team summary sidebar */}
         <div className="space-y-4">
           <Card className="p-5">
-            <p className="text-xs text-text-secondary uppercase font-semibold mb-3">Team Summary</p>
+            <p className="label-mono mb-3">Team Summary</p>
             <div className="space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-sm text-text-secondary">Total members</span>
@@ -300,7 +300,7 @@ export default function TeamMembers() {
               <X className="h-4 w-4" /> Cancel
             </Button>
             <Button type="submit" disabled={inviteMutation.isPending}>
-              <Mail className="h-4 w-4" /> Send Invitation
+              <Mail className="h-4 w-4" /> Create Invitation
             </Button>
           </div>
         </form>

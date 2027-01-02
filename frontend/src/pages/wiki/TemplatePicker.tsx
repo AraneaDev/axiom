@@ -63,7 +63,7 @@ export function TemplatePicker({ templates, onSelect, onBlank }: TemplatePickerP
           <Button
             variant="outline"
             size="lg"
-            className="w-full bg-surface justify-start gap-3 px-4 py-3 text-left rounded-lg hover:border-primary/50 hover:bg-surface-hover"
+            className="w-full bg-surface justify-start gap-3 px-4 py-3 text-left rounded-lg hover:border-primary/50 hover:bg-surface-tertiary"
             onClick={onBlank}
             onMouseEnter={() => setHoveredTemplate(null)}
           >
@@ -77,9 +77,7 @@ export function TemplatePicker({ templates, onSelect, onBlank }: TemplatePickerP
           {/* Built-in templates */}
           {builtIn.length > 0 && (
             <div>
-              <div className="text-xs font-medium uppercase tracking-wider text-text-tertiary mb-2">
-                Built-in
-              </div>
+              <div className="label-mono mb-2">Built-in</div>
               <div className="grid grid-cols-2 gap-2">
                 {builtIn.map((tpl) => {
                   const Icon = BLUEPRINT_ICONS[tpl.name] ?? FileText;
@@ -89,8 +87,8 @@ export function TemplatePicker({ templates, onSelect, onBlank }: TemplatePickerP
                       variant="outline"
                       size="lg"
                       className={cn(
-                        'bg-surface justify-start gap-3 rounded-lg px-4 py-3 text-left hover:border-primary/50 hover:bg-surface-hover',
-                        hoveredTemplate === tpl.id && 'border-primary/50 bg-surface-hover',
+                        'bg-surface justify-start gap-3 rounded-lg px-4 py-3 text-left hover:border-primary/50 hover:bg-surface-tertiary',
+                        hoveredTemplate === tpl.id && 'border-primary/50 bg-surface-tertiary',
                       )}
                       onClick={() => onSelect(tpl)}
                       onMouseEnter={() => setHoveredTemplate(tpl.id)}
@@ -115,9 +113,7 @@ export function TemplatePicker({ templates, onSelect, onBlank }: TemplatePickerP
           {/* Custom templates */}
           {custom.length > 0 && (
             <div>
-              <div className="text-xs font-medium uppercase tracking-wider text-text-tertiary mb-2">
-                Custom
-              </div>
+              <div className="label-mono mb-2">Custom</div>
               <div className="grid grid-cols-2 gap-2">
                 {custom.map((tpl) => (
                   <Button
@@ -125,8 +121,8 @@ export function TemplatePicker({ templates, onSelect, onBlank }: TemplatePickerP
                     variant="outline"
                     size="lg"
                     className={cn(
-                      'bg-surface justify-start gap-3 rounded-lg px-4 py-3 text-left hover:border-primary/50 hover:bg-surface-hover',
-                      hoveredTemplate === tpl.id && 'border-primary/50 bg-surface-hover',
+                      'bg-surface justify-start gap-3 rounded-lg px-4 py-3 text-left hover:border-primary/50 hover:bg-surface-tertiary',
+                      hoveredTemplate === tpl.id && 'border-primary/50 bg-surface-tertiary',
                     )}
                     onClick={() => onSelect(tpl)}
                     onMouseEnter={() => setHoveredTemplate(tpl.id)}

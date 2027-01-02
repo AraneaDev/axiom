@@ -13,6 +13,7 @@ const fetchMock = vi.hoisted(() => {
 });
 
 import { ApiError, api, getBlob, setTokens } from './client';
+import { orgsApi } from './orgs.api';
 
 const json = (status: number, body: unknown) =>
   ({ ok: status < 400, status, json: async () => body }) as Response;
@@ -82,4 +83,35 @@ describe('api errors', () => {
       details: { installUrl: 'https://github.com/apps/x/installations/new' },
     });
   });
+});
+
+describe('a path that climbs out of its endpoint', () => {
+  beforeEach(() => fetchMock.mockReset());
+
+  it.each([
+    '/invitations/../agent-approvals/a1/approve?/accept',
+    '/invitations/%2e%2E/agent-approvals/a1/approve',
+    '/invitations/.%2e/x',
+    '/invitations/..\\x',
+    '/invitations/.\t./x',
+    '/forms/..',
+  ])('sends nothing for %j', async (path) => {
+    await expect(api(path, { method: 'POST' })).rejects.toThrow('Invalid path');
+    await expect(getBlob(path)).rejects.toThrow('Invalid path');
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('leaves dots in names and queries alone', async () => {
+    fetchMock.mockResolvedValue(json(200, {}));
+    await api('/wiki/v1..v2/a.b?q=../x');
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+});
+
+it('accepts an invitation under its own endpoint, whatever its token holds', async () => {
+  fetchMock.mockReset().mockResolvedValue(json(200, {}));
+  await orgsApi.acceptInvitation('../agent-approvals/a1/approve?');
+  expect(fetchMock.mock.calls[0][0]).toBe(
+    '/api/invitations/..%2Fagent-approvals%2Fa1%2Fapprove%3F/accept',
+  );
 });

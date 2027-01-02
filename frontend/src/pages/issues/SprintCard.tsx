@@ -33,9 +33,9 @@ import { useMutationWithToast } from '@/hooks/useMutationWithToast';
 import type { Issue, Sprint } from '@/lib/types';
 import { formatDate } from '@/lib/utils';
 
-const STATUS_BADGE: Record<string, 'default' | 'primary' | 'success'> = {
+const STATUS_BADGE: Record<string, 'default' | 'info' | 'success'> = {
   PLANNING: 'default',
-  ACTIVE: 'primary',
+  ACTIVE: 'info',
   COMPLETED: 'success',
 };
 
@@ -80,7 +80,7 @@ function IssueRow({
         <ChevronRight className="h-3 w-3 opacity-0" /> {issue.title}
       </Button>
       {issue.storyPoints != null && (
-        <span className="text-[10px] bg-surface-tertiary text-text-secondary px-1.5 py-0.5 rounded-full tabular-nums">
+        <span className="text-[10px] bg-surface-tertiary text-text-secondary px-1.5 py-0.5 rounded-sm tabular-nums">
           {issue.storyPoints} SP
         </span>
       )}

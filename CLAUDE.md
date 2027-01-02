@@ -25,7 +25,7 @@ npm run e2e                 # Playwright E2E (requires dev stack running)
 
 ## Documentation
 
-Detailed docs live in `/docs/`. Read these before making changes in their domain:
+Detailed docs live in `/docs/`, which is also the site [axiom.aranea.dev](https://axiom.aranea.dev) (VitePress settings in `website/`). `docs/README.md` is the menu: a new page goes in there. `node scripts/check-doc-kit.mjs` checks the writing rules. Files listed in `.github/doc-kit.json` come from `aranea-marketplace`, so change them there. Read these before making changes in their domain:
 
 | Document | Covers |
 |----------|--------|
@@ -34,7 +34,7 @@ Detailed docs live in `/docs/`. Read these before making changes in their domain
 | [Development Guide](docs/development-guide.md) | Dev commands, testing, linting, commit message format |
 | [API Reference](docs/api-reference.md) | REST endpoint summary (auth, issues, sprints, wiki, search) |
 | [MCP Server](docs/axiom-mcp-server.md) | The five tools, keys, includes, batches, uploads, scopes, limits, Claude Code and Codex setup |
-| [Getting Started](docs/getting-started.md) | New developer onboarding, prerequisites, installation |
+| [Set up a development environment](docs/getting-started.md) | New developer onboarding, prerequisites, installation |
 
 ---
 
@@ -62,7 +62,7 @@ Detailed docs live in `/docs/`. Read these before making changes in their domain
 These are enforced across the entire codebase. See [Design Patterns](docs/design-patterns.md) for the full list with examples.
 
 1. **No emojis** -- never, anywhere (code, UI, seed data, comments, commits). Use Lucide icons.
-2. **Lucide icons only** -- no other icon libraries, no inline SVGs, no unicode symbols.
+2. **Lucide icons only** -- no other icon libraries, no inline SVGs (except the brand in `BrandMark.tsx`), no unicode symbols.
 3. **Every button has an icon** -- no text-only buttons. Icon-only is fine with a `title` prop.
 4. **CSS variable tokens only** -- never use Tailwind palette colors directly (`text-primary` not `text-indigo-600`).
 5. **Check shared components first** -- before building any UI pattern, check `/frontend/src/components/ui/`.
@@ -107,6 +107,8 @@ These are enforced across the entire codebase. See [Design Patterns](docs/design
 **Production serving:** One container. Express serves the built SPA (`STATIC_DIR`, default `public`; the Dockerfile copies `frontend/dist` to `/app/public`) after all `/api` routes, with an index.html fallback, immutable caching on `/assets/*` and `no-cache` on `index.html`. No nginx. Development stays on Vite (HMR, :7000).
 
 **Wiki content:** `Page.body` and `PageVersion.body` are always Markdown, never Yjs XML. The collaborative editor converts through the shared editor core (`frontend/src/editor-core/`, bundled for the backend by `npm run build:editor-core`). Non-editor writes go through `writePageBody` (`src/modules/wiki/page-writes.ts`); when a session is live they become a pending change that the session merges per block (`page-merge.ts`).
+
+**Registration:** the first `PERSON` account becomes platform admin (under an advisory lock). After that the default `INVITE_ONLY` needs an invite code, or an `invitationToken` whose invitation is for the same email address; registering then accepts it. The link of an invitation is `/invitations/:token/accept`, and no email is sent.
 
 **GitHub:** `src/modules/github/` does five kinds of work: the App and connected accounts, the webhook with the reconcile that fills the development and checks tables, branch, pull request and checks actions, automation triggers with default rules, and the import of GitHub Issues with release notes. One client (`github-client.ts`) makes every GitHub call: it checks the host, follows no redirect off it, and picks credentials by auth kind (`app`, `installation`, `user`, `oauth-app`) through resolvers registered in `github-resolvers.ts`. Tests use the recorded fake server in `src/test/github-fake.ts` through `setGithubBaseUrls`, never github.com. The App comes from the manifest flow at `/admin/github` (names are capped at 34 characters and the admin can rename it). `POST /api/github/webhook` is signature verified on the raw body and rate limited before the body is read; deliveries are logged in `GithubDelivery` and retried. Register a handler with `onGithubEvent(event, handler)` in `webhook-handlers.ts`; that file and `github-resolvers.ts` must be imported by both `index.ts` and `worker.ts`. Users connect from `/settings/github`; tokens are refreshed under an advisory lock. Scopes are `github:read` and `github:write`. Setting up the App, connecting an account and the webhook are `uiOnly`; the other writes take `github:write`. Stored secrets (2FA, App key, GitHub tokens) are sealed by `src/lib/secret-box.ts` under `AXIOM_ENCRYPTION_KEY`: add a new encrypted column to `ENCRYPTED_COLUMNS` in `secret-migration.ts` and mark it `// enc` in `schema.prisma` (a test compares the two), rotate with `npm run secrets:rotate`, and note that losing the key loses the values. A sealed value uses `secretContext(<Prisma delegate name>, <field>, String(<stable row id>))`, because the rotate walker rebuilds exactly that context. Any new path that adds members, assignees, notifications or tokens refuses `isIntegrationUser`. GitHub ids are `BigInt` columns: convert at the boundary (`githubIdJson` for JSON).
 

@@ -20,7 +20,7 @@ interface FormPageEditorProps {
 }
 
 const inputClass =
-  'w-full h-8 px-2.5 text-[13px] bg-surface border border-border rounded-md focus:outline-none focus:border-primary text-text placeholder:text-text-muted';
+  'w-full h-8 px-2.5 text-[13px] bg-surface border border-border-control rounded-md focus:border-primary text-text placeholder:text-text-tertiary';
 
 /**
  * Editor panel for a single form page. Shows page title, optional branching config
@@ -51,9 +51,7 @@ export function FormPageEditor({
     <div className={cn('border border-border rounded-lg bg-surface-secondary', className)}>
       {/* Page header */}
       <div className="flex items-center gap-3 px-4 py-3 border-b border-border">
-        <span className="text-[11px] font-semibold text-text-muted uppercase tracking-wider shrink-0">
-          Page {pageIndex + 1}
-        </span>
+        <span className="label-mono shrink-0">Page {pageIndex + 1}</span>
         <input
           type="text"
           value={page.title}
@@ -67,7 +65,7 @@ export function FormPageEditor({
           title="Delete page"
           aria-label="Delete page"
           onClick={() => onDeletePage(page.id)}
-          className="text-text-muted hover:text-danger shrink-0"
+          className="text-text-tertiary hover:text-danger shrink-0"
         >
           <Trash2 size={14} />
         </Button>
@@ -77,9 +75,7 @@ export function FormPageEditor({
         {/* Branching config — only for pages after the first */}
         {pageIndex > 0 && (
           <div className="p-3 bg-surface rounded-md border border-border">
-            <div className="text-[11px] font-semibold text-text-muted uppercase tracking-wider mb-2">
-              Display condition
-            </div>
+            <div className="label-mono mb-2">Display condition</div>
             <BranchingConfig
               availableFields={availableFieldsForCondition}
               conditionFieldId={page.conditionFieldId ?? null}
@@ -105,7 +101,7 @@ export function FormPageEditor({
             ))}
 
           {page.fields.length === 0 && (
-            <p className="text-[13px] text-text-muted text-center py-4">
+            <p className="text-[13px] text-text-tertiary text-center py-4">
               No fields yet. Add a field below.
             </p>
           )}
