@@ -112,7 +112,7 @@ async function main() {
         name: 'Axiom MVP',
         slug: 'axiom-mvp',
         prefix: 'AXM',
-        description: 'Axiom minimum viable product - project management, Git hosting, and documentation',
+        description: 'Axiom minimum viable product - issues, sprints and documentation',
         columns: { createMany: { data: columnDefs } },
         cardColorBy: 'priority',
       },
@@ -187,12 +187,14 @@ async function main() {
   const docsDir = path.resolve(__dirname, '..', 'docs');
   let totalPages = 0;
   if (fs.existsSync(docsDir)) {
-    const docFiles = fs.readdirSync(docsDir).filter((f) => f.endsWith('.md'));
+    const docFiles = fs.readdirSync(docsDir).filter((f) => f.endsWith('.md') && f !== 'README.md');
     for (const file of docFiles) {
       const slug = file.replace(/\.md$/, '');
       const body = fs.readFileSync(path.join(docsDir, file), 'utf-8');
       const h1Match = body.match(/^#\s+(.+)$/m);
-      const title = h1Match ? h1Match[1] : slug.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+      const title = h1Match
+        ? h1Match[1]
+        : slug.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
 
       const existingPage = await prisma.page.findUnique({
         where: { spaceId_slug: { spaceId: wikiSpace.id, slug } },

@@ -130,6 +130,10 @@ describe('seed-demo', () => {
 
   // ── Idempotency ────────────────────────────────────────────
 
+  it('leaves the index of the docs out of the wiki', async () => {
+    expect(await prisma.page.count({ where: { slug: 'readme' } })).toBe(0);
+  });
+
   it('links seeded pages to the issues they name', async () => {
     const issues = await prisma.issue.findMany({
       where: { project: { prefix: 'AXM' } },

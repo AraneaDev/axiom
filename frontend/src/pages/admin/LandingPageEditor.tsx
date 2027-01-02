@@ -74,7 +74,7 @@ function LandingPageForm({ settings }: { settings: SiteSettings }) {
             label="Title"
             value={heroTitle}
             onChange={(e) => setHeroTitle(e.target.value)}
-            placeholder="Code. Track. Document."
+            placeholder="Plan. Track. Document."
           />
           <div>
             <label htmlFor="heroSubtitle" className="block text-sm font-medium text-text mb-1.5">
