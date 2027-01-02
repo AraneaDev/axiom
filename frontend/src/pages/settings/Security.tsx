@@ -112,6 +112,7 @@ export default function Security() {
             onChange={(e) => setCode(e.target.value)}
             inputMode="numeric"
             autoComplete="one-time-code"
+            autoFocus
           />
         </FormModal>
 

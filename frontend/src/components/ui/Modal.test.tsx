@@ -135,6 +135,17 @@ describe('Modal focus', () => {
     expect(first).not.toHaveBeenCalled();
     expect(second).toHaveBeenCalledTimes(1);
   });
+
+  it('leaves the focus with someone who is already typing', async () => {
+    render(
+      <Modal open onClose={vi.fn()} title="Code">
+        <input aria-label="Code" />
+      </Modal>,
+    );
+    screen.getByRole('textbox').focus();
+    await new Promise((done) => requestAnimationFrame(done));
+    expect(screen.getByRole('textbox')).toHaveFocus();
+  });
 });
 
 describe('ModalFooter', () => {
