@@ -11,9 +11,9 @@ test.describe('Kanban Board', () => {
 
   test('board view shows columns', async ({ page }) => {
     await page.goto(BOARD_URL);
-    await expect(page.getByText('Backlog')).toBeVisible();
-    await expect(page.getByText('In Progress')).toBeVisible();
-    await expect(page.getByText('Done')).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Backlog' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'In Progress' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Done' })).toBeVisible();
   });
 
   test('board has issue cards', async ({ page }) => {

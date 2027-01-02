@@ -16,7 +16,7 @@ const loadQueryBlock = () =>
  * That code can fail to load, typically when a deploy replaced it after the page was opened. The
  * failure stays in the block, so the page around it remains. A lazy component keeps its rejection
  * for good, so a retry needs a new one, and the boundary a new key to forget what it caught.
- * Chromium also remembers a failed import() until the document goes, without asking the network
+ * Older Chromium versions also remember a failed import() until the document goes, without asking the network
  * again, so a retry that fails leaves only a reload. While editing the reader does that themselves
  * once they have saved, as a reload would lose text the page has not saved.
  * @param root0
