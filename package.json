@@ -38,6 +38,7 @@
     "e2e": "bash scripts/run-e2e.sh",
     "e2e:ui": "playwright test --ui",
     "e2e:headed": "playwright test --headed",
+    "screenshots": "tsx scripts/screenshots.ts",
     "e2e:report": "playwright show-report",
     "version:patch": "npm version patch --preid=alpha",
     "version:minor": "npm version minor --preid=alpha",
