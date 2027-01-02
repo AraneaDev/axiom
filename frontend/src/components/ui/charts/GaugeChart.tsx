@@ -54,7 +54,8 @@ export function GaugeChart({
     ];
 
   // Arc geometry
-  const startAngle = arc === 180 ? 180 : 135;
+  // Measured from the top, clockwise: the gap of the arc ends up at the bottom
+  const startAngle = 360 - arc / 2;
   const totalArc = arc;
   const endAngle = startAngle + totalArc;
   const valueAngle = startAngle + (clamped / 100) * totalArc * progress;

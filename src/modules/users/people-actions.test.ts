@@ -136,6 +136,30 @@ describe('people and notifications over REST', () => {
       expect(sprints.status).toBe(403);
     });
 
+    it('names every issue on the dashboard by its key', async () => {
+      const project = await prisma.project.create({
+        data: { teamId: ctx.teamId, name: 'Keyed', slug: 'keyed', prefix: 'KEY' },
+      });
+      await prisma.issue.create({
+        data: {
+          projectId: project.id,
+          number: 4711,
+          title: 'Due tomorrow',
+          body: '',
+          creatorId: ctx.owner.id,
+          assigneeId: ctx.owner.id,
+          dueDate: new Date(Date.now() + 86_400_000),
+        },
+      });
+      const res = await request(app)
+        .get('/api/users/me/dashboard')
+        .set('Authorization', issuesRead);
+      const key = `${project.prefix}-4711`;
+      expect(res.body.assignedIssues.map((one: { key: string }) => one.key)).toEqual([key]);
+      expect(res.body.upcomingDueDates.map((one: { key: string }) => one.key)).toEqual([key]);
+      await prisma.project.delete({ where: { id: project.id } });
+    });
+
     it('opens the dashboard to a token that reads issues, and not to one that reads wiki', async () => {
       const issues = await request(app)
         .get('/api/users/me/dashboard')

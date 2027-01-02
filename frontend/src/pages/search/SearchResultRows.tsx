@@ -4,6 +4,7 @@ import { Link } from 'react-router';
 import { Avatar } from '@/components/ui/Avatar';
 import { Badge } from '@/components/ui/Badge';
 import { IssueTypeIcon } from '@/components/ui/IssueTypeIcon';
+import { PriorityBadge } from '@/components/ui/PriorityBadge';
 import type { SearchResultItem } from '@/lib/types';
 
 // --- Row Components ---
@@ -27,20 +28,7 @@ export function IssueRow({ item }: { item: SearchResultItem }) {
       {item.assignee && (
         <Avatar name={item.assignee.displayName} src={item.assignee.avatarUrl} size="xs" />
       )}
-      <Badge
-        size="sm"
-        variant={
-          item.priority === 'CRITICAL'
-            ? 'danger'
-            : item.priority === 'HIGH'
-              ? 'warning'
-              : item.priority === 'LOW'
-                ? 'success'
-                : 'default'
-        }
-      >
-        {item.priority}
-      </Badge>
+      {item.priority && <PriorityBadge priority={item.priority} />}
     </Link>
   );
 }
