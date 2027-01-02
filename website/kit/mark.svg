@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Axiom · 理</title>
+  <rect width="64" height="64" rx="8" fill="#08090b"/>
+  <path d="M5 13H26M7 31H24M4 52L27 47M15.5 13V49M34 14H58V37H34ZM34 25.5H58M46 14V58M34 47H58M30 58H62" fill="none" stroke="#3bff9e" stroke-width="4" stroke-linejoin="miter"/>
+  <circle cx="58" cy="6" r="3" fill="#957aff"/>
+</svg>

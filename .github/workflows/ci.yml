@@ -36,7 +36,7 @@ jobs:
           [[ -s "$paths" ]] || exit 0
           while IFS= read -r -d '' file; do
             case "$file" in
-              README.md | docs/*.md) ;;
+              README.md | docs/*.md | docs/images/* | docs/public/* | website/*) ;;
               *) exit 0 ;;
             esac
           done < "$paths"
@@ -44,6 +44,24 @@ jobs:
       - name: Check documentation changes for whitespace errors
         if: steps.classify.outputs.docs_only == 'true'
         run: git diff --check HEAD^1 HEAD
+
+  # Always runs: the docs are read by people, and the shortcut above skips the rest
+  docs:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+      - name: Check the parts that come from the marketplace, and the writing
+        run: node scripts/check-doc-kit.mjs
+      - run: npm --prefix website ci --ignore-scripts
+      - run: npm --prefix website run build
 
   check:
     needs: docs-scope
